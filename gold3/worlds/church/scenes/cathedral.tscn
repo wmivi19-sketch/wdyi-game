@@ -1,0 +1,1631 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://worlds/church/scripts/scene_element.gd" id="5_5mkhq"]
+[ext_resource type="Script" path="res://worlds/church/scripts/church_camera.gd" id="church_camera"]
+[ext_resource type="Shader" path="res://worlds/church/shaders/sunbeam.gdshader" id="beam_shader"]
+[ext_resource type="PackedScene" path="res://worlds/church/scenes/scene_element.tscn" id="element"]
+[ext_resource type="Shader" path="res://worlds/church/shaders/cathedral_finish.gdshader" id="finish_shader"]
+[ext_resource type="Shader" path="res://worlds/church/shaders/cathedral_floor.gdshader" id="floor_shader"]
+[ext_resource type="Shader" path="res://worlds/church/shaders/stained_glass_light.gdshader" id="glass_shader"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/ground/G01_完整无透视地面贴图-20261025.png" id="ground"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/sky.png" id="sky_texture"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A01_后方主墙.png" id="tex_0"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A02_左侧廊墙.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A03_右侧廊墙.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A04_顶部尖拱框架-v2.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A05_前景左石柱-v2.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A06_前景右石柱.png" id="tex_5"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A07_中景左石柱-v2.png" id="tex_6"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A08_中景右石柱.png" id="tex_7"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A09_后景左石柱-v2.png" id="tex_8"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A10_后景右石柱.png" id="tex_9"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A11_后墙左彩窗.png" id="tex_10"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A12_后墙中央彩窗.png" id="tex_11"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A13_后墙右彩窗.png" id="tex_12"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A14_左侧边缘彩窗.png" id="tex_13"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A15_右侧边缘彩窗.png" id="tex_14"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A16_后墙左深色壁龛框.png" id="tex_15"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A17_后墙右深色壁龛框.png" id="tex_16"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A18_中景左白石壁龛框.png" id="tex_17"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A19_中景右白石壁龛框.png" id="tex_18"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A20_祭坛完整石阶-v2.png" id="tex_19"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A21_前景左木栏杆.png" id="tex_20"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A22_前景右木栏杆.png" id="tex_21"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A23_左侧廊木栏杆.png" id="tex_22"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A24_右侧廊木栏杆.png" id="tex_23"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F01_左区第1排长椅.png" id="tex_24"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F02_左区第2排长椅.png" id="tex_25"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F03_左区第3排长椅.png" id="tex_26"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F04_左区第4排长椅.png" id="tex_27"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F05_左区第5排长椅.png" id="tex_28"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F06_左区第6排长椅.png" id="tex_29"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F07_左区第7排长椅.png" id="tex_30"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F08_右区第1排长椅.png" id="tex_31"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F09_右区第2排长椅.png" id="tex_32"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F10_右区第3排长椅.png" id="tex_33"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F11_右区第4排长椅.png" id="tex_34"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F12_右区第5排长椅.png" id="tex_35"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F13_右区第6排长椅.png" id="tex_36"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F14_右区第7排长椅.png" id="tex_37"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F15_左前走道落地烛台.png" id="tex_38"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F16_右前走道落地烛台.png" id="tex_39"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F17_左近景外侧落地烛台.png" id="tex_40"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F18_右近景外侧落地烛台.png" id="tex_41"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F19_左白像旁落地烛台.png" id="tex_42"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F20_右白像旁落地烛台.png" id="tex_43"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F21_左台上外侧落地烛台.png" id="tex_44"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F22_右台上外侧落地烛台.png" id="tex_45"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F23_左台上内侧落地烛台.png" id="tex_46"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F24_右台上内侧落地烛台.png" id="tex_47"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F25_祭坛左侧第1支台面烛台.png" id="tex_48"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F26_祭坛左侧第2支台面烛台.png" id="tex_49"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F27_祭坛左侧第3支台面烛台.png" id="tex_50"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F28_祭坛右侧第1支台面烛台.png" id="tex_51"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F29_祭坛右侧第2支台面烛台.png" id="tex_52"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F30_祭坛右侧第3支台面烛台.png" id="tex_53"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F31_左后上方壁烛灯.png" id="tex_54"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F32_右后上方壁烛灯.png" id="tex_55"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F43_后墙左白石像.png" id="tex_64"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F44_后墙右白石像.png" id="tex_65"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F45_中景左白石像.png" id="tex_66"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F46_中景右白石像.png" id="tex_67"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F47_中央红袍圣像.png" id="tex_68"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F48_白石祭坛桌-v1.png" id="tex_69"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F49_中央白石尖顶圣龛.png" id="tex_70"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F50_祭坛中央小金色圣器-v2.png" id="tex_71"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F51_祭坛前红金地毯.png" id="tex_72"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F52_左石质花台.png" id="tex_73"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/家具陈设/F53_右石质花台.png" id="tex_74"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/植物花艺/P01_左前角大花盆.png" id="tex_75"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/植物花艺/P02_右前角大花盆.png" id="tex_76"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/植物花艺/P03_左白像下垂花饰.png" id="tex_77"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/植物花艺/P04_右白像下垂花饰.png" id="tex_78"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/植物花艺/P05_台阶左外侧花盆.png" id="tex_79"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/植物花艺/P06_台阶右外侧花盆.png" id="tex_80"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/植物花艺/P07_祭坛左前低花簇.png" id="tex_81"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/植物花艺/P08_祭坛右前低花簇.png" id="tex_82"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/植物花艺/P09_祭坛左后高花束.png" id="tex_83"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/植物花艺/P10_祭坛右后高花束.png" id="tex_84"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/植物花艺/P11_后墙左窗下小花.png" id="tex_85"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/植物花艺/P12_后墙右窗下小花.png" id="tex_86"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/植物花艺/P13_左边缘侧廊花盆.png" id="tex_87"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/植物花艺/P14_右边缘侧廊花盆.png" id="tex_88"]
+
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/banner_left.png" id="banner_left"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/banner_right.png" id="banner_right"]
+
+[sub_resource type="PanoramaSkyMaterial" id="sky_mat"]
+panorama = ExtResource("sky_texture")
+energy_multiplier = 0.4
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 1
+background_color = Color(0.063, 0.057, 0.052, 1)
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.8, 0.72, 0.62, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="ShaderMaterial" id="floor_mat"]
+render_priority = 0
+shader = ExtResource("floor_shader")
+shader_parameter/floor_texture = ExtResource("ground")
+
+[sub_resource type="PlaneMesh" id="floor_mesh"]
+material = SubResource("floor_mat")
+size = Vector2(48, 64)
+
+[sub_resource type="BoxShape3D" id="floor_collision"]
+size = Vector3(48, 0.4, 64)
+
+[sub_resource type="PlaneMesh" id="platform_mesh"]
+material = SubResource("floor_mat")
+size = Vector2(29, 8)
+
+[sub_resource type="BoxShape3D" id="platform_collision"]
+size = Vector3(29, 2.3, 8)
+
+[sub_resource type="ShaderMaterial" id="glass_mat"]
+render_priority = 0
+shader = ExtResource("glass_shader")
+shader_parameter/glass_texture = ExtResource("tex_10")
+
+[sub_resource type="PlaneMesh" id="glass_mesh"]
+material = SubResource("glass_mat")
+size = Vector2(3.5, 7)
+
+[sub_resource type="ShaderMaterial" id="beam_mat"]
+render_priority = 0
+shader = ExtResource("beam_shader")
+shader_parameter/beam_color = Color(1, 0.85, 0.59, 0.34)
+
+[sub_resource type="QuadMesh" id="beam_mesh"]
+material = SubResource("beam_mat")
+
+[sub_resource type="ShaderMaterial" id="finish_mat"]
+shader = ExtResource("finish_shader")
+
+[node name="Cathedral" type="Node3D" unique_id=310524751]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=128676888]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1994850226]
+transform = Transform3D(0.90630776, 0.3140666, -0.2827868, 0, 0.66913056, 0.74314487, 0.42261827, -0.67351794, 0.6064382, 0, 0, 0)
+light_color = Color(1, 0.83, 0.58, 1)
+light_energy = 0.5
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=30237571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="Surface" type="MeshInstance3D" parent="Ground" unique_id=1512956221]
+mesh = SubResource("floor_mesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1357496508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("floor_collision")
+
+[node name="SanctuaryPlatform" type="StaticBody3D" parent="." unique_id=1383453609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -4.2)
+
+[node name="Surface" type="MeshInstance3D" parent="SanctuaryPlatform" unique_id=1232363101]
+mesh = SubResource("platform_mesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SanctuaryPlatform" unique_id=415787955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.15, 0)
+shape = SubResource("platform_collision")
+
+[node name="Elements" type="Node3D" parent="." unique_id=1177534916]
+
+[node name="Architecture" type="Node3D" parent="Elements" unique_id=985656043]
+
+[node name="Apse_BackWall" type="Node3D" parent="Elements/Architecture" unique_id=782516044 instance=ExtResource("element")]
+position = Vector3(0, 0, -3.767304)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_0")
+pixel_size = 0.02386241
+size_scale = Vector2(1, 0.9288621)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(0.38, 0.46, 0.57, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(65, 11, 1406, 954)
+baked_alpha_source = "res://worlds/church/assets/building/A01_后方主墙.png"
+baked_alpha_modified = 1792854077
+metadata/reference_rect = Rect2(360, -155, 952, 600)
+
+[node name="Left_AisleWall" type="Node3D" parent="Elements/Architecture" unique_id=2139677154 instance=ExtResource("element")]
+position = Vector3(-22.75, 0, 8)
+rotation = Vector3(0, 1.5707963, 0)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_1")
+pixel_size = 0.025424228
+size_scale = Vector2(0.740, 0.773)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(0.38, 0.46, 0.57, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(50, 75, 1435, 834)
+baked_alpha_source = "res://worlds/church/assets/building/A02_左侧廊墙.png"
+baked_alpha_modified = 1792854144
+metadata/reference_rect = Rect2(-420, -150, 1010, 790)
+
+[node name="Right_AisleWall" type="Node3D" parent="Elements/Architecture" unique_id=698478961 instance=ExtResource("element")]
+position = Vector3(22.75, 0, 8)
+rotation = Vector3(0, -1.5707963, 0)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_2")
+pixel_size = 0.025692794
+size_scale = Vector2(0.740, 0.754)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(0.38, 0.46, 0.57, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(58, 64, 1420, 845)
+baked_alpha_source = "res://worlds/church/assets/building/A03_右侧廊墙.png"
+baked_alpha_modified = 1792854721
+metadata/reference_rect = Rect2(1082, -150, 1010, 790)
+
+[node name="Left_VaultArch" type="Node3D" parent="Elements/Architecture" unique_id=321537287 instance=ExtResource("element")]
+position = Vector3(-20.136017, 6.365886, -2.634734)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_3")
+pixel_size = 0.015947465
+size_scale = Vector2(1, 1.2008249)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(0.38, 0.46, 0.57, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(78, 10, 1379, 951)
+baked_alpha_source = "res://worlds/church/assets/building/A04_顶部尖拱框架-v2.png"
+baked_alpha_modified = 1792854504
+metadata/reference_rect = Rect2(-70, -280, 640, 530)
+
+[node name="Right_VaultArch" type="Node3D" parent="Elements/Architecture" unique_id=919187087 instance=ExtResource("element")]
+position = Vector3(20.136017, 6.365886, -2.634734)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_3")
+pixel_size = 0.015947465
+size_scale = Vector2(1, 1.2008249)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(0.38, 0.46, 0.57, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(78, 10, 1379, 951)
+baked_alpha_source = "res://worlds/church/assets/building/A04_顶部尖拱框架-v2.png"
+baked_alpha_modified = 1792854504
+metadata/reference_rect = Rect2(1102, -280, 640, 530)
+
+[node name="Windows" type="Node3D" parent="Elements" unique_id=1062572392]
+
+[node name="ApseWindow_Left" type="Node3D" parent="Elements/Windows" unique_id=1856548522 instance=ExtResource("element")]
+position = Vector3(-6.820722, 8.319101, -3.427533)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_10")
+pixel_size = 0.010045919
+size_scale = Vector2(1, 0.5987579)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(252, 10, 383, 1698)
+baked_alpha_source = "res://worlds/church/assets/building/A11_后墙左彩窗.png"
+baked_alpha_modified = 1792825178
+metadata/reference_rect = Rect2(586, -112, 110, 292)
+
+[node name="ApseWindow_Center" type="Node3D" parent="Elements/Windows" unique_id=1568244480 instance=ExtResource("element")]
+position = Vector3(0, 8.319101, -3.427533)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_11")
+pixel_size = 0.008908818
+size_scale = Vector2(1, 0.7768972)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(204, 39, 479, 1692)
+baked_alpha_source = "res://worlds/church/assets/building/A12_后墙中央彩窗.png"
+baked_alpha_modified = 1792854832
+metadata/reference_rect = Rect2(775, -155, 122, 335)
+
+[node name="ApseWindow_Right" type="Node3D" parent="Elements/Windows" unique_id=2057266045 instance=ExtResource("element")]
+position = Vector3(6.820722, 8.319101, -3.427533)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_12")
+pixel_size = 0.00943036
+size_scale = Vector2(1, 0.6508741)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(240, 48, 408, 1664)
+baked_alpha_source = "res://worlds/church/assets/building/A13_后墙右彩窗.png"
+baked_alpha_modified = 1792854879
+metadata/reference_rect = Rect2(976, -112, 110, 292)
+
+[node name="SideWindow_Left" type="Node3D" parent="Elements/Windows" unique_id=562655808 instance=ExtResource("element")]
+position = Vector3(-22.83, 4.75, 14.2)
+rotation = Vector3(0, 1.5707963, 0)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_13")
+pixel_size = 0.00625284
+size_scale = Vector2(1.85, 1.02)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(233, 50, 423, 1686)
+baked_alpha_source = "res://worlds/church/assets/building/A14_左侧边缘彩窗.png"
+baked_alpha_modified = 1792854944
+metadata/reference_rect = Rect2(-28, 135, 76, 252)
+
+[node name="SideWindow_Right" type="Node3D" parent="Elements/Windows" unique_id=715936245 instance=ExtResource("element")]
+position = Vector3(22.83, 4.75, 16.05)
+rotation = Vector3(0, -1.5707963, 0)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_14")
+pixel_size = 0.005930384
+size_scale = Vector2(1.85, 1.02)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(221, 29, 445, 1715)
+baked_alpha_source = "res://worlds/church/assets/building/A15_右侧边缘彩窗.png"
+baked_alpha_modified = 1792855140
+metadata/reference_rect = Rect2(1624, 135, 76, 252)
+
+[node name="Columns" type="Node3D" parent="Elements" unique_id=1525080411]
+
+[node name="Pillar_Rear_Left" type="Node3D" parent="Elements/Columns" unique_id=1348957099 instance=ExtResource("element")]
+position = Vector3(-14.382915, 0, -4.003661)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_8")
+pixel_size = 0.009129363
+size_scale = Vector2(1, 1.2576809)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.54, 0.63, 0.73, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(265, 64, 357, 1626)
+baked_alpha_source = "res://worlds/church/assets/building/A09_后景左石柱-v2.png"
+baked_alpha_modified = 1792853929
+metadata/reference_rect = Rect2(384, -85, 92, 527)
+
+[node name="Pillar_Rear_Right" type="Node3D" parent="Elements/Columns" unique_id=117252381 instance=ExtResource("element")]
+position = Vector3(14.382915, 0, -4.003661)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_9")
+pixel_size = 0.009474368
+size_scale = Vector2(1, 1.2126288)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.54, 0.63, 0.73, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(272, 62, 344, 1625)
+baked_alpha_source = "res://worlds/church/assets/building/A10_后景右石柱.png"
+baked_alpha_modified = 1792854765
+metadata/reference_rect = Rect2(1196, -85, 92, 527)
+
+[node name="Pillar_Middle_Left" type="Node3D" parent="Elements/Columns" unique_id=1992569898 instance=ExtResource("element")]
+position = Vector3(-15.87052, 0, 6.247273)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_6")
+pixel_size = 0.010074898
+size_scale = Vector2(1, 1.3593965)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.54, 0.63, 0.73, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(250, 60, 387, 1662)
+baked_alpha_source = "res://worlds/church/assets/building/A07_中景左石柱-v2.png"
+baked_alpha_modified = 1792853886
+metadata/reference_rect = Rect2(187, -220, 142, 829)
+
+[node name="Pillar_Middle_Right" type="Node3D" parent="Elements/Columns" unique_id=1351089726 instance=ExtResource("element")]
+position = Vector3(15.87052, 0, 6.247273)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_7")
+pixel_size = 0.009579817
+size_scale = Vector2(1, 1.390332)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.54, 0.63, 0.73, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(241, 25, 406, 1709)
+baked_alpha_source = "res://worlds/church/assets/building/A08_中景右石柱.png"
+baked_alpha_modified = 1792854612
+metadata/reference_rect = Rect2(1343, -220, 142, 829)
+
+[node name="Pillar_Front_Left" type="Node3D" parent="Elements/Columns" unique_id=678454393 instance=ExtResource("element")]
+position = Vector3(-16.827454, 0, 12.859828)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_4")
+pixel_size = 0.012063555
+size_scale = Vector2(1, 1.1208758)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.54, 0.63, 0.73, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(240, 47, 407, 1667)
+baked_alpha_source = "res://worlds/church/assets/building/A05_前景左石柱-v2.png"
+baked_alpha_modified = 1792853844
+metadata/reference_rect = Rect2(-28, -230, 220, 1010)
+
+[node name="Pillar_Front_Right" type="Node3D" parent="Elements/Columns" unique_id=796463048 instance=ExtResource("element")]
+position = Vector3(16.827454, 0, 12.859828)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_5")
+pixel_size = 0.01169016
+size_scale = Vector2(1, 1.1210359)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.54, 0.63, 0.73, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(233, 14, 420, 1720)
+baked_alpha_source = "res://worlds/church/assets/building/A06_前景右石柱.png"
+baked_alpha_modified = 1792854559
+metadata/reference_rect = Rect2(1480, -230, 220, 1010)
+
+[node name="Altar" type="Node3D" parent="Elements" unique_id=866559601]
+
+[node name="Sanctuary_Steps" type="Node3D" parent="Elements/Altar" unique_id=238963280 instance=ExtResource("element")]
+position = Vector3(0, 0, 0.03802)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_19")
+pixel_size = 0.014979086
+size_scale = Vector2(1, 0.5991875)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(0.65, 0.70, 0.75, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(45, 272, 1957, 240)
+baked_alpha_source = "res://worlds/church/assets/building/A20_祭坛完整石阶-v2.png"
+baked_alpha_modified = 1792855309
+metadata/reference_rect = Rect2(382, 431, 908, 67)
+
+[node name="Altar_Rug" type="Node3D" parent="Elements/Altar" unique_id=1674551450 instance=ExtResource("element")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 2.31, -0.32)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_72")
+pixel_size = 0.00408427
+size_scale = Vector2(1, 0.3617397)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(53, 130, 1432, 731)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F51_祭坛前红金地毯.png"
+baked_alpha_modified = 1792855132
+metadata/reference_rect = Rect2(744, 400, 184, 34)
+
+[node name="Central_Shrine" type="Node3D" parent="Elements/Altar" unique_id=582639816 instance=ExtResource("element")]
+position = Vector3(0, 4.072768, -1.03654)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_70")
+pixel_size = 0.005022344
+size_scale = Vector2(1, 0.9229491)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(147, 18, 730, 1457)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F49_中央白石尖顶圣龛.png"
+baked_alpha_modified = 1792854928
+metadata/reference_rect = Rect2(779, 147, 114, 210)
+
+[node name="Red_Robed_Icon" type="Node3D" parent="Elements/Altar" unique_id=1192459394 instance=ExtResource("element")]
+position = Vector3(0, 5.2786446, -0.810026)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_68")
+pixel_size = 0.002697492
+size_scale = Vector2(1, 0.6659491)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(267, 29, 498, 1461)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F47_中央红袍圣像.png"
+baked_alpha_modified = 1792854862
+metadata/reference_rect = Rect2(815, 235, 42, 82)
+
+[node name="Altar_Table" type="Node3D" parent="Elements/Altar" unique_id=1091500904 instance=ExtResource("element")]
+position = Vector3(0, 2.32, -0.78953)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_69")
+pixel_size = 0.004258921
+size_scale = Vector2(1, 0.9683153)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.89, 0.83, 0.72, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(53, 211, 1431, 647)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F48_白石祭坛桌-v1.png"
+baked_alpha_modified = 1792825208
+metadata/reference_rect = Rect2(740, 324, 192, 84)
+
+[node name="Gold_Monstrance" type="Node3D" parent="Elements/Altar" unique_id=1227273265 instance=ExtResource("element")]
+position = Vector3(0, 4.63545, -0.563015)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_71")
+pixel_size = 0.001732266
+size_scale = Vector2(1, 0.6582496)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(317, 119, 620, 1025)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F50_祭坛中央小金色圣器-v2.png"
+baked_alpha_modified = 1792855230
+metadata/reference_rect = Rect2(819, 291, 34, 37)
+
+[node name="Altar_Candle_00" type="Node3D" parent="Elements/Altar" unique_id=1575233830 instance=ExtResource("element")]
+position = Vector3(-2.362526, 4.75476, -0.449758)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_48")
+pixel_size = 0.000709867
+size_scale = Vector2(1, 2.1356952)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(335, 127, 355, 1309)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F25_祭坛左侧第1支台面烛台.png"
+baked_alpha_modified = 1792853876
+metadata/reference_rect = Rect2(757, 262, 8, 63)
+
+[node name="Altar_Candle_01" type="Node3D" parent="Elements/Altar" unique_id=11834458 instance=ExtResource("element")]
+position = Vector3(-1.8900207, 4.75476, -0.449758)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_49")
+pixel_size = 0.000690419
+size_scale = Vector2(1, 1.9657029)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(330, 122, 365, 1323)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F26_祭坛左侧第2支台面烛台.png"
+baked_alpha_modified = 1792854883
+metadata/reference_rect = Rect2(772, 268, 8, 57)
+
+[node name="Altar_Candle_02" type="Node3D" parent="Elements/Altar" unique_id=252064789 instance=ExtResource("element")]
+position = Vector3(-1.4175155, 4.75476, -0.449758)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_50")
+pixel_size = 0.00065117
+size_scale = Vector2(1, 1.7826048)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(318, 80, 387, 1384)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F27_祭坛左侧第3支台面烛台.png"
+baked_alpha_modified = 1792854967
+metadata/reference_rect = Rect2(787, 274, 8, 51)
+
+[node name="Altar_Candle_03" type="Node3D" parent="Elements/Altar" unique_id=164376494 instance=ExtResource("element")]
+position = Vector3(1.3545148, 4.75476, -0.449758)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_51")
+pixel_size = 0.000649492
+size_scale = Vector2(1, 1.7885033)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(318, 87, 388, 1383)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F28_祭坛右侧第1支台面烛台.png"
+baked_alpha_modified = 1792855009
+metadata/reference_rect = Rect2(875, 274, 8, 51)
+
+[node name="Altar_Candle_04" type="Node3D" parent="Elements/Altar" unique_id=1474819092 instance=ExtResource("element")]
+position = Vector3(1.82702, 4.75476, -0.449758)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_52")
+pixel_size = 0.000656257
+size_scale = Vector2(1, 1.9797395)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(319, 85, 384, 1382)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F29_祭坛右侧第2支台面烛台.png"
+baked_alpha_modified = 1792854991
+metadata/reference_rect = Rect2(890, 268, 8, 57)
+
+[node name="Altar_Candle_05" type="Node3D" parent="Elements/Altar" unique_id=1657108054 instance=ExtResource("element")]
+position = Vector3(2.2995253, 4.75476, -0.449758)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_53")
+pixel_size = 0.000641228
+size_scale = Vector2(1, 2.2524562)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(316, 81, 393, 1374)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F30_祭坛右侧第3支台面烛台.png"
+baked_alpha_modified = 1792855042
+metadata/reference_rect = Rect2(905, 262, 8, 63)
+
+[node name="Pews" type="Node3D" parent="Elements" unique_id=399526155]
+
+[node name="Pew_Left_01" type="Node3D" parent="Elements/Pews" unique_id=1424722840 instance=ExtResource("element")]
+position = Vector3(-7.73659, 0, 4.708149)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_24")
+pixel_size = 0.005899939
+size_scale = Vector2(1, 0.6171861)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.53, 0.57, 0.60, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(40, 175, 1457, 661)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F01_左区第1排长椅.png"
+baked_alpha_modified = 1792853796
+metadata/reference_rect = Rect2(416, 494, 300, 84)
+
+[node name="Pew_Right_01" type="Node3D" parent="Elements/Pews" unique_id=439962647 instance=ExtResource("element")]
+position = Vector3(7.73659, 0, 4.708149)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_31")
+pixel_size = 0.0057654
+size_scale = Vector2(1, 0.6139412)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.53, 0.57, 0.60, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(23, 166, 1491, 680)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F08_右区第1排长椅.png"
+baked_alpha_modified = 1792854314
+metadata/reference_rect = Rect2(956, 494, 300, 84)
+
+[node name="Pew_Left_02" type="Node3D" parent="Elements/Pews" unique_id=638559660 instance=ExtResource("element")]
+position = Vector3(-7.761451, 0, 6.901013)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_25")
+pixel_size = 0.005829888
+size_scale = Vector2(1, 0.5809877)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.53, 0.57, 0.60, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(34, 125, 1469, 732)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F02_左区第2排长椅.png"
+baked_alpha_modified = 1792854035
+metadata/reference_rect = Rect2(389, 531, 318, 92)
+
+[node name="Pew_Right_02" type="Node3D" parent="Elements/Pews" unique_id=1589751367 instance=ExtResource("element")]
+position = Vector3(7.761451, 0, 6.901013)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_32")
+pixel_size = 0.00561963
+size_scale = Vector2(1, 0.613623)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.53, 0.57, 0.60, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(6, 138, 1524, 719)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F09_右区第2排长椅.png"
+baked_alpha_modified = 1792854357
+metadata/reference_rect = Rect2(965, 531, 318, 92)
+
+[node name="Pew_Left_03" type="Node3D" parent="Elements/Pews" unique_id=729383305 instance=ExtResource("element")]
+position = Vector3(-7.7835197, 0, 8.847629)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_26")
+pixel_size = 0.005641327
+size_scale = Vector2(1, 0.6126262)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.53, 0.57, 0.60, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(11, 137, 1515, 736)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F03_左区第3排长椅.png"
+baked_alpha_modified = 1792854077
+metadata/reference_rect = Rect2(362, 568, 336, 100)
+
+[node name="Pew_Right_03" type="Node3D" parent="Elements/Pews" unique_id=1070201595 instance=ExtResource("element")]
+position = Vector3(7.7835197, 0, 8.847629)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_33")
+pixel_size = 0.005660006
+size_scale = Vector2(1, 0.6560653)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.53, 0.57, 0.60, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(13, 162, 1510, 685)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F10_右区第3排长椅.png"
+baked_alpha_modified = 1792854403
+metadata/reference_rect = Rect2(974, 568, 336, 100)
+
+[node name="Pew_Left_04" type="Node3D" parent="Elements/Pews" unique_id=1112656119 instance=ExtResource("element")]
+position = Vector3(-7.803242, 0, 10.587272)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_27")
+pixel_size = 0.005768447
+size_scale = Vector2(1, 0.6324197)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.53, 0.57, 0.60, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(29, 144, 1478, 713)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F04_左区第4排长椅.png"
+baked_alpha_modified = 1792854117
+metadata/reference_rect = Rect2(335, 605, 354, 108)
+
+[node name="Pew_Right_04" type="Node3D" parent="Elements/Pews" unique_id=1438097084 instance=ExtResource("element")]
+position = Vector3(7.803242, 0, 10.587272)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_34")
+pixel_size = 0.005752877
+size_scale = Vector2(1, 0.6486881)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.53, 0.57, 0.60, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(28, 130, 1482, 697)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F11_右区第4排长椅.png"
+baked_alpha_modified = 1792854442
+metadata/reference_rect = Rect2(983, 605, 354, 108)
+
+[node name="Pew_Left_05" type="Node3D" parent="Elements/Pews" unique_id=1896979553 instance=ExtResource("element")]
+position = Vector3(-7.8209734, 0, 12.151283)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_28")
+pixel_size = 0.005682715
+size_scale = Vector2(1, 0.6824656)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.53, 0.57, 0.60, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(19, 172, 1497, 684)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F05_左区第5排长椅.png"
+baked_alpha_modified = 1792854171
+metadata/reference_rect = Rect2(308, 642, 372, 116)
+
+[node name="Pew_Right_05" type="Node3D" parent="Elements/Pews" unique_id=1410535520 instance=ExtResource("element")]
+position = Vector3(7.8209734, 0, 12.151283)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_35")
+pixel_size = 0.0056041
+size_scale = Vector2(1, 0.6752565)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.53, 0.57, 0.60, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(9, 145, 1518, 701)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F12_右区第5排长椅.png"
+baked_alpha_modified = 1792854502
+metadata/reference_rect = Rect2(992, 642, 372, 116)
+
+[node name="Pew_Left_06" type="Node3D" parent="Elements/Pews" unique_id=1780654410 instance=ExtResource("element")]
+position = Vector3(-7.8370004, 0, 13.564983)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_29")
+pixel_size = 0.005648758
+size_scale = Vector2(1, 0.6618794)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.53, 0.57, 0.60, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(17, 135, 1503, 722)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F06_左区第6排长椅.png"
+baked_alpha_modified = 1792855084
+metadata/reference_rect = Rect2(281, 679, 390, 124)
+
+[node name="Pew_Right_06" type="Node3D" parent="Elements/Pews" unique_id=1026905491 instance=ExtResource("element")]
+position = Vector3(7.8370004, 0, 13.564983)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_36")
+pixel_size = 0.005678986
+size_scale = Vector2(1, 0.6611034)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.53, 0.57, 0.60, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(21, 147, 1495, 719)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F13_右区第6排长椅.png"
+baked_alpha_modified = 1792854561
+metadata/reference_rect = Rect2(1001, 679, 390, 124)
+
+[node name="Pew_Left_07" type="Node3D" parent="Elements/Pews" unique_id=994227248 instance=ExtResource("element")]
+position = Vector3(-7.851558, 0, 14.849048)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_30")
+pixel_size = 0.005668694
+size_scale = Vector2(1, 0.6959374)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.53, 0.57, 0.60, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(21, 153, 1495, 695)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F07_左区第7排长椅.png"
+baked_alpha_modified = 1792854262
+metadata/reference_rect = Rect2(254, 716, 408, 132)
+
+[node name="Pew_Right_07" type="Node3D" parent="Elements/Pews" unique_id=729251677 instance=ExtResource("element")]
+position = Vector3(7.851558, 0, 14.849048)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_37")
+pixel_size = 0.005714563
+size_scale = Vector2(1, 0.7045435)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.53, 0.57, 0.60, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(27, 167, 1483, 681)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F14_右区第7排长椅.png"
+baked_alpha_modified = 1792854606
+metadata/reference_rect = Rect2(1010, 716, 408, 132)
+
+[node name="Statues" type="Node3D" parent="Elements" unique_id=1259818135]
+
+[node name="Dark_Niche_Left" type="Node3D" parent="Elements/Statues" unique_id=1843536349 instance=ExtResource("element")]
+position = Vector3(-6.717617, 2.402894, -2.861248)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_15")
+pixel_size = 0.003743267
+size_scale = Vector2(1, 1.2420512)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(0.74, 0.76, 0.79, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(166, 9, 692, 1456)
+baked_alpha_source = "res://worlds/church/assets/building/A16_后墙左深色壁龛框.png"
+baked_alpha_modified = 1792854234
+metadata/reference_rect = Rect2(604, 182, 75, 196)
+
+[node name="Rear_Statue_Left" type="Node3D" parent="Elements/Statues" unique_id=1156967768 instance=ExtResource("element")]
+position = Vector3(-6.683269, 4.6631217, -2.747991)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_64")
+pixel_size = 0.002162124
+size_scale = Vector2(1, 0.8992764)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(0.74, 0.76, 0.79, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(275, 74, 478, 1382)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F43_后墙左白石像.png"
+baked_alpha_modified = 1792853980
+metadata/reference_rect = Rect2(627, 227, 30, 78)
+
+[node name="Dark_Niche_Right" type="Node3D" parent="Elements/Statues" unique_id=565250127 instance=ExtResource("element")]
+position = Vector3(6.786693, 2.402894, -2.861248)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_16")
+pixel_size = 0.003684695
+size_scale = Vector2(1, 1.2566165)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(0.74, 0.76, 0.79, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(161, 8, 702, 1462)
+baked_alpha_source = "res://worlds/church/assets/building/A17_后墙右深色壁龛框.png"
+baked_alpha_modified = 1792854990
+metadata/reference_rect = Rect2(995, 182, 75, 196)
+
+[node name="Rear_Statue_Right" type="Node3D" parent="Elements/Statues" unique_id=428356168 instance=ExtResource("element")]
+position = Vector3(6.7866187, 4.6631217, -2.747991)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_65")
+pixel_size = 0.002153115
+size_scale = Vector2(1, 0.8813559)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(0.74, 0.76, 0.79, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(279, 51, 480, 1416)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F44_后墙右白石像.png"
+baked_alpha_modified = 1792854308
+metadata/reference_rect = Rect2(1018, 227, 30, 78)
+
+[node name="Stone_Platform_Left" type="Node3D" parent="Elements/Statues" unique_id=1972943381 instance=ExtResource("element")]
+position = Vector3(-15.583004, 0, 6.242342)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_73")
+pixel_size = 0.003122164
+size_scale = Vector2(1, 0.7408424)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.74, 0.76, 0.79, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(124, 152, 776, 1226)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F52_左石质花台.png"
+baked_alpha_modified = 1792855238
+metadata/reference_rect = Rect2(226, 511, 88, 103)
+
+[node name="White_Niche_Left" type="Node3D" parent="Elements/Statues" unique_id=1111948945 instance=ExtResource("element")]
+position = Vector3(-15.494561, 1.9975475, 6.32175)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_17")
+pixel_size = 0.003768048
+size_scale = Vector2(1, 0.8781387)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(0.74, 0.76, 0.79, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(219, 60, 588, 1416)
+baked_alpha_source = "res://worlds/church/assets/building/A18_中景左白石壁龛框.png"
+baked_alpha_modified = 1792854274
+metadata/reference_rect = Rect2(230, 357, 81, 171)
+
+[node name="Middle_Statue_Left" type="Node3D" parent="Elements/Statues" unique_id=117919962 instance=ExtResource("element")]
+position = Vector3(-15.419884, 2.893255, 6.491635)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_66")
+pixel_size = 0.001663974
+size_scale = Vector2(1, 0.9728029)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(0.74, 0.76, 0.79, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(267, 53, 508, 1415)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F45_中景左白石像.png"
+baked_alpha_modified = 1792854363
+metadata/reference_rect = Rect2(255, 410, 31, 84)
+
+[node name="Stone_Platform_Right" type="Node3D" parent="Elements/Statues" unique_id=1782829994 instance=ExtResource("element")]
+position = Vector3(15.555472, 0, 6.242342)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_74")
+pixel_size = 0.002850352
+size_scale = Vector2(1, 0.814146)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.74, 0.76, 0.79, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(86, 157, 850, 1222)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F53_右石质花台.png"
+baked_alpha_modified = 1792855341
+metadata/reference_rect = Rect2(1357, 511, 88, 103)
+
+[node name="White_Niche_Right" type="Node3D" parent="Elements/Statues" unique_id=1166644513 instance=ExtResource("element")]
+position = Vector3(15.494561, 1.9975475, 6.32175)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_18")
+pixel_size = 0.003528426
+size_scale = Vector2(1, 0.9064088)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(0.74, 0.76, 0.79, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(198, 43, 629, 1465)
+baked_alpha_source = "res://worlds/church/assets/building/A19_中景右白石壁龛框.png"
+baked_alpha_modified = 1792855046
+metadata/reference_rect = Rect2(1361, 357, 81, 171)
+
+[node name="Middle_Statue_Right" type="Node3D" parent="Elements/Statues" unique_id=439073240 instance=ExtResource("element")]
+position = Vector3(15.419884, 2.893255, 6.491635)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_67")
+pixel_size = 0.001613165
+size_scale = Vector2(1, 0.9860215)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(0.74, 0.76, 0.79, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(259, 37, 524, 1440)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F46_中景右白石像.png"
+baked_alpha_modified = 1792854814
+metadata/reference_rect = Rect2(1386, 410, 31, 84)
+
+[node name="Flowers" type="Node3D" parent="Elements" unique_id=134646003]
+
+[node name="Niche_Garland_Left" type="Node3D" parent="Elements/Flowers" unique_id=1172031694 instance=ExtResource("element")]
+position = Vector3(-15.345206, 1.6965702, 6.661521)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_77")
+pixel_size = 0.00213611
+size_scale = Vector2(1, 0.7076107)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(49, 338, 1156, 753)
+baked_alpha_source = "res://worlds/church/assets/building/植物花艺/P03_左白像下垂花饰.png"
+baked_alpha_modified = 1792854428
+metadata/reference_rect = Rect2(225, 505, 91, 42)
+
+[node name="Niche_Garland_Right" type="Node3D" parent="Elements/Flowers" unique_id=1282050763 instance=ExtResource("element")]
+position = Vector3(15.345206, 1.6965702, 6.661521)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_78")
+pixel_size = 0.00200923
+size_scale = Vector2(1, 0.6892233)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(13, 340, 1228, 823)
+baked_alpha_source = "res://worlds/church/assets/building/植物花艺/P04_右白像下垂花饰.png"
+baked_alpha_modified = 1792854750
+metadata/reference_rect = Rect2(1356, 505, 91, 42)
+
+[node name="Flowers_Front_Left" type="Node3D" parent="Elements/Flowers" unique_id=1181008352 instance=ExtResource("element")]
+position = Vector3(-15.985377, 0, 16.29143)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_75")
+pixel_size = 0.003233301
+size_scale = Vector2(1, 1.034366)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(45, 14, 942, 1463)
+baked_alpha_source = "res://worlds/church/assets/building/植物花艺/P01_左前角大花盆.png"
+baked_alpha_modified = 1792853892
+metadata/reference_rect = Rect2(-55, 655, 155, 249)
+
+[node name="Flowers_Front_Right" type="Node3D" parent="Elements/Flowers" unique_id=1043905622 instance=ExtResource("element")]
+position = Vector3(15.985377, 0, 16.29143)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_76")
+pixel_size = 0.003233301
+size_scale = Vector2(1, 1.0211049)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(55, 27, 942, 1482)
+baked_alpha_source = "res://worlds/church/assets/building/植物花艺/P02_右前角大花盆.png"
+baked_alpha_modified = 1792854194
+metadata/reference_rect = Rect2(1572, 655, 155, 249)
+
+[node name="Flowers_Step_Left" type="Node3D" parent="Elements/Flowers" unique_id=561880785 instance=ExtResource("element")]
+position = Vector3(-10.464172, 0, 2.938716)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_79")
+pixel_size = 0.002739225
+size_scale = Vector2(1, 0.9815586)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(83, 25, 875, 1435)
+baked_alpha_source = "res://worlds/church/assets/building/植物花艺/P05_台阶左外侧花盆.png"
+baked_alpha_modified = 1792853970
+metadata/reference_rect = Rect2(437, 357, 82, 132)
+
+[node name="Flowers_Step_Right" type="Node3D" parent="Elements/Flowers" unique_id=1513242982 instance=ExtResource("element")]
+position = Vector3(10.464172, 0, 2.938716)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_80")
+pixel_size = 0.002563446
+size_scale = Vector2(1, 1.0372998)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(47, 25, 934, 1451)
+baked_alpha_source = "res://worlds/church/assets/building/植物花艺/P06_台阶右外侧花盆.png"
+baked_alpha_modified = 1792854255
+metadata/reference_rect = Rect2(1153, 357, 82, 132)
+
+[node name="Flowers_Altar_Low_Left" type="Node3D" parent="Elements/Flowers" unique_id=1730092088 instance=ExtResource("element")]
+position = Vector3(-4.5613027, 2.31, -0.85)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_81")
+pixel_size = 0.002337075
+size_scale = Vector2(1, 0.7805145)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(41, 127, 1196, 1044)
+baked_alpha_source = "res://worlds/church/assets/building/植物花艺/P07_祭坛左前低花簇.png"
+baked_alpha_modified = 1792854030
+metadata/reference_rect = Rect2(642, 365, 91, 62)
+
+[node name="Flowers_Altar_Low_Right" type="Node3D" parent="Elements/Flowers" unique_id=1296773011 instance=ExtResource("element")]
+position = Vector3(4.5613027, 2.31, -0.85)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_82")
+pixel_size = 0.002335122
+size_scale = Vector2(1, 0.7672046)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(29, 105, 1197, 1063)
+baked_alpha_source = "res://worlds/church/assets/building/植物花艺/P08_祭坛右前低花簇.png"
+baked_alpha_modified = 1792854330
+metadata/reference_rect = Rect2(939, 365, 91, 62)
+
+[node name="Flowers_Altar_Tall_Left" type="Node3D" parent="Elements/Flowers" unique_id=1157663745 instance=ExtResource("element")]
+position = Vector3(-4.087442, 2.31, -1.985056)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_83")
+pixel_size = 0.002430901
+size_scale = Vector2(1, 1.0481776)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(116, 15, 834, 1463)
+baked_alpha_source = "res://worlds/church/assets/building/植物花艺/P09_祭坛左后高花束.png"
+baked_alpha_modified = 1792854085
+metadata/reference_rect = Rect2(680, 279, 62, 114)
+
+[node name="Flowers_Altar_Tall_Right" type="Node3D" parent="Elements/Flowers" unique_id=1514565789 instance=ExtResource("element")]
+position = Vector3(4.087442, 2.31, -1.985056)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_84")
+pixel_size = 0.002260168
+size_scale = Vector2(1, 1.1219882)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(85, 16, 897, 1470)
+baked_alpha_source = "res://worlds/church/assets/building/植物花艺/P10_祭坛右后高花束.png"
+baked_alpha_modified = 1792854377
+metadata/reference_rect = Rect2(930, 279, 62, 114)
+
+[node name="Flowers_Window_Left" type="Node3D" parent="Elements/Flowers" unique_id=2034703401 instance=ExtResource("element")]
+position = Vector3(-6.9080763, 8.330897, -3.087762)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_85")
+pixel_size = 0.001928553
+size_scale = Vector2(1, 0.6171429)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(159, 91, 935, 1049)
+baked_alpha_source = "res://worlds/church/assets/building/植物花艺/P11_后墙左窗下小花.png"
+baked_alpha_modified = 1792854480
+metadata/reference_rect = Rect2(611, 146, 52, 36)
+
+[node name="Flowers_Window_Right" type="Node3D" parent="Elements/Flowers" unique_id=1002829372 instance=ExtResource("element")]
+position = Vector3(6.9080763, 8.330897, -3.087762)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_86")
+pixel_size = 0.001894151
+size_scale = Vector2(1, 0.5880296)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(170, 69, 953, 1120)
+baked_alpha_source = "res://worlds/church/assets/building/植物花艺/P12_后墙右窗下小花.png"
+baked_alpha_modified = 1792854805
+metadata/reference_rect = Rect2(1009, 146, 52, 36)
+
+[node name="Flowers_Side_Left" type="Node3D" parent="Elements/Flowers" unique_id=1638587225 instance=ExtResource("element")]
+position = Vector3(-21.8, 0, 14.2)
+rotation = Vector3(0, 1.5707963, 0)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_87")
+pixel_size = 0.002420914
+size_scale = Vector2(1, 0.9836909)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(70, 35, 901, 1432)
+baked_alpha_source = "res://worlds/church/assets/building/植物花艺/P13_左边缘侧廊花盆.png"
+baked_alpha_modified = 1792854548
+metadata/reference_rect = Rect2(-25, 349, 62, 97)
+
+[node name="Flowers_Side_Right" type="Node3D" parent="Elements/Flowers" unique_id=2111943131 instance=ExtResource("element")]
+position = Vector3(21.8, 0, 16.05)
+rotation = Vector3(0, -1.5707963, 0)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_88")
+pixel_size = 0.002318006
+size_scale = Vector2(1, 1.0287977)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(52, 43, 941, 1431)
+baked_alpha_source = "res://worlds/church/assets/building/植物花艺/P14_右边缘侧廊花盆.png"
+baked_alpha_modified = 1792854857
+metadata/reference_rect = Rect2(1635, 349, 62, 97)
+
+[node name="Banners" type="Node3D" parent="Elements" unique_id=1461900209]
+
+[node name="Banner_Front_Left" type="Node3D" parent="Elements/Banners" unique_id=1774197339 instance=ExtResource("element")]
+position = Vector3(-16.474073, 5.908375, 13.312857)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("banner_left")
+pixel_size = 0.02124656
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(4, 4, 85, 275)
+baked_alpha_source = "res://worlds/church/assets/building/banner_left.png"
+baked_alpha_modified = 1795334757
+metadata/reference_rect = Rect2(57, 224, 58, 266)
+
+[node name="Banner_Front_Right" type="Node3D" parent="Elements/Banners" unique_id=321079241 instance=ExtResource("element")]
+position = Vector3(16.474073, 5.908375, 13.312857)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("banner_right")
+pixel_size = 0.03158272
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(4, 4, 56, 185)
+baked_alpha_source = "res://worlds/church/assets/building/banner_right.png"
+baked_alpha_modified = 1795334757
+metadata/reference_rect = Rect2(1557, 224, 58, 266)
+
+[node name="Banner_Middle_Left" type="Node3D" parent="Elements/Banners" unique_id=2111874142 instance=ExtResource("element")]
+position = Vector3(-15.734742, 6.4294305, 6.700302)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("banner_left")
+pixel_size = 0.02020592
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(4, 4, 85, 275)
+baked_alpha_source = "res://worlds/church/assets/building/banner_left.png"
+baked_alpha_modified = 1795334757
+metadata/reference_rect = Rect2(225, 145, 61, 205)
+
+[node name="Banner_Middle_Right" type="Node3D" parent="Elements/Banners" unique_id=1246348884 instance=ExtResource("element")]
+position = Vector3(15.734742, 6.4294305, 6.700302)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("banner_right")
+pixel_size = 0.03003583
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(4, 4, 56, 185)
+baked_alpha_source = "res://worlds/church/assets/building/banner_right.png"
+baked_alpha_modified = 1795334757
+metadata/reference_rect = Rect2(1386, 145, 61, 205)
+
+[node name="Banner_Rear_Left" type="Node3D" parent="Elements/Banners" unique_id=1558406244 instance=ExtResource("element")]
+position = Vector3(-16.309294, 6.3416157, -3.550632)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("banner_left")
+pixel_size = 0.02104425
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(4, 4, 85, 275)
+baked_alpha_source = "res://worlds/church/assets/building/banner_left.png"
+baked_alpha_modified = 1795334757
+metadata/reference_rect = Rect2(350, 78, 42, 165)
+
+[node name="Banner_Rear_Right" type="Node3D" parent="Elements/Banners" unique_id=1427943093 instance=ExtResource("element")]
+position = Vector3(16.309294, 6.3416157, -3.550632)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("banner_right")
+pixel_size = 0.03126000
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(4, 4, 56, 185)
+baked_alpha_source = "res://worlds/church/assets/building/banner_right.png"
+baked_alpha_modified = 1795334757
+metadata/reference_rect = Rect2(1280, 78, 42, 165)
+
+[node name="Banner_Apse_Left" type="Node3D" parent="Elements/Banners" unique_id=43327579 instance=ExtResource("element")]
+position = Vector3(-11.182253, 6.187042, -3.314276)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("banner_left")
+pixel_size = 0.01762310
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(4, 4, 85, 275)
+baked_alpha_source = "res://worlds/church/assets/building/banner_left.png"
+baked_alpha_modified = 1795334757
+metadata/reference_rect = Rect2(492, 111, 47, 139)
+
+[node name="Banner_Apse_Right" type="Node3D" parent="Elements/Banners" unique_id=1277495393 instance=ExtResource("element")]
+position = Vector3(11.182253, 6.187042, -3.314276)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("banner_right")
+pixel_size = 0.02621467
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(4, 4, 56, 185)
+baked_alpha_source = "res://worlds/church/assets/building/banner_right.png"
+baked_alpha_modified = 1795334757
+metadata/reference_rect = Rect2(1133, 111, 47, 139)
+
+[node name="Candles" type="Node3D" parent="Elements" unique_id=1777415013]
+
+[node name="Candelabrum_Aisle_Left" type="Node3D" parent="Elements/Candles" unique_id=1256778545 instance=ExtResource("element")]
+position = Vector3(-4.115593, 0, 17.00188)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_38")
+pixel_size = 0.00325981
+size_scale = Vector2(1, 0.8253926)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(223, 73, 579, 1377)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F15_左前走道落地烛台.png"
+baked_alpha_modified = 1792853836
+metadata/reference_rect = Rect2(571, 740, 99, 194)
+
+[node name="Candelabrum_Aisle_Right" type="Node3D" parent="Elements/Candles" unique_id=47678233 instance=ExtResource("element")]
+position = Vector3(4.115593, 0, 17.00188)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_39")
+pixel_size = 0.002917731
+size_scale = Vector2(1, 0.8745304)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(188, 33, 648, 1452)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F16_右前走道落地烛台.png"
+baked_alpha_modified = 1792854659
+metadata/reference_rect = Rect2(1002, 740, 99, 194)
+
+[node name="Candelabrum_Outer_Left" type="Node3D" parent="Elements/Candles" unique_id=1545972123 instance=ExtResource("element")]
+position = Vector3(-14.964921, 0, 10.841394)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_40")
+pixel_size = 0.002771152
+size_scale = Vector2(1, 1.1141965)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(207, 52, 612, 1408)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F17_左近景外侧落地烛台.png"
+baked_alpha_modified = 1792854702
+metadata/reference_rect = Rect2(174, 538, 71, 182)
+
+[node name="Candelabrum_Outer_Right" type="Node3D" parent="Elements/Candles" unique_id=1888830090 instance=ExtResource("element")]
+position = Vector3(14.964921, 0, 10.841394)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_41")
+pixel_size = 0.002735395
+size_scale = Vector2(1, 1.1090689)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(202, 53, 620, 1433)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F18_右近景外侧落地烛台.png"
+baked_alpha_modified = 1792854792
+metadata/reference_rect = Rect2(1427, 538, 71, 182)
+
+[node name="Candelabrum_Statue_Left" type="Node3D" parent="Elements/Candles" unique_id=1646984625 instance=ExtResource("element")]
+position = Vector3(-12.988568, 0, 6.577196)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_42")
+pixel_size = 0.002821892
+size_scale = Vector2(1, 0.9565247)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(218, 46, 588, 1431)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F19_左白像旁落地烛台.png"
+baked_alpha_modified = 1792854834
+metadata/reference_rect = Rect2(328, 474, 61, 142)
+
+[node name="Candelabrum_Statue_Right" type="Node3D" parent="Elements/Candles" unique_id=1980214416 instance=ExtResource("element")]
+position = Vector3(12.988568, 0, 6.577196)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_43")
+pixel_size = 0.002720119
+size_scale = Vector2(1, 0.9943978)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(207, 45, 610, 1428)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F20_右白像旁落地烛台.png"
+baked_alpha_modified = 1792855037
+metadata/reference_rect = Rect2(1283, 474, 61, 142)
+
+[node name="Candelabrum_Platform_Left" type="Node3D" parent="Elements/Candles" unique_id=4799418 instance=ExtResource("element")]
+position = Vector3(-13.725013, 2.31, -0.9)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_44")
+pixel_size = 0.002821594
+size_scale = Vector2(1, 1.1987565)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(203, 38, 616, 1453)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F21_左台上外侧落地烛台.png"
+baked_alpha_modified = 1792855076
+metadata/reference_rect = Rect2(349, 277, 58, 164)
+
+[node name="Candelabrum_Platform_Right" type="Node3D" parent="Elements/Candles" unique_id=1534968668 instance=ExtResource("element")]
+position = Vector3(13.725013, 2.31, -0.9)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_45")
+pixel_size = 0.002728575
+size_scale = Vector2(1, 1.2684313)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(193, 42, 637, 1419)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F22_右台上外侧落地烛台.png"
+baked_alpha_modified = 1792855130
+metadata/reference_rect = Rect2(1265, 277, 58, 164)
+
+[node name="Candelabrum_Altar_Left" type="Node3D" parent="Elements/Candles" unique_id=912441770 instance=ExtResource("element")]
+position = Vector3(-9.216928, 2.31, -1)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_46")
+pixel_size = 0.002915958
+size_scale = Vector2(1, 1.1561319)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(216, 64, 592, 1399)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F23_左台上内侧落地烛台.png"
+baked_alpha_modified = 1792855181
+metadata/reference_rect = Rect2(509, 272, 56, 153)
+
+[node name="Candelabrum_Altar_Right" type="Node3D" parent="Elements/Candles" unique_id=1438441599 instance=ExtResource("element")]
+position = Vector3(9.216928, 2.31, -1)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_47")
+pixel_size = 0.002647618
+size_scale = Vector2(1, 1.2379133)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(191, 47, 651, 1438)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F24_右台上内侧落地烛台.png"
+baked_alpha_modified = 1792855236
+metadata/reference_rect = Rect2(1107, 272, 56, 153)
+
+[node name="Wall_Sconce_Left" type="Node3D" parent="Elements/Candles" unique_id=237901566 instance=ExtResource("element")]
+position = Vector3(-17.399244, 9.091061, 6.813559)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_54")
+pixel_size = 0.001253849
+size_scale = Vector2(1, 1.1774656)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(60, 106, 905, 1280)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F31_左后上方壁烛灯.png"
+baked_alpha_modified = 1792853890
+metadata/reference_rect = Rect2(171, 170, 42, 70)
+
+[node name="Wall_Sconce_Right" type="Node3D" parent="Elements/Candles" unique_id=1969019449 instance=ExtResource("element")]
+position = Vector3(17.45328, 9.091061, 6.813559)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_55")
+pixel_size = 0.001191947
+size_scale = Vector2(1, 1.1497585)
+collision_mode = 2
+collision_depth = 0.35
+tint = Color(1, 0.97, 0.9, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(37, 45, 952, 1379)
+baked_alpha_source = "res://worlds/church/assets/building/家具陈设/F32_右后上方壁烛灯.png"
+baked_alpha_modified = 1792854145
+metadata/reference_rect = Rect2(1461, 170, 42, 70)
+
+[node name="Railings" type="Node3D" parent="Elements" unique_id=1857844850]
+
+[node name="Front_Rail_Left" type="Node3D" parent="Elements/Railings" unique_id=1964504354 instance=ExtResource("element")]
+position = Vector3(-10.1305, 0, 19.97573)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_20")
+pixel_size = 0.007469424
+size_scale = Vector2(1, 0.7130945)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.54, 0.56, 0.59, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(32, 193, 1472, 624)
+baked_alpha_source = "res://worlds/church/assets/building/A21_前景左木栏杆.png"
+baked_alpha_modified = 1792855184
+metadata/reference_rect = Rect2(-95, 883, 655, 198)
+
+[node name="Front_Rail_Right" type="Node3D" parent="Elements/Railings" unique_id=666525160 instance=ExtResource("element")]
+position = Vector3(10.1305, 0, 19.97573)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_21")
+pixel_size = 0.007295947
+size_scale = Vector2(1, 0.6719043)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.54, 0.56, 0.59, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(13, 167, 1507, 677)
+baked_alpha_source = "res://worlds/church/assets/building/A22_前景右木栏杆.png"
+baked_alpha_modified = 1792855381
+metadata/reference_rect = Rect2(1112, 883, 655, 198)
+
+[node name="Side_Rail_Left" type="Node3D" parent="Elements/Railings" unique_id=1699484228 instance=ExtResource("element")]
+position = Vector3(-20.9, 0, 7.5)
+rotation = Vector3(0, 1.5707963, 0)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_22")
+pixel_size = 0.005347339
+size_scale = Vector2(1, 0.941195)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.54, 0.56, 0.59, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(1, 118, 1533, 741)
+baked_alpha_source = "res://worlds/church/assets/building/A23_左侧廊木栏杆.png"
+baked_alpha_modified = 1792855425
+metadata/reference_rect = Rect2(-180, 415, 270, 123)
+
+[node name="Side_Rail_Right" type="Node3D" parent="Elements/Railings" unique_id=131499488 instance=ExtResource("element")]
+position = Vector3(20.9, 0, 7.5)
+rotation = Vector3(0, -1.5707963, 0)
+script = ExtResource("5_5mkhq")
+texture = ExtResource("tex_23")
+pixel_size = 0.005340371
+size_scale = Vector2(1, 1.0134461)
+collision_mode = 1
+collision_depth = 0.35
+tint = Color(0.54, 0.56, 0.59, 1)
+receive_lighting = false
+baked_alpha_bounds = Rect2(1, 146, 1534, 690)
+baked_alpha_source = "res://worlds/church/assets/building/A24_右侧廊木栏杆.png"
+baked_alpha_modified = 1792855469
+metadata/reference_rect = Rect2(1582, 415, 270, 123)
+
+[node name="Atmosphere" type="Node3D" parent="." unique_id=1866741020]
+
+[node name="WindowLightPool0" type="MeshInstance3D" parent="Atmosphere" unique_id=1014696483]
+transform = Transform3D(0.9135454, 0, -0.40673664, 0, 1, 0, 0.40673664, 0, 0.9135454, -1.3330754, 0.035, 4.2889357)
+cast_shadow = 0
+mesh = SubResource("glass_mesh")
+
+[node name="WindowLightPool1" type="MeshInstance3D" parent="Atmosphere" unique_id=1885017355]
+transform = Transform3D(0.9135454, 0, -0.40673664, 0, 1, 0, 0.40673664, 0, 0.9135454, 0.9261494, 0.035, 11.020373)
+cast_shadow = 0
+mesh = SubResource("glass_mesh")
+
+[node name="WindowLightPool2" type="MeshInstance3D" parent="Atmosphere" unique_id=999077050]
+transform = Transform3D(0.9135454, 0, -0.40673664, 0, 1, 0, 0.40673664, 0, 0.9135454, -0.2201838, 0.035, 15.819829)
+cast_shadow = 0
+mesh = SubResource("glass_mesh")
+
+[node name="WindowLightPool3" type="MeshInstance3D" parent="Atmosphere" unique_id=20510329]
+transform = Transform3D(0.9135454, 0, -0.40673664, 0, 1, 0, 0.40673664, 0, 0.9135454, 9.392538, 0.035, 10.104003)
+cast_shadow = 0
+mesh = SubResource("glass_mesh")
+
+[node name="WindowLightPool4" type="MeshInstance3D" parent="Atmosphere" unique_id=1040490714]
+transform = Transform3D(0.9135454, 0, -0.40673664, 0, 1, 0, 0.40673664, 0, 0.9135454, -11.558192, 0.035, 4.0220504)
+cast_shadow = 0
+mesh = SubResource("glass_mesh")
+
+[node name="BeamPivot0" type="Node3D" parent="Atmosphere" unique_id=1823651268]
+transform = Transform3D(1, 0, 0, 0, 0.88294756, 0.46947157, 0, -0.46947157, 0.88294756, -4.0884333, 12.914529, 14.317732)
+
+[node name="Sunbeam" type="MeshInstance3D" parent="Atmosphere/BeamPivot0" unique_id=1490783401]
+transform = Transform3D(1.2319223, -2.155143, 0, 0.29918113, 8.874118, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("beam_mesh")
+
+[node name="BeamPivot1" type="Node3D" parent="Atmosphere" unique_id=636386420]
+transform = Transform3D(1, 0, 0, 0, 0.88294756, 0.46947157, 0, -0.46947157, 0.88294756, -1.0458782, 12.40383, 14.589275)
+
+[node name="Sunbeam" type="MeshInstance3D" parent="Atmosphere/BeamPivot1" unique_id=692385701]
+transform = Transform3D(1.6347324, -1.9332901, 0, 0.31016695, 10.189389, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("beam_mesh")
+
+[node name="BeamPivot2" type="Node3D" parent="Atmosphere" unique_id=1730801750]
+transform = Transform3D(1, 0, 0, 0, 0.88294756, 0.46947157, 0, -0.46947157, 0.88294756, 4.286516, 12.48778, 14.544639)
+
+[node name="Sunbeam" type="MeshInstance3D" parent="Atmosphere/BeamPivot2" unique_id=1802888349]
+transform = Transform3D(1.7032447, 2.107603, 0, -0.37075537, 9.682298, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("beam_mesh")
+
+[node name="BeamPivot3" type="Node3D" parent="Atmosphere" unique_id=295714755]
+transform = Transform3D(1, 0, 0, 0, 0.88294756, 0.46947157, 0, -0.46947157, 0.88294756, 6.663512, 11.466382, 15.087726)
+
+[node name="Sunbeam" type="MeshInstance3D" parent="Atmosphere/BeamPivot3" unique_id=989299545]
+transform = Transform3D(0.7251677, 5.4987845, 0, -0.3913425, 10.189389, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("beam_mesh")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=659572356]
+transform = Transform3D(0.83867057, -0.4110443, 0.35731536, 0, 0.65605903, 0.75470958, -0.54463904, -0.63295271, 0.5502174, 16.50724497, 33.89780237, 27.30913073)
+projection = 1
+current = true
+size = 23.8
+near = 0.1
+far = 200.0
+script = ExtResource("church_camera")
+
+[node name="ColorFinish" type="CanvasLayer" parent="." unique_id=282261243]
+layer = 2
+
+[node name="SoftGlowAndVignette" type="ColorRect" parent="ColorFinish" unique_id=351928532]
+material = SubResource("finish_mat")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

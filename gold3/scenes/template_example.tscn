@@ -1,0 +1,73 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/scene_element.tscn" id="1_element"]
+[ext_resource type="Texture2D" path="res://assets/ground/T01_floor_stone.png" id="2_ground"]
+[ext_resource type="Texture2D" path="res://assets/elements/A03_rear_wall_pier.png" id="3_column"]
+[ext_resource type="Texture2D" path="res://assets/environment/sky.png" id="4_sky"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_sky"]
+panorama = ExtResource("4_sky")
+energy_multiplier = 0.75
+
+[sub_resource type="Sky" id="Sky_environment"]
+radiance_size = 2
+sky_material = SubResource("PanoramaSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_environment")
+sky_rotation = Vector3(0, 0.6, 0)
+ambient_light_source = 3
+ambient_light_color = Color(0.72, 0.78, 0.94, 1)
+ambient_light_energy = 0.7
+reflected_light_source = 2
+tonemap_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+albedo_texture = ExtResource("2_ground")
+texture_filter = 3
+roughness = 0.95
+uv1_scale = Vector3(3, 3, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+material = SubResource("StandardMaterial3D_ground")
+size = Vector2(16, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(16, 0.3, 12)
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -28, 0)
+light_color = Color(1, 0.94, 0.85, 1)
+light_energy = 0.8
+shadow_enabled = true
+directional_shadow_max_distance = 60.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("PlaneMesh_ground")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+position = Vector3(0, -0.15, 0)
+shape = SubResource("BoxShape3D_ground")
+
+[node name="Elements" type="Node3D" parent="."]
+
+[node name="ExampleColumn" parent="Elements" instance=ExtResource("1_element")]
+texture = ExtResource("3_column")
+pixel_size = 0.005
+collision_depth = 0.55
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 9.0, 21.0)
+rotation_degrees = Vector3(-17.2, 0, 0)
+current = true
+fov = 35.0
+near = 0.1
+far = 200.0

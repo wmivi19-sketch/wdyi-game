@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/scene_sequence.gd" id="sequence"]
+[ext_resource type="Script" path="res://scripts/prologue.gd" id="prologue"]
+
+[node name="SceneSequence" type="Node3D"]
+script = ExtResource("sequence")
+
+[node name="Stage" type="Node3D" parent="."]
+
+[node name="Prologue" type="CanvasLayer" parent="."]
+script = ExtResource("prologue")

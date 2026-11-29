@@ -1,0 +1,4406 @@
+[gd_scene load_steps=48 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/elements/A01_pointed_window_frame.png" id="A01"]
+[ext_resource type="Texture2D" path="res://assets/elements/A02_window_sill.png" id="A02"]
+[ext_resource type="Texture2D" path="res://assets/elements/A03_rear_wall_pier.png" id="A03"]
+[ext_resource type="Texture2D" path="res://assets/elements/A04_rear_solid_wall.png" id="A04"]
+[ext_resource type="Texture2D" path="res://assets/elements/A05_under_window_dado.png" id="A05"]
+[ext_resource type="Texture2D" path="res://assets/elements/A06_rear_base_molding.png" id="A06"]
+[ext_resource type="Texture2D" path="res://assets/elements/A07_rear_upper_cornice.png" id="A07"]
+[ext_resource type="Texture2D" path="res://assets/elements/A08_rear_top_cap.png" id="A08"]
+[ext_resource type="Texture2D" path="res://assets/elements/E01_candle_flame.png" id="E01"]
+[ext_resource type="Texture2D" path="res://assets/elements/E02_candle_glow.png" id="E02"]
+[ext_resource type="Texture2D" path="res://assets/elements/E03_stained_glass_projection.png" id="E03"]
+[ext_resource type="Texture2D" path="res://assets/elements/E04_window_light_beam.png" id="E04"]
+[ext_resource type="Texture2D" path="res://assets/elements/E05_floating_dust.png" id="E05"]
+[ext_resource type="Texture2D" path="res://assets/elements/F01_foreground_blind_arch_frame.png" id="F01"]
+[ext_resource type="Texture2D" path="res://assets/elements/F02_foreground_recess_panel.png" id="F02"]
+[ext_resource type="Texture2D" path="res://assets/elements/F03_foreground_wall_pier.png" id="F03"]
+[ext_resource type="Texture2D" path="res://assets/elements/F04_foreground_coping.png" id="F04"]
+[ext_resource type="Texture2D" path="res://assets/elements/P01_wall_candelabrum.png" id="P01"]
+[ext_resource type="Texture2D" path="res://assets/elements/P02_single_candle.png" id="P02"]
+[ext_resource type="Texture2D" path="res://assets/elements/W01_stained_glass.png" id="W01"]
+[ext_resource type="Texture2D" path="res://assets/elements/W02_stained_glass.png" id="W02"]
+[ext_resource type="Texture2D" path="res://assets/elements/W03_stained_glass.png" id="W03"]
+[ext_resource type="Texture2D" path="res://assets/elements/W04_stained_glass.png" id="W04"]
+[ext_resource type="Texture2D" path="res://assets/elements/W05_stained_glass.png" id="W05"]
+[ext_resource type="Texture2D" path="res://assets/elements/W06_stained_glass.png" id="W06"]
+[ext_resource type="Texture2D" path="res://assets/elements/W07_stained_glass.png" id="W07"]
+[ext_resource type="Texture2D" path="res://assets/elements/W08_stained_glass.png" id="W08"]
+[ext_resource type="Texture2D" path="res://assets/ground/T01_floor_stone.png" id="floor"]
+[ext_resource type="Script" path="res://scripts/corridor_atmosphere.gd" id="atmosphere"]
+[ext_resource type="Script" path="res://scripts/corridor_camera.gd" id="camera"]
+[ext_resource type="Shader" path="res://shaders/corridor_floor.gdshader" id="floor_shader"]
+
+[sub_resource type="Environment" id="CathedralEnvironment"]
+background_mode = 1
+background_color = Color(0.021, 0.026, 0.055, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.75, 0.68, 0.70, 1)
+ambient_light_energy = 0.63
+reflected_light_source = 2
+tonemap_mode = 0
+fog_enabled = true
+fog_light_color = Color(0.15, 0.17, 0.26, 1)
+fog_light_energy = 0.22
+fog_density = 0.0015
+
+[sub_resource type="StandardMaterial3D" id="Masonry"]
+albedo_color = Color(0.47, 0.43, 0.47, 1)
+albedo_texture = ExtResource("floor")
+uv1_scale = Vector3(2, 3, 1)
+roughness = 0.85
+texture_filter = 3
+
+[sub_resource type="StandardMaterial3D" id="DarkMasonry"]
+albedo_color = Color(0.23, 0.24, 0.33, 1)
+albedo_texture = ExtResource("floor")
+uv1_scale = Vector3(2, 2, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="CopingStone"]
+albedo_color = Color(0.35, 0.32, 0.36, 1)
+albedo_texture = ExtResource("floor")
+uv1_scale = Vector3(1, 0.3, 1)
+roughness = 0.63
+
+[sub_resource type="StandardMaterial3D" id="RoofSlate"]
+albedo_color = Color(0.19, 0.18, 0.23, 1)
+albedo_texture = ExtResource("floor")
+uv1_scale = Vector3(32, 7, 1)
+roughness = 0.92
+
+[sub_resource type="ShaderMaterial" id="IlluminatedFloor"]
+shader = ExtResource("floor_shader")
+shader_parameter/stone_texture = ExtResource("floor")
+shader_parameter/projection_texture = ExtResource("E03")
+shader_parameter/projection_energy = 1.10
+
+[sub_resource type="PlaneMesh" id="WalkwayMesh"]
+size = Vector2(90, 5.7)
+material = SubResource("IlluminatedFloor")
+
+[sub_resource type="PlaneMesh" id="RoofMesh"]
+size = Vector2(140, 28)
+material = SubResource("RoofSlate")
+
+[sub_resource type="BoxShape3D" id="WalkwayCollision"]
+size = Vector3(90, 0.4, 5.7)
+
+[sub_resource type="BoxShape3D" id="RearWallCollision"]
+size = Vector3(90, 9.2, 0.8)
+
+[sub_resource type="BoxShape3D" id="FrontWallCollision"]
+size = Vector3(90, 6.3, 0.7)
+
+[sub_resource type="BoxMesh" id="RearWallMesh"]
+size = Vector3(5.050000, 9.200000, 0.800000)
+material = SubResource("Masonry")
+
+[sub_resource type="BoxMesh" id="FrontWallMesh"]
+size = Vector3(5.050000, 6.300000, 0.700000)
+material = SubResource("DarkMasonry")
+
+[sub_resource type="BoxMesh" id="CopingMesh"]
+size = Vector3(1.000000, 0.360000, 0.950000)
+material = SubResource("CopingStone")
+
+[sub_resource type="BoxMesh" id="RearCapMesh"]
+size = Vector3(1.250000, 0.360000, 0.950000)
+material = SubResource("CopingStone")
+
+[sub_resource type="BoxMesh" id="FloorEdgeMesh"]
+size = Vector3(90.000000, 0.400000, 5.700000)
+material = SubResource("DarkMasonry")
+
+[node name="StainedGlassCorridor" type="Node3D"]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("CathedralEnvironment")
+
+[node name="MoonlitFill" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48.000000, -25.000000, 0.000000)
+light_color = Color(0.58, 0.67, 0.90, 1)
+light_energy = 0.30
+shadow_enabled = true
+directional_shadow_max_distance = 70.0
+
+[node name="WarmRim" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-28.000000, 135.000000, 0.000000)
+light_color = Color(1, 0.77, 0.47, 1)
+light_energy = 0.35
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+
+[node name="StoneWalkway" type="MeshInstance3D" parent="Ground"]
+position = Vector3(20.000000, 0.000000, 2.850000)
+mesh = SubResource("WalkwayMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+position = Vector3(20.000000, -0.200000, 2.850000)
+shape = SubResource("WalkwayCollision")
+
+[node name="Foundation" type="MeshInstance3D" parent="Ground"]
+position = Vector3(20.000000, -0.220000, 2.850000)
+mesh = SubResource("FloorEdgeMesh")
+
+[node name="Architecture" type="Node3D" parent="."]
+
+
+[node name="SlateRoof" type="MeshInstance3D" parent="Architecture"]
+position = Vector3(10.000000, 9.120000, -14.400000)
+mesh = SubResource("RoofMesh")
+
+[node name="RearWall" type="StaticBody3D" parent="Architecture"]
+
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/RearWall"]
+position = Vector3(20.000000, 4.500000, -0.500000)
+shape = SubResource("RearWallCollision")
+
+[node name="FrontWall" type="StaticBody3D" parent="Architecture"]
+
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/FrontWall"]
+position = Vector3(20.000000, -2.850000, 5.700000)
+shape = SubResource("FrontWallCollision")
+
+[node name="Bay00" type="Node3D" parent="Architecture/RearWall"]
+position = Vector3(-22.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/RearWall/Bay00"]
+position = Vector3(0.000000, 4.500000, -0.500000)
+mesh = SubResource("RearWallMesh")
+layers = 2
+
+[node name="Dado" type="Sprite3D" parent="Architecture/RearWall/Bay00"]
+position = Vector3(0.000000, 0.490000, -0.030000)
+scale = Vector3(0.569205, 0.377724, 1.000000)
+texture = ExtResource("A05")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.7, 0.69, 0.76, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Plinth" type="Sprite3D" parent="Architecture/RearWall/Bay00"]
+position = Vector3(0.000000, 0.152335, 0.050000)
+scale = Vector3(0.499514, 0.229075, 1.000000)
+texture = ExtResource("A06")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.68, 0.67, 0.75, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperFrieze" type="Sprite3D" parent="Architecture/RearWall/Bay00"]
+position = Vector3(0.000000, 8.384305, 0.030000)
+scale = Vector3(0.482564, 0.390728, 1.000000)
+texture = ExtResource("A07")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.67, 0.65, 0.73, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CrownBand" type="Sprite3D" parent="Architecture/RearWall/Bay00"]
+position = Vector3(-0.001264, 8.795385, 0.030000)
+scale = Vector3(0.505679, 0.307692, 1.000000)
+texture = ExtResource("A08")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.58, 0.57, 0.65, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Window" type="Node3D" parent="Architecture/RearWall/Bay00"]
+
+
+[node name="StoneSurround" type="Sprite3D" parent="Architecture/RearWall/Bay00/Window"]
+position = Vector3(0.000000, 4.315034, 0.160000)
+scale = Vector3(0.940771, 0.940771, 1.000000)
+texture = ExtResource("A01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.8, 0.77, 0.82, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Glass" type="Sprite3D" parent="Architecture/RearWall/Bay00/Window"]
+position = Vector3(-0.003387, 3.656871, 0.125000)
+texture = ExtResource("W01")
+pixel_size = 0.003833643250688705
+shaded = false
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+cast_shadow = 0
+
+[node name="Sill" type="Sprite3D" parent="Architecture/RearWall/Bay00/Window"]
+position = Vector3(0.000000, 0.943902, 0.260000)
+scale = Vector3(0.388889, 0.282927, 1.000000)
+texture = ExtResource("A02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.82, 0.8, 0.86, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Bay01" type="Node3D" parent="Architecture/RearWall"]
+position = Vector3(-17.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/RearWall/Bay01"]
+position = Vector3(0.000000, 4.500000, -0.500000)
+mesh = SubResource("RearWallMesh")
+layers = 2
+
+[node name="Dado" type="Sprite3D" parent="Architecture/RearWall/Bay01"]
+position = Vector3(0.000000, 0.490000, -0.030000)
+scale = Vector3(0.569205, 0.377724, 1.000000)
+texture = ExtResource("A05")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.7, 0.69, 0.76, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Plinth" type="Sprite3D" parent="Architecture/RearWall/Bay01"]
+position = Vector3(0.000000, 0.152335, 0.050000)
+scale = Vector3(0.499514, 0.229075, 1.000000)
+texture = ExtResource("A06")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.68, 0.67, 0.75, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperFrieze" type="Sprite3D" parent="Architecture/RearWall/Bay01"]
+position = Vector3(0.000000, 8.384305, 0.030000)
+scale = Vector3(0.482564, 0.390728, 1.000000)
+texture = ExtResource("A07")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.67, 0.65, 0.73, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CrownBand" type="Sprite3D" parent="Architecture/RearWall/Bay01"]
+position = Vector3(-0.001264, 8.795385, 0.030000)
+scale = Vector3(0.505679, 0.307692, 1.000000)
+texture = ExtResource("A08")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.58, 0.57, 0.65, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Window" type="Node3D" parent="Architecture/RearWall/Bay01"]
+
+
+[node name="StoneSurround" type="Sprite3D" parent="Architecture/RearWall/Bay01/Window"]
+position = Vector3(0.000000, 4.315034, 0.160000)
+scale = Vector3(0.940771, 0.940771, 1.000000)
+texture = ExtResource("A01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.8, 0.77, 0.82, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Glass" type="Sprite3D" parent="Architecture/RearWall/Bay01/Window"]
+position = Vector3(-0.003387, 3.656871, 0.125000)
+texture = ExtResource("W01")
+pixel_size = 0.003833643250688705
+shaded = false
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+cast_shadow = 0
+
+[node name="Sill" type="Sprite3D" parent="Architecture/RearWall/Bay01/Window"]
+position = Vector3(0.000000, 0.943902, 0.260000)
+scale = Vector3(0.388889, 0.282927, 1.000000)
+texture = ExtResource("A02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.82, 0.8, 0.86, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Bay02" type="Node3D" parent="Architecture/RearWall"]
+position = Vector3(-12.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/RearWall/Bay02"]
+position = Vector3(0.000000, 4.500000, -0.500000)
+mesh = SubResource("RearWallMesh")
+layers = 2
+
+[node name="Dado" type="Sprite3D" parent="Architecture/RearWall/Bay02"]
+position = Vector3(0.000000, 0.490000, -0.030000)
+scale = Vector3(0.569205, 0.377724, 1.000000)
+texture = ExtResource("A05")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.7, 0.69, 0.76, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Plinth" type="Sprite3D" parent="Architecture/RearWall/Bay02"]
+position = Vector3(0.000000, 0.152335, 0.050000)
+scale = Vector3(0.499514, 0.229075, 1.000000)
+texture = ExtResource("A06")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.68, 0.67, 0.75, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperFrieze" type="Sprite3D" parent="Architecture/RearWall/Bay02"]
+position = Vector3(0.000000, 8.384305, 0.030000)
+scale = Vector3(0.482564, 0.390728, 1.000000)
+texture = ExtResource("A07")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.67, 0.65, 0.73, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CrownBand" type="Sprite3D" parent="Architecture/RearWall/Bay02"]
+position = Vector3(-0.001264, 8.795385, 0.030000)
+scale = Vector3(0.505679, 0.307692, 1.000000)
+texture = ExtResource("A08")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.58, 0.57, 0.65, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Window" type="Node3D" parent="Architecture/RearWall/Bay02"]
+
+
+[node name="StoneSurround" type="Sprite3D" parent="Architecture/RearWall/Bay02/Window"]
+position = Vector3(0.000000, 4.315034, 0.160000)
+scale = Vector3(0.940771, 0.940771, 1.000000)
+texture = ExtResource("A01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.8, 0.77, 0.82, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Glass" type="Sprite3D" parent="Architecture/RearWall/Bay02/Window"]
+position = Vector3(-0.003387, 3.656871, 0.125000)
+texture = ExtResource("W02")
+pixel_size = 0.003833643250688705
+shaded = false
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+cast_shadow = 0
+
+[node name="Sill" type="Sprite3D" parent="Architecture/RearWall/Bay02/Window"]
+position = Vector3(0.000000, 0.943902, 0.260000)
+scale = Vector3(0.388889, 0.282927, 1.000000)
+texture = ExtResource("A02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.82, 0.8, 0.86, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Bay03" type="Node3D" parent="Architecture/RearWall"]
+position = Vector3(-7.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/RearWall/Bay03"]
+position = Vector3(0.000000, 4.500000, -0.500000)
+mesh = SubResource("RearWallMesh")
+layers = 2
+
+[node name="Dado" type="Sprite3D" parent="Architecture/RearWall/Bay03"]
+position = Vector3(0.000000, 0.490000, -0.030000)
+scale = Vector3(0.569205, 0.377724, 1.000000)
+texture = ExtResource("A05")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.7, 0.69, 0.76, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Plinth" type="Sprite3D" parent="Architecture/RearWall/Bay03"]
+position = Vector3(0.000000, 0.152335, 0.050000)
+scale = Vector3(0.499514, 0.229075, 1.000000)
+texture = ExtResource("A06")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.68, 0.67, 0.75, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperFrieze" type="Sprite3D" parent="Architecture/RearWall/Bay03"]
+position = Vector3(0.000000, 8.384305, 0.030000)
+scale = Vector3(0.482564, 0.390728, 1.000000)
+texture = ExtResource("A07")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.67, 0.65, 0.73, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CrownBand" type="Sprite3D" parent="Architecture/RearWall/Bay03"]
+position = Vector3(-0.001264, 8.795385, 0.030000)
+scale = Vector3(0.505679, 0.307692, 1.000000)
+texture = ExtResource("A08")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.58, 0.57, 0.65, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Window" type="Node3D" parent="Architecture/RearWall/Bay03"]
+
+
+[node name="StoneSurround" type="Sprite3D" parent="Architecture/RearWall/Bay03/Window"]
+position = Vector3(0.000000, 4.315034, 0.160000)
+scale = Vector3(0.940771, 0.940771, 1.000000)
+texture = ExtResource("A01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.8, 0.77, 0.82, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Glass" type="Sprite3D" parent="Architecture/RearWall/Bay03/Window"]
+position = Vector3(-0.003387, 3.656871, 0.125000)
+texture = ExtResource("W03")
+pixel_size = 0.003833643250688705
+shaded = false
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+cast_shadow = 0
+
+[node name="Sill" type="Sprite3D" parent="Architecture/RearWall/Bay03/Window"]
+position = Vector3(0.000000, 0.943902, 0.260000)
+scale = Vector3(0.388889, 0.282927, 1.000000)
+texture = ExtResource("A02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.82, 0.8, 0.86, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Bay04" type="Node3D" parent="Architecture/RearWall"]
+position = Vector3(-2.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/RearWall/Bay04"]
+position = Vector3(0.000000, 4.500000, -0.500000)
+mesh = SubResource("RearWallMesh")
+layers = 2
+
+[node name="Dado" type="Sprite3D" parent="Architecture/RearWall/Bay04"]
+position = Vector3(0.000000, 0.490000, -0.030000)
+scale = Vector3(0.569205, 0.377724, 1.000000)
+texture = ExtResource("A05")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.7, 0.69, 0.76, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Plinth" type="Sprite3D" parent="Architecture/RearWall/Bay04"]
+position = Vector3(0.000000, 0.152335, 0.050000)
+scale = Vector3(0.499514, 0.229075, 1.000000)
+texture = ExtResource("A06")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.68, 0.67, 0.75, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperFrieze" type="Sprite3D" parent="Architecture/RearWall/Bay04"]
+position = Vector3(0.000000, 8.384305, 0.030000)
+scale = Vector3(0.482564, 0.390728, 1.000000)
+texture = ExtResource("A07")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.67, 0.65, 0.73, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CrownBand" type="Sprite3D" parent="Architecture/RearWall/Bay04"]
+position = Vector3(-0.001264, 8.795385, 0.030000)
+scale = Vector3(0.505679, 0.307692, 1.000000)
+texture = ExtResource("A08")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.58, 0.57, 0.65, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Window" type="Node3D" parent="Architecture/RearWall/Bay04"]
+
+
+[node name="StoneSurround" type="Sprite3D" parent="Architecture/RearWall/Bay04/Window"]
+position = Vector3(0.000000, 4.315034, 0.160000)
+scale = Vector3(0.940771, 0.940771, 1.000000)
+texture = ExtResource("A01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.8, 0.77, 0.82, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Glass" type="Sprite3D" parent="Architecture/RearWall/Bay04/Window"]
+position = Vector3(-0.003387, 3.656871, 0.125000)
+texture = ExtResource("W04")
+pixel_size = 0.003833643250688705
+shaded = false
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+cast_shadow = 0
+
+[node name="Sill" type="Sprite3D" parent="Architecture/RearWall/Bay04/Window"]
+position = Vector3(0.000000, 0.943902, 0.260000)
+scale = Vector3(0.388889, 0.282927, 1.000000)
+texture = ExtResource("A02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.82, 0.8, 0.86, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Bay05" type="Node3D" parent="Architecture/RearWall"]
+position = Vector3(2.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/RearWall/Bay05"]
+position = Vector3(0.000000, 4.500000, -0.500000)
+mesh = SubResource("RearWallMesh")
+layers = 2
+
+[node name="Dado" type="Sprite3D" parent="Architecture/RearWall/Bay05"]
+position = Vector3(0.000000, 0.490000, -0.030000)
+scale = Vector3(0.569205, 0.377724, 1.000000)
+texture = ExtResource("A05")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.7, 0.69, 0.76, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Plinth" type="Sprite3D" parent="Architecture/RearWall/Bay05"]
+position = Vector3(0.000000, 0.152335, 0.050000)
+scale = Vector3(0.499514, 0.229075, 1.000000)
+texture = ExtResource("A06")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.68, 0.67, 0.75, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperFrieze" type="Sprite3D" parent="Architecture/RearWall/Bay05"]
+position = Vector3(0.000000, 8.384305, 0.030000)
+scale = Vector3(0.482564, 0.390728, 1.000000)
+texture = ExtResource("A07")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.67, 0.65, 0.73, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CrownBand" type="Sprite3D" parent="Architecture/RearWall/Bay05"]
+position = Vector3(-0.001264, 8.795385, 0.030000)
+scale = Vector3(0.505679, 0.307692, 1.000000)
+texture = ExtResource("A08")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.58, 0.57, 0.65, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Window" type="Node3D" parent="Architecture/RearWall/Bay05"]
+
+
+[node name="StoneSurround" type="Sprite3D" parent="Architecture/RearWall/Bay05/Window"]
+position = Vector3(0.000000, 4.315034, 0.160000)
+scale = Vector3(0.940771, 0.940771, 1.000000)
+texture = ExtResource("A01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.8, 0.77, 0.82, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Glass" type="Sprite3D" parent="Architecture/RearWall/Bay05/Window"]
+position = Vector3(-0.003387, 3.656871, 0.125000)
+texture = ExtResource("W05")
+pixel_size = 0.003833643250688705
+shaded = false
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+cast_shadow = 0
+
+[node name="Sill" type="Sprite3D" parent="Architecture/RearWall/Bay05/Window"]
+position = Vector3(0.000000, 0.943902, 0.260000)
+scale = Vector3(0.388889, 0.282927, 1.000000)
+texture = ExtResource("A02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.82, 0.8, 0.86, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Bay06" type="Node3D" parent="Architecture/RearWall"]
+position = Vector3(7.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/RearWall/Bay06"]
+position = Vector3(0.000000, 4.500000, -0.500000)
+mesh = SubResource("RearWallMesh")
+layers = 2
+
+[node name="Dado" type="Sprite3D" parent="Architecture/RearWall/Bay06"]
+position = Vector3(0.000000, 0.490000, -0.030000)
+scale = Vector3(0.569205, 0.377724, 1.000000)
+texture = ExtResource("A05")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.7, 0.69, 0.76, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Plinth" type="Sprite3D" parent="Architecture/RearWall/Bay06"]
+position = Vector3(0.000000, 0.152335, 0.050000)
+scale = Vector3(0.499514, 0.229075, 1.000000)
+texture = ExtResource("A06")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.68, 0.67, 0.75, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperFrieze" type="Sprite3D" parent="Architecture/RearWall/Bay06"]
+position = Vector3(0.000000, 8.384305, 0.030000)
+scale = Vector3(0.482564, 0.390728, 1.000000)
+texture = ExtResource("A07")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.67, 0.65, 0.73, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CrownBand" type="Sprite3D" parent="Architecture/RearWall/Bay06"]
+position = Vector3(-0.001264, 8.795385, 0.030000)
+scale = Vector3(0.505679, 0.307692, 1.000000)
+texture = ExtResource("A08")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.58, 0.57, 0.65, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Window" type="Node3D" parent="Architecture/RearWall/Bay06"]
+
+
+[node name="StoneSurround" type="Sprite3D" parent="Architecture/RearWall/Bay06/Window"]
+position = Vector3(0.000000, 4.315034, 0.160000)
+scale = Vector3(0.940771, 0.940771, 1.000000)
+texture = ExtResource("A01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.8, 0.77, 0.82, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Glass" type="Sprite3D" parent="Architecture/RearWall/Bay06/Window"]
+position = Vector3(-0.003387, 3.656871, 0.125000)
+texture = ExtResource("W06")
+pixel_size = 0.003833643250688705
+shaded = false
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+cast_shadow = 0
+
+[node name="Sill" type="Sprite3D" parent="Architecture/RearWall/Bay06/Window"]
+position = Vector3(0.000000, 0.943902, 0.260000)
+scale = Vector3(0.388889, 0.282927, 1.000000)
+texture = ExtResource("A02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.82, 0.8, 0.86, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Bay07" type="Node3D" parent="Architecture/RearWall"]
+position = Vector3(12.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/RearWall/Bay07"]
+position = Vector3(0.000000, 4.500000, -0.500000)
+mesh = SubResource("RearWallMesh")
+layers = 2
+
+[node name="Dado" type="Sprite3D" parent="Architecture/RearWall/Bay07"]
+position = Vector3(0.000000, 0.490000, -0.030000)
+scale = Vector3(0.569205, 0.377724, 1.000000)
+texture = ExtResource("A05")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.7, 0.69, 0.76, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Plinth" type="Sprite3D" parent="Architecture/RearWall/Bay07"]
+position = Vector3(0.000000, 0.152335, 0.050000)
+scale = Vector3(0.499514, 0.229075, 1.000000)
+texture = ExtResource("A06")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.68, 0.67, 0.75, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperFrieze" type="Sprite3D" parent="Architecture/RearWall/Bay07"]
+position = Vector3(0.000000, 8.384305, 0.030000)
+scale = Vector3(0.482564, 0.390728, 1.000000)
+texture = ExtResource("A07")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.67, 0.65, 0.73, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CrownBand" type="Sprite3D" parent="Architecture/RearWall/Bay07"]
+position = Vector3(-0.001264, 8.795385, 0.030000)
+scale = Vector3(0.505679, 0.307692, 1.000000)
+texture = ExtResource("A08")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.58, 0.57, 0.65, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Window" type="Node3D" parent="Architecture/RearWall/Bay07"]
+
+
+[node name="StoneSurround" type="Sprite3D" parent="Architecture/RearWall/Bay07/Window"]
+position = Vector3(0.000000, 4.315034, 0.160000)
+scale = Vector3(0.940771, 0.940771, 1.000000)
+texture = ExtResource("A01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.8, 0.77, 0.82, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Glass" type="Sprite3D" parent="Architecture/RearWall/Bay07/Window"]
+position = Vector3(-0.003387, 3.656871, 0.125000)
+texture = ExtResource("W07")
+pixel_size = 0.003833643250688705
+shaded = false
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+cast_shadow = 0
+
+[node name="Sill" type="Sprite3D" parent="Architecture/RearWall/Bay07/Window"]
+position = Vector3(0.000000, 0.943902, 0.260000)
+scale = Vector3(0.388889, 0.282927, 1.000000)
+texture = ExtResource("A02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.82, 0.8, 0.86, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Bay08" type="Node3D" parent="Architecture/RearWall"]
+position = Vector3(17.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/RearWall/Bay08"]
+position = Vector3(0.000000, 4.500000, -0.500000)
+mesh = SubResource("RearWallMesh")
+layers = 2
+
+[node name="Dado" type="Sprite3D" parent="Architecture/RearWall/Bay08"]
+position = Vector3(0.000000, 0.490000, -0.030000)
+scale = Vector3(0.569205, 0.377724, 1.000000)
+texture = ExtResource("A05")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.7, 0.69, 0.76, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Plinth" type="Sprite3D" parent="Architecture/RearWall/Bay08"]
+position = Vector3(0.000000, 0.152335, 0.050000)
+scale = Vector3(0.499514, 0.229075, 1.000000)
+texture = ExtResource("A06")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.68, 0.67, 0.75, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperFrieze" type="Sprite3D" parent="Architecture/RearWall/Bay08"]
+position = Vector3(0.000000, 8.384305, 0.030000)
+scale = Vector3(0.482564, 0.390728, 1.000000)
+texture = ExtResource("A07")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.67, 0.65, 0.73, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CrownBand" type="Sprite3D" parent="Architecture/RearWall/Bay08"]
+position = Vector3(-0.001264, 8.795385, 0.030000)
+scale = Vector3(0.505679, 0.307692, 1.000000)
+texture = ExtResource("A08")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.58, 0.57, 0.65, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Window" type="Node3D" parent="Architecture/RearWall/Bay08"]
+
+
+[node name="StoneSurround" type="Sprite3D" parent="Architecture/RearWall/Bay08/Window"]
+position = Vector3(0.000000, 4.315034, 0.160000)
+scale = Vector3(0.940771, 0.940771, 1.000000)
+texture = ExtResource("A01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.8, 0.77, 0.82, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Glass" type="Sprite3D" parent="Architecture/RearWall/Bay08/Window"]
+position = Vector3(-0.003387, 3.656871, 0.125000)
+texture = ExtResource("W08")
+pixel_size = 0.003833643250688705
+shaded = false
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+cast_shadow = 0
+
+[node name="Sill" type="Sprite3D" parent="Architecture/RearWall/Bay08/Window"]
+position = Vector3(0.000000, 0.943902, 0.260000)
+scale = Vector3(0.388889, 0.282927, 1.000000)
+texture = ExtResource("A02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.82, 0.8, 0.86, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Bay09" type="Node3D" parent="Architecture/RearWall"]
+position = Vector3(22.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/RearWall/Bay09"]
+position = Vector3(0.000000, 4.500000, -0.500000)
+mesh = SubResource("RearWallMesh")
+layers = 2
+
+[node name="Dado" type="Sprite3D" parent="Architecture/RearWall/Bay09"]
+position = Vector3(0.000000, 0.490000, -0.030000)
+scale = Vector3(0.569205, 0.377724, 1.000000)
+texture = ExtResource("A05")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.7, 0.69, 0.76, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Plinth" type="Sprite3D" parent="Architecture/RearWall/Bay09"]
+position = Vector3(0.000000, 0.152335, 0.050000)
+scale = Vector3(0.499514, 0.229075, 1.000000)
+texture = ExtResource("A06")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.68, 0.67, 0.75, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperFrieze" type="Sprite3D" parent="Architecture/RearWall/Bay09"]
+position = Vector3(0.000000, 8.384305, 0.030000)
+scale = Vector3(0.482564, 0.390728, 1.000000)
+texture = ExtResource("A07")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.67, 0.65, 0.73, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CrownBand" type="Sprite3D" parent="Architecture/RearWall/Bay09"]
+position = Vector3(-0.001264, 8.795385, 0.030000)
+scale = Vector3(0.505679, 0.307692, 1.000000)
+texture = ExtResource("A08")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.58, 0.57, 0.65, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Window" type="Node3D" parent="Architecture/RearWall/Bay09"]
+
+
+[node name="StoneSurround" type="Sprite3D" parent="Architecture/RearWall/Bay09/Window"]
+position = Vector3(0.000000, 4.315034, 0.160000)
+scale = Vector3(0.940771, 0.940771, 1.000000)
+texture = ExtResource("A01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.8, 0.77, 0.82, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Glass" type="Sprite3D" parent="Architecture/RearWall/Bay09/Window"]
+position = Vector3(-0.003387, 3.656871, 0.125000)
+texture = ExtResource("W08")
+pixel_size = 0.003833643250688705
+shaded = false
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+cast_shadow = 0
+
+[node name="Sill" type="Sprite3D" parent="Architecture/RearWall/Bay09/Window"]
+position = Vector3(0.000000, 0.943902, 0.260000)
+scale = Vector3(0.388889, 0.282927, 1.000000)
+texture = ExtResource("A02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.82, 0.8, 0.86, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Bay10" type="Node3D" parent="Architecture/RearWall"]
+position = Vector3(27.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/RearWall/Bay10"]
+position = Vector3(0.000000, 4.500000, -0.500000)
+mesh = SubResource("RearWallMesh")
+layers = 2
+
+[node name="Dado" type="Sprite3D" parent="Architecture/RearWall/Bay10"]
+position = Vector3(0.000000, 0.490000, -0.030000)
+scale = Vector3(0.569205, 0.377724, 1.000000)
+texture = ExtResource("A05")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.7, 0.69, 0.76, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Plinth" type="Sprite3D" parent="Architecture/RearWall/Bay10"]
+position = Vector3(0.000000, 0.152335, 0.050000)
+scale = Vector3(0.499514, 0.229075, 1.000000)
+texture = ExtResource("A06")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.68, 0.67, 0.75, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperFrieze" type="Sprite3D" parent="Architecture/RearWall/Bay10"]
+position = Vector3(0.000000, 8.384305, 0.030000)
+scale = Vector3(0.482564, 0.390728, 1.000000)
+texture = ExtResource("A07")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.67, 0.65, 0.73, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CrownBand" type="Sprite3D" parent="Architecture/RearWall/Bay10"]
+position = Vector3(-0.001264, 8.795385, 0.030000)
+scale = Vector3(0.505679, 0.307692, 1.000000)
+texture = ExtResource("A08")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.58, 0.57, 0.65, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Window" type="Node3D" parent="Architecture/RearWall/Bay10"]
+
+
+[node name="StoneSurround" type="Sprite3D" parent="Architecture/RearWall/Bay10/Window"]
+position = Vector3(0.000000, 4.315034, 0.160000)
+scale = Vector3(0.940771, 0.940771, 1.000000)
+texture = ExtResource("A01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.8, 0.77, 0.82, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Glass" type="Sprite3D" parent="Architecture/RearWall/Bay10/Window"]
+position = Vector3(-0.003387, 3.656871, 0.125000)
+texture = ExtResource("W08")
+pixel_size = 0.003833643250688705
+shaded = false
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+cast_shadow = 0
+
+[node name="Sill" type="Sprite3D" parent="Architecture/RearWall/Bay10/Window"]
+position = Vector3(0.000000, 0.943902, 0.260000)
+scale = Vector3(0.388889, 0.282927, 1.000000)
+texture = ExtResource("A02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.82, 0.8, 0.86, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Bay11" type="Node3D" parent="Architecture/RearWall"]
+position = Vector3(32.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/RearWall/Bay11"]
+position = Vector3(0.000000, 4.500000, -0.500000)
+mesh = SubResource("RearWallMesh")
+layers = 2
+
+[node name="Dado" type="Sprite3D" parent="Architecture/RearWall/Bay11"]
+position = Vector3(0.000000, 0.490000, -0.030000)
+scale = Vector3(0.569205, 0.377724, 1.000000)
+texture = ExtResource("A05")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.7, 0.69, 0.76, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Plinth" type="Sprite3D" parent="Architecture/RearWall/Bay11"]
+position = Vector3(0.000000, 0.152335, 0.050000)
+scale = Vector3(0.499514, 0.229075, 1.000000)
+texture = ExtResource("A06")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.68, 0.67, 0.75, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperFrieze" type="Sprite3D" parent="Architecture/RearWall/Bay11"]
+position = Vector3(0.000000, 8.384305, 0.030000)
+scale = Vector3(0.482564, 0.390728, 1.000000)
+texture = ExtResource("A07")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.67, 0.65, 0.73, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CrownBand" type="Sprite3D" parent="Architecture/RearWall/Bay11"]
+position = Vector3(-0.001264, 8.795385, 0.030000)
+scale = Vector3(0.505679, 0.307692, 1.000000)
+texture = ExtResource("A08")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.58, 0.57, 0.65, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Window" type="Node3D" parent="Architecture/RearWall/Bay11"]
+
+
+[node name="StoneSurround" type="Sprite3D" parent="Architecture/RearWall/Bay11/Window"]
+position = Vector3(0.000000, 4.315034, 0.160000)
+scale = Vector3(0.940771, 0.940771, 1.000000)
+texture = ExtResource("A01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.8, 0.77, 0.82, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Glass" type="Sprite3D" parent="Architecture/RearWall/Bay11/Window"]
+position = Vector3(-0.003387, 3.656871, 0.125000)
+texture = ExtResource("W08")
+pixel_size = 0.003833643250688705
+shaded = false
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+cast_shadow = 0
+
+[node name="Sill" type="Sprite3D" parent="Architecture/RearWall/Bay11/Window"]
+position = Vector3(0.000000, 0.943902, 0.260000)
+scale = Vector3(0.388889, 0.282927, 1.000000)
+texture = ExtResource("A02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.82, 0.8, 0.86, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Bay12" type="Node3D" parent="Architecture/RearWall"]
+position = Vector3(37.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/RearWall/Bay12"]
+position = Vector3(0.000000, 4.500000, -0.500000)
+mesh = SubResource("RearWallMesh")
+layers = 2
+
+[node name="Dado" type="Sprite3D" parent="Architecture/RearWall/Bay12"]
+position = Vector3(0.000000, 0.490000, -0.030000)
+scale = Vector3(0.569205, 0.377724, 1.000000)
+texture = ExtResource("A05")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.7, 0.69, 0.76, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Plinth" type="Sprite3D" parent="Architecture/RearWall/Bay12"]
+position = Vector3(0.000000, 0.152335, 0.050000)
+scale = Vector3(0.499514, 0.229075, 1.000000)
+texture = ExtResource("A06")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.68, 0.67, 0.75, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperFrieze" type="Sprite3D" parent="Architecture/RearWall/Bay12"]
+position = Vector3(0.000000, 8.384305, 0.030000)
+scale = Vector3(0.482564, 0.390728, 1.000000)
+texture = ExtResource("A07")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.67, 0.65, 0.73, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CrownBand" type="Sprite3D" parent="Architecture/RearWall/Bay12"]
+position = Vector3(-0.001264, 8.795385, 0.030000)
+scale = Vector3(0.505679, 0.307692, 1.000000)
+texture = ExtResource("A08")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.58, 0.57, 0.65, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Window" type="Node3D" parent="Architecture/RearWall/Bay12"]
+
+
+[node name="StoneSurround" type="Sprite3D" parent="Architecture/RearWall/Bay12/Window"]
+position = Vector3(0.000000, 4.315034, 0.160000)
+scale = Vector3(0.940771, 0.940771, 1.000000)
+texture = ExtResource("A01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.8, 0.77, 0.82, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Glass" type="Sprite3D" parent="Architecture/RearWall/Bay12/Window"]
+position = Vector3(-0.003387, 3.656871, 0.125000)
+texture = ExtResource("W08")
+pixel_size = 0.003833643250688705
+shaded = false
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+cast_shadow = 0
+
+[node name="Sill" type="Sprite3D" parent="Architecture/RearWall/Bay12/Window"]
+position = Vector3(0.000000, 0.943902, 0.260000)
+scale = Vector3(0.388889, 0.282927, 1.000000)
+texture = ExtResource("A02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.82, 0.8, 0.86, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Bay13" type="Node3D" parent="Architecture/RearWall"]
+position = Vector3(42.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/RearWall/Bay13"]
+position = Vector3(0.000000, 4.500000, -0.500000)
+mesh = SubResource("RearWallMesh")
+layers = 2
+
+[node name="Dado" type="Sprite3D" parent="Architecture/RearWall/Bay13"]
+position = Vector3(0.000000, 0.490000, -0.030000)
+scale = Vector3(0.569205, 0.377724, 1.000000)
+texture = ExtResource("A05")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.7, 0.69, 0.76, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Plinth" type="Sprite3D" parent="Architecture/RearWall/Bay13"]
+position = Vector3(0.000000, 0.152335, 0.050000)
+scale = Vector3(0.499514, 0.229075, 1.000000)
+texture = ExtResource("A06")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.68, 0.67, 0.75, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperFrieze" type="Sprite3D" parent="Architecture/RearWall/Bay13"]
+position = Vector3(0.000000, 8.384305, 0.030000)
+scale = Vector3(0.482564, 0.390728, 1.000000)
+texture = ExtResource("A07")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.67, 0.65, 0.73, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CrownBand" type="Sprite3D" parent="Architecture/RearWall/Bay13"]
+position = Vector3(-0.001264, 8.795385, 0.030000)
+scale = Vector3(0.505679, 0.307692, 1.000000)
+texture = ExtResource("A08")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.58, 0.57, 0.65, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Window" type="Node3D" parent="Architecture/RearWall/Bay13"]
+
+
+[node name="StoneSurround" type="Sprite3D" parent="Architecture/RearWall/Bay13/Window"]
+position = Vector3(0.000000, 4.315034, 0.160000)
+scale = Vector3(0.940771, 0.940771, 1.000000)
+texture = ExtResource("A01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.8, 0.77, 0.82, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Glass" type="Sprite3D" parent="Architecture/RearWall/Bay13/Window"]
+position = Vector3(-0.003387, 3.656871, 0.125000)
+texture = ExtResource("W08")
+pixel_size = 0.003833643250688705
+shaded = false
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+cast_shadow = 0
+
+[node name="Sill" type="Sprite3D" parent="Architecture/RearWall/Bay13/Window"]
+position = Vector3(0.000000, 0.943902, 0.260000)
+scale = Vector3(0.388889, 0.282927, 1.000000)
+texture = ExtResource("A02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.82, 0.8, 0.86, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Bay14" type="Node3D" parent="Architecture/RearWall"]
+position = Vector3(47.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/RearWall/Bay14"]
+position = Vector3(0.000000, 4.500000, -0.500000)
+mesh = SubResource("RearWallMesh")
+layers = 2
+
+[node name="Dado" type="Sprite3D" parent="Architecture/RearWall/Bay14"]
+position = Vector3(0.000000, 0.490000, -0.030000)
+scale = Vector3(0.569205, 0.377724, 1.000000)
+texture = ExtResource("A05")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.7, 0.69, 0.76, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Plinth" type="Sprite3D" parent="Architecture/RearWall/Bay14"]
+position = Vector3(0.000000, 0.152335, 0.050000)
+scale = Vector3(0.499514, 0.229075, 1.000000)
+texture = ExtResource("A06")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.68, 0.67, 0.75, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperFrieze" type="Sprite3D" parent="Architecture/RearWall/Bay14"]
+position = Vector3(0.000000, 8.384305, 0.030000)
+scale = Vector3(0.482564, 0.390728, 1.000000)
+texture = ExtResource("A07")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.67, 0.65, 0.73, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CrownBand" type="Sprite3D" parent="Architecture/RearWall/Bay14"]
+position = Vector3(-0.001264, 8.795385, 0.030000)
+scale = Vector3(0.505679, 0.307692, 1.000000)
+texture = ExtResource("A08")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.58, 0.57, 0.65, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Window" type="Node3D" parent="Architecture/RearWall/Bay14"]
+
+
+[node name="StoneSurround" type="Sprite3D" parent="Architecture/RearWall/Bay14/Window"]
+position = Vector3(0.000000, 4.315034, 0.160000)
+scale = Vector3(0.940771, 0.940771, 1.000000)
+texture = ExtResource("A01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.8, 0.77, 0.82, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Glass" type="Sprite3D" parent="Architecture/RearWall/Bay14/Window"]
+position = Vector3(-0.003387, 3.656871, 0.125000)
+texture = ExtResource("W08")
+pixel_size = 0.003833643250688705
+shaded = false
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+cast_shadow = 0
+
+[node name="Sill" type="Sprite3D" parent="Architecture/RearWall/Bay14/Window"]
+position = Vector3(0.000000, 0.943902, 0.260000)
+scale = Vector3(0.388889, 0.282927, 1.000000)
+texture = ExtResource("A02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.82, 0.8, 0.86, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Bay15" type="Node3D" parent="Architecture/RearWall"]
+position = Vector3(52.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/RearWall/Bay15"]
+position = Vector3(0.000000, 4.500000, -0.500000)
+mesh = SubResource("RearWallMesh")
+layers = 2
+
+[node name="Dado" type="Sprite3D" parent="Architecture/RearWall/Bay15"]
+position = Vector3(0.000000, 0.490000, -0.030000)
+scale = Vector3(0.569205, 0.377724, 1.000000)
+texture = ExtResource("A05")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.7, 0.69, 0.76, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Plinth" type="Sprite3D" parent="Architecture/RearWall/Bay15"]
+position = Vector3(0.000000, 0.152335, 0.050000)
+scale = Vector3(0.499514, 0.229075, 1.000000)
+texture = ExtResource("A06")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.68, 0.67, 0.75, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperFrieze" type="Sprite3D" parent="Architecture/RearWall/Bay15"]
+position = Vector3(0.000000, 8.384305, 0.030000)
+scale = Vector3(0.482564, 0.390728, 1.000000)
+texture = ExtResource("A07")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.67, 0.65, 0.73, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CrownBand" type="Sprite3D" parent="Architecture/RearWall/Bay15"]
+position = Vector3(-0.001264, 8.795385, 0.030000)
+scale = Vector3(0.505679, 0.307692, 1.000000)
+texture = ExtResource("A08")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.58, 0.57, 0.65, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Window" type="Node3D" parent="Architecture/RearWall/Bay15"]
+
+
+[node name="StoneSurround" type="Sprite3D" parent="Architecture/RearWall/Bay15/Window"]
+position = Vector3(0.000000, 4.315034, 0.160000)
+scale = Vector3(0.940771, 0.940771, 1.000000)
+texture = ExtResource("A01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.8, 0.77, 0.82, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Glass" type="Sprite3D" parent="Architecture/RearWall/Bay15/Window"]
+position = Vector3(-0.003387, 3.656871, 0.125000)
+texture = ExtResource("W08")
+pixel_size = 0.003833643250688705
+shaded = false
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+cast_shadow = 0
+
+[node name="Sill" type="Sprite3D" parent="Architecture/RearWall/Bay15/Window"]
+position = Vector3(0.000000, 0.943902, 0.260000)
+scale = Vector3(0.388889, 0.282927, 1.000000)
+texture = ExtResource("A02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.82, 0.8, 0.86, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Bay16" type="Node3D" parent="Architecture/RearWall"]
+position = Vector3(57.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/RearWall/Bay16"]
+position = Vector3(0.000000, 4.500000, -0.500000)
+mesh = SubResource("RearWallMesh")
+layers = 2
+
+[node name="Dado" type="Sprite3D" parent="Architecture/RearWall/Bay16"]
+position = Vector3(0.000000, 0.490000, -0.030000)
+scale = Vector3(0.569205, 0.377724, 1.000000)
+texture = ExtResource("A05")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.7, 0.69, 0.76, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Plinth" type="Sprite3D" parent="Architecture/RearWall/Bay16"]
+position = Vector3(0.000000, 0.152335, 0.050000)
+scale = Vector3(0.499514, 0.229075, 1.000000)
+texture = ExtResource("A06")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.68, 0.67, 0.75, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperFrieze" type="Sprite3D" parent="Architecture/RearWall/Bay16"]
+position = Vector3(0.000000, 8.384305, 0.030000)
+scale = Vector3(0.482564, 0.390728, 1.000000)
+texture = ExtResource("A07")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.67, 0.65, 0.73, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CrownBand" type="Sprite3D" parent="Architecture/RearWall/Bay16"]
+position = Vector3(-0.001264, 8.795385, 0.030000)
+scale = Vector3(0.505679, 0.307692, 1.000000)
+texture = ExtResource("A08")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.58, 0.57, 0.65, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Window" type="Node3D" parent="Architecture/RearWall/Bay16"]
+
+
+[node name="StoneSurround" type="Sprite3D" parent="Architecture/RearWall/Bay16/Window"]
+position = Vector3(0.000000, 4.315034, 0.160000)
+scale = Vector3(0.940771, 0.940771, 1.000000)
+texture = ExtResource("A01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.8, 0.77, 0.82, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Glass" type="Sprite3D" parent="Architecture/RearWall/Bay16/Window"]
+position = Vector3(-0.003387, 3.656871, 0.125000)
+texture = ExtResource("W08")
+pixel_size = 0.003833643250688705
+shaded = false
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+cast_shadow = 0
+
+[node name="Sill" type="Sprite3D" parent="Architecture/RearWall/Bay16/Window"]
+position = Vector3(0.000000, 0.943902, 0.260000)
+scale = Vector3(0.388889, 0.282927, 1.000000)
+texture = ExtResource("A02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.82, 0.8, 0.86, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Bay17" type="Node3D" parent="Architecture/RearWall"]
+position = Vector3(62.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/RearWall/Bay17"]
+position = Vector3(0.000000, 4.500000, -0.500000)
+mesh = SubResource("RearWallMesh")
+layers = 2
+
+[node name="Dado" type="Sprite3D" parent="Architecture/RearWall/Bay17"]
+position = Vector3(0.000000, 0.490000, -0.030000)
+scale = Vector3(0.569205, 0.377724, 1.000000)
+texture = ExtResource("A05")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.7, 0.69, 0.76, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Plinth" type="Sprite3D" parent="Architecture/RearWall/Bay17"]
+position = Vector3(0.000000, 0.152335, 0.050000)
+scale = Vector3(0.499514, 0.229075, 1.000000)
+texture = ExtResource("A06")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.68, 0.67, 0.75, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperFrieze" type="Sprite3D" parent="Architecture/RearWall/Bay17"]
+position = Vector3(0.000000, 8.384305, 0.030000)
+scale = Vector3(0.482564, 0.390728, 1.000000)
+texture = ExtResource("A07")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.67, 0.65, 0.73, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CrownBand" type="Sprite3D" parent="Architecture/RearWall/Bay17"]
+position = Vector3(-0.001264, 8.795385, 0.030000)
+scale = Vector3(0.505679, 0.307692, 1.000000)
+texture = ExtResource("A08")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.58, 0.57, 0.65, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Window" type="Node3D" parent="Architecture/RearWall/Bay17"]
+
+
+[node name="StoneSurround" type="Sprite3D" parent="Architecture/RearWall/Bay17/Window"]
+position = Vector3(0.000000, 4.315034, 0.160000)
+scale = Vector3(0.940771, 0.940771, 1.000000)
+texture = ExtResource("A01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.8, 0.77, 0.82, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Glass" type="Sprite3D" parent="Architecture/RearWall/Bay17/Window"]
+position = Vector3(-0.003387, 3.656871, 0.125000)
+texture = ExtResource("W08")
+pixel_size = 0.003833643250688705
+shaded = false
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+cast_shadow = 0
+
+[node name="Sill" type="Sprite3D" parent="Architecture/RearWall/Bay17/Window"]
+position = Vector3(0.000000, 0.943902, 0.260000)
+scale = Vector3(0.388889, 0.282927, 1.000000)
+texture = ExtResource("A02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.82, 0.8, 0.86, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier00" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(-25.001999, 2.967003, 0.340000)
+scale = Vector3(0.799731, 0.799731, 1.000000)
+texture = ExtResource("A03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.78, 0.75, 0.8, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperPier00" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(-25.003148, 7.035000, -0.005000)
+scale = Vector3(0.419700, 0.342566, 1.000000)
+texture = ExtResource("A04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.65, 0.62, 0.7, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier01" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(-20.001999, 2.967003, 0.340000)
+scale = Vector3(0.799731, 0.799731, 1.000000)
+texture = ExtResource("A03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.78, 0.75, 0.8, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperPier01" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(-20.003148, 7.035000, -0.005000)
+scale = Vector3(0.419700, 0.342566, 1.000000)
+texture = ExtResource("A04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.65, 0.62, 0.7, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier02" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(-15.001999, 2.967003, 0.340000)
+scale = Vector3(0.799731, 0.799731, 1.000000)
+texture = ExtResource("A03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.78, 0.75, 0.8, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperPier02" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(-15.003148, 7.035000, -0.005000)
+scale = Vector3(0.419700, 0.342566, 1.000000)
+texture = ExtResource("A04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.65, 0.62, 0.7, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier03" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(-10.001999, 2.967003, 0.340000)
+scale = Vector3(0.799731, 0.799731, 1.000000)
+texture = ExtResource("A03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.78, 0.75, 0.8, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperPier03" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(-10.003148, 7.035000, -0.005000)
+scale = Vector3(0.419700, 0.342566, 1.000000)
+texture = ExtResource("A04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.65, 0.62, 0.7, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier04" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(-5.001999, 2.967003, 0.340000)
+scale = Vector3(0.799731, 0.799731, 1.000000)
+texture = ExtResource("A03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.78, 0.75, 0.8, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperPier04" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(-5.003148, 7.035000, -0.005000)
+scale = Vector3(0.419700, 0.342566, 1.000000)
+texture = ExtResource("A04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.65, 0.62, 0.7, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier05" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(-0.001999, 2.967003, 0.340000)
+scale = Vector3(0.799731, 0.799731, 1.000000)
+texture = ExtResource("A03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.78, 0.75, 0.8, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperPier05" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(-0.003148, 7.035000, -0.005000)
+scale = Vector3(0.419700, 0.342566, 1.000000)
+texture = ExtResource("A04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.65, 0.62, 0.7, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier06" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(4.998001, 2.967003, 0.340000)
+scale = Vector3(0.799731, 0.799731, 1.000000)
+texture = ExtResource("A03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.78, 0.75, 0.8, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperPier06" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(4.996852, 7.035000, -0.005000)
+scale = Vector3(0.419700, 0.342566, 1.000000)
+texture = ExtResource("A04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.65, 0.62, 0.7, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier07" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(9.998001, 2.967003, 0.340000)
+scale = Vector3(0.799731, 0.799731, 1.000000)
+texture = ExtResource("A03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.78, 0.75, 0.8, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperPier07" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(9.996852, 7.035000, -0.005000)
+scale = Vector3(0.419700, 0.342566, 1.000000)
+texture = ExtResource("A04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.65, 0.62, 0.7, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier08" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(14.998001, 2.967003, 0.340000)
+scale = Vector3(0.799731, 0.799731, 1.000000)
+texture = ExtResource("A03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.78, 0.75, 0.8, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperPier08" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(14.996852, 7.035000, -0.005000)
+scale = Vector3(0.419700, 0.342566, 1.000000)
+texture = ExtResource("A04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.65, 0.62, 0.7, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier09" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(19.998001, 2.967003, 0.340000)
+scale = Vector3(0.799731, 0.799731, 1.000000)
+texture = ExtResource("A03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.78, 0.75, 0.8, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperPier09" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(19.996852, 7.035000, -0.005000)
+scale = Vector3(0.419700, 0.342566, 1.000000)
+texture = ExtResource("A04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.65, 0.62, 0.7, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier10" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(24.998001, 2.967003, 0.340000)
+scale = Vector3(0.799731, 0.799731, 1.000000)
+texture = ExtResource("A03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.78, 0.75, 0.8, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperPier10" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(24.996852, 7.035000, -0.005000)
+scale = Vector3(0.419700, 0.342566, 1.000000)
+texture = ExtResource("A04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.65, 0.62, 0.7, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier11" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(29.998001, 2.967003, 0.340000)
+scale = Vector3(0.799731, 0.799731, 1.000000)
+texture = ExtResource("A03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.78, 0.75, 0.8, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperPier11" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(29.996852, 7.035000, -0.005000)
+scale = Vector3(0.419700, 0.342566, 1.000000)
+texture = ExtResource("A04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.65, 0.62, 0.7, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier12" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(34.998001, 2.967003, 0.340000)
+scale = Vector3(0.799731, 0.799731, 1.000000)
+texture = ExtResource("A03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.78, 0.75, 0.8, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperPier12" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(34.996852, 7.035000, -0.005000)
+scale = Vector3(0.419700, 0.342566, 1.000000)
+texture = ExtResource("A04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.65, 0.62, 0.7, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier13" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(39.998001, 2.967003, 0.340000)
+scale = Vector3(0.799731, 0.799731, 1.000000)
+texture = ExtResource("A03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.78, 0.75, 0.8, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperPier13" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(39.996852, 7.035000, -0.005000)
+scale = Vector3(0.419700, 0.342566, 1.000000)
+texture = ExtResource("A04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.65, 0.62, 0.7, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier14" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(44.998001, 2.967003, 0.340000)
+scale = Vector3(0.799731, 0.799731, 1.000000)
+texture = ExtResource("A03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.78, 0.75, 0.8, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperPier14" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(44.996852, 7.035000, -0.005000)
+scale = Vector3(0.419700, 0.342566, 1.000000)
+texture = ExtResource("A04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.65, 0.62, 0.7, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier15" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(49.998001, 2.967003, 0.340000)
+scale = Vector3(0.799731, 0.799731, 1.000000)
+texture = ExtResource("A03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.78, 0.75, 0.8, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperPier15" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(49.996852, 7.035000, -0.005000)
+scale = Vector3(0.419700, 0.342566, 1.000000)
+texture = ExtResource("A04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.65, 0.62, 0.7, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier16" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(54.998001, 2.967003, 0.340000)
+scale = Vector3(0.799731, 0.799731, 1.000000)
+texture = ExtResource("A03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.78, 0.75, 0.8, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperPier16" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(54.996852, 7.035000, -0.005000)
+scale = Vector3(0.419700, 0.342566, 1.000000)
+texture = ExtResource("A04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.65, 0.62, 0.7, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier17" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(59.998001, 2.967003, 0.340000)
+scale = Vector3(0.799731, 0.799731, 1.000000)
+texture = ExtResource("A03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.78, 0.75, 0.8, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperPier17" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(59.996852, 7.035000, -0.005000)
+scale = Vector3(0.419700, 0.342566, 1.000000)
+texture = ExtResource("A04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.65, 0.62, 0.7, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier18" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(64.998001, 2.967003, 0.340000)
+scale = Vector3(0.799731, 0.799731, 1.000000)
+texture = ExtResource("A03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.78, 0.75, 0.8, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="UpperPier18" type="Sprite3D" parent="Architecture/RearWall"]
+position = Vector3(64.996852, 7.035000, -0.005000)
+scale = Vector3(0.419700, 0.342566, 1.000000)
+texture = ExtResource("A04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.65, 0.62, 0.7, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch00" type="Node3D" parent="Architecture/FrontWall"]
+position = Vector3(-22.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/FrontWall/BlindArch00"]
+position = Vector3(0.000000, -2.850000, 5.700000)
+mesh = SubResource("FrontWallMesh")
+
+[node name="Recess" type="Sprite3D" parent="Architecture/FrontWall/BlindArch00"]
+position = Vector3(0.000000, -2.754985, 6.075000)
+scale = Vector3(0.930464, 0.781341, 1.000000)
+texture = ExtResource("F02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.41, 0.43, 0.53, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch" type="Sprite3D" parent="Architecture/FrontWall/BlindArch00"]
+position = Vector3(0.002415, -2.760000, 6.120000)
+scale = Vector3(0.965971, 0.831655, 1.000000)
+texture = ExtResource("F01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.53, 0.52, 0.62, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CopingFace" type="Sprite3D" parent="Architecture/FrontWall/BlindArch00"]
+position = Vector3(0.000000, 0.311915, 6.190000)
+scale = Vector3(0.502444, 0.382979, 1.000000)
+texture = ExtResource("F04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.56, 0.55, 0.63, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch01" type="Node3D" parent="Architecture/FrontWall"]
+position = Vector3(-17.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/FrontWall/BlindArch01"]
+position = Vector3(0.000000, -2.850000, 5.700000)
+mesh = SubResource("FrontWallMesh")
+
+[node name="Recess" type="Sprite3D" parent="Architecture/FrontWall/BlindArch01"]
+position = Vector3(0.000000, -2.754985, 6.075000)
+scale = Vector3(0.930464, 0.781341, 1.000000)
+texture = ExtResource("F02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.41, 0.43, 0.53, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch" type="Sprite3D" parent="Architecture/FrontWall/BlindArch01"]
+position = Vector3(0.002415, -2.760000, 6.120000)
+scale = Vector3(0.965971, 0.831655, 1.000000)
+texture = ExtResource("F01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.53, 0.52, 0.62, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CopingFace" type="Sprite3D" parent="Architecture/FrontWall/BlindArch01"]
+position = Vector3(0.000000, 0.311915, 6.190000)
+scale = Vector3(0.502444, 0.382979, 1.000000)
+texture = ExtResource("F04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.56, 0.55, 0.63, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch02" type="Node3D" parent="Architecture/FrontWall"]
+position = Vector3(-12.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/FrontWall/BlindArch02"]
+position = Vector3(0.000000, -2.850000, 5.700000)
+mesh = SubResource("FrontWallMesh")
+
+[node name="Recess" type="Sprite3D" parent="Architecture/FrontWall/BlindArch02"]
+position = Vector3(0.000000, -2.754985, 6.075000)
+scale = Vector3(0.930464, 0.781341, 1.000000)
+texture = ExtResource("F02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.41, 0.43, 0.53, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch" type="Sprite3D" parent="Architecture/FrontWall/BlindArch02"]
+position = Vector3(0.002415, -2.760000, 6.120000)
+scale = Vector3(0.965971, 0.831655, 1.000000)
+texture = ExtResource("F01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.53, 0.52, 0.62, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CopingFace" type="Sprite3D" parent="Architecture/FrontWall/BlindArch02"]
+position = Vector3(0.000000, 0.311915, 6.190000)
+scale = Vector3(0.502444, 0.382979, 1.000000)
+texture = ExtResource("F04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.56, 0.55, 0.63, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch03" type="Node3D" parent="Architecture/FrontWall"]
+position = Vector3(-7.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/FrontWall/BlindArch03"]
+position = Vector3(0.000000, -2.850000, 5.700000)
+mesh = SubResource("FrontWallMesh")
+
+[node name="Recess" type="Sprite3D" parent="Architecture/FrontWall/BlindArch03"]
+position = Vector3(0.000000, -2.754985, 6.075000)
+scale = Vector3(0.930464, 0.781341, 1.000000)
+texture = ExtResource("F02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.41, 0.43, 0.53, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch" type="Sprite3D" parent="Architecture/FrontWall/BlindArch03"]
+position = Vector3(0.002415, -2.760000, 6.120000)
+scale = Vector3(0.965971, 0.831655, 1.000000)
+texture = ExtResource("F01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.53, 0.52, 0.62, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CopingFace" type="Sprite3D" parent="Architecture/FrontWall/BlindArch03"]
+position = Vector3(0.000000, 0.311915, 6.190000)
+scale = Vector3(0.502444, 0.382979, 1.000000)
+texture = ExtResource("F04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.56, 0.55, 0.63, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch04" type="Node3D" parent="Architecture/FrontWall"]
+position = Vector3(-2.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/FrontWall/BlindArch04"]
+position = Vector3(0.000000, -2.850000, 5.700000)
+mesh = SubResource("FrontWallMesh")
+
+[node name="Recess" type="Sprite3D" parent="Architecture/FrontWall/BlindArch04"]
+position = Vector3(0.000000, -2.754985, 6.075000)
+scale = Vector3(0.930464, 0.781341, 1.000000)
+texture = ExtResource("F02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.41, 0.43, 0.53, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch" type="Sprite3D" parent="Architecture/FrontWall/BlindArch04"]
+position = Vector3(0.002415, -2.760000, 6.120000)
+scale = Vector3(0.965971, 0.831655, 1.000000)
+texture = ExtResource("F01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.53, 0.52, 0.62, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CopingFace" type="Sprite3D" parent="Architecture/FrontWall/BlindArch04"]
+position = Vector3(0.000000, 0.311915, 6.190000)
+scale = Vector3(0.502444, 0.382979, 1.000000)
+texture = ExtResource("F04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.56, 0.55, 0.63, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch05" type="Node3D" parent="Architecture/FrontWall"]
+position = Vector3(2.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/FrontWall/BlindArch05"]
+position = Vector3(0.000000, -2.850000, 5.700000)
+mesh = SubResource("FrontWallMesh")
+
+[node name="Recess" type="Sprite3D" parent="Architecture/FrontWall/BlindArch05"]
+position = Vector3(0.000000, -2.754985, 6.075000)
+scale = Vector3(0.930464, 0.781341, 1.000000)
+texture = ExtResource("F02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.41, 0.43, 0.53, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch" type="Sprite3D" parent="Architecture/FrontWall/BlindArch05"]
+position = Vector3(0.002415, -2.760000, 6.120000)
+scale = Vector3(0.965971, 0.831655, 1.000000)
+texture = ExtResource("F01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.53, 0.52, 0.62, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CopingFace" type="Sprite3D" parent="Architecture/FrontWall/BlindArch05"]
+position = Vector3(0.000000, 0.311915, 6.190000)
+scale = Vector3(0.502444, 0.382979, 1.000000)
+texture = ExtResource("F04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.56, 0.55, 0.63, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch06" type="Node3D" parent="Architecture/FrontWall"]
+position = Vector3(7.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/FrontWall/BlindArch06"]
+position = Vector3(0.000000, -2.850000, 5.700000)
+mesh = SubResource("FrontWallMesh")
+
+[node name="Recess" type="Sprite3D" parent="Architecture/FrontWall/BlindArch06"]
+position = Vector3(0.000000, -2.754985, 6.075000)
+scale = Vector3(0.930464, 0.781341, 1.000000)
+texture = ExtResource("F02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.41, 0.43, 0.53, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch" type="Sprite3D" parent="Architecture/FrontWall/BlindArch06"]
+position = Vector3(0.002415, -2.760000, 6.120000)
+scale = Vector3(0.965971, 0.831655, 1.000000)
+texture = ExtResource("F01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.53, 0.52, 0.62, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CopingFace" type="Sprite3D" parent="Architecture/FrontWall/BlindArch06"]
+position = Vector3(0.000000, 0.311915, 6.190000)
+scale = Vector3(0.502444, 0.382979, 1.000000)
+texture = ExtResource("F04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.56, 0.55, 0.63, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch07" type="Node3D" parent="Architecture/FrontWall"]
+position = Vector3(12.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/FrontWall/BlindArch07"]
+position = Vector3(0.000000, -2.850000, 5.700000)
+mesh = SubResource("FrontWallMesh")
+
+[node name="Recess" type="Sprite3D" parent="Architecture/FrontWall/BlindArch07"]
+position = Vector3(0.000000, -2.754985, 6.075000)
+scale = Vector3(0.930464, 0.781341, 1.000000)
+texture = ExtResource("F02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.41, 0.43, 0.53, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch" type="Sprite3D" parent="Architecture/FrontWall/BlindArch07"]
+position = Vector3(0.002415, -2.760000, 6.120000)
+scale = Vector3(0.965971, 0.831655, 1.000000)
+texture = ExtResource("F01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.53, 0.52, 0.62, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CopingFace" type="Sprite3D" parent="Architecture/FrontWall/BlindArch07"]
+position = Vector3(0.000000, 0.311915, 6.190000)
+scale = Vector3(0.502444, 0.382979, 1.000000)
+texture = ExtResource("F04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.56, 0.55, 0.63, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch08" type="Node3D" parent="Architecture/FrontWall"]
+position = Vector3(17.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/FrontWall/BlindArch08"]
+position = Vector3(0.000000, -2.850000, 5.700000)
+mesh = SubResource("FrontWallMesh")
+
+[node name="Recess" type="Sprite3D" parent="Architecture/FrontWall/BlindArch08"]
+position = Vector3(0.000000, -2.754985, 6.075000)
+scale = Vector3(0.930464, 0.781341, 1.000000)
+texture = ExtResource("F02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.41, 0.43, 0.53, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch" type="Sprite3D" parent="Architecture/FrontWall/BlindArch08"]
+position = Vector3(0.002415, -2.760000, 6.120000)
+scale = Vector3(0.965971, 0.831655, 1.000000)
+texture = ExtResource("F01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.53, 0.52, 0.62, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CopingFace" type="Sprite3D" parent="Architecture/FrontWall/BlindArch08"]
+position = Vector3(0.000000, 0.311915, 6.190000)
+scale = Vector3(0.502444, 0.382979, 1.000000)
+texture = ExtResource("F04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.56, 0.55, 0.63, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch09" type="Node3D" parent="Architecture/FrontWall"]
+position = Vector3(22.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/FrontWall/BlindArch09"]
+position = Vector3(0.000000, -2.850000, 5.700000)
+mesh = SubResource("FrontWallMesh")
+
+[node name="Recess" type="Sprite3D" parent="Architecture/FrontWall/BlindArch09"]
+position = Vector3(0.000000, -2.754985, 6.075000)
+scale = Vector3(0.930464, 0.781341, 1.000000)
+texture = ExtResource("F02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.41, 0.43, 0.53, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch" type="Sprite3D" parent="Architecture/FrontWall/BlindArch09"]
+position = Vector3(0.002415, -2.760000, 6.120000)
+scale = Vector3(0.965971, 0.831655, 1.000000)
+texture = ExtResource("F01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.53, 0.52, 0.62, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CopingFace" type="Sprite3D" parent="Architecture/FrontWall/BlindArch09"]
+position = Vector3(0.000000, 0.311915, 6.190000)
+scale = Vector3(0.502444, 0.382979, 1.000000)
+texture = ExtResource("F04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.56, 0.55, 0.63, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch10" type="Node3D" parent="Architecture/FrontWall"]
+position = Vector3(27.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/FrontWall/BlindArch10"]
+position = Vector3(0.000000, -2.850000, 5.700000)
+mesh = SubResource("FrontWallMesh")
+
+[node name="Recess" type="Sprite3D" parent="Architecture/FrontWall/BlindArch10"]
+position = Vector3(0.000000, -2.754985, 6.075000)
+scale = Vector3(0.930464, 0.781341, 1.000000)
+texture = ExtResource("F02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.41, 0.43, 0.53, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch" type="Sprite3D" parent="Architecture/FrontWall/BlindArch10"]
+position = Vector3(0.002415, -2.760000, 6.120000)
+scale = Vector3(0.965971, 0.831655, 1.000000)
+texture = ExtResource("F01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.53, 0.52, 0.62, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CopingFace" type="Sprite3D" parent="Architecture/FrontWall/BlindArch10"]
+position = Vector3(0.000000, 0.311915, 6.190000)
+scale = Vector3(0.502444, 0.382979, 1.000000)
+texture = ExtResource("F04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.56, 0.55, 0.63, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch11" type="Node3D" parent="Architecture/FrontWall"]
+position = Vector3(32.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/FrontWall/BlindArch11"]
+position = Vector3(0.000000, -2.850000, 5.700000)
+mesh = SubResource("FrontWallMesh")
+
+[node name="Recess" type="Sprite3D" parent="Architecture/FrontWall/BlindArch11"]
+position = Vector3(0.000000, -2.754985, 6.075000)
+scale = Vector3(0.930464, 0.781341, 1.000000)
+texture = ExtResource("F02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.41, 0.43, 0.53, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch" type="Sprite3D" parent="Architecture/FrontWall/BlindArch11"]
+position = Vector3(0.002415, -2.760000, 6.120000)
+scale = Vector3(0.965971, 0.831655, 1.000000)
+texture = ExtResource("F01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.53, 0.52, 0.62, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CopingFace" type="Sprite3D" parent="Architecture/FrontWall/BlindArch11"]
+position = Vector3(0.000000, 0.311915, 6.190000)
+scale = Vector3(0.502444, 0.382979, 1.000000)
+texture = ExtResource("F04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.56, 0.55, 0.63, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch12" type="Node3D" parent="Architecture/FrontWall"]
+position = Vector3(37.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/FrontWall/BlindArch12"]
+position = Vector3(0.000000, -2.850000, 5.700000)
+mesh = SubResource("FrontWallMesh")
+
+[node name="Recess" type="Sprite3D" parent="Architecture/FrontWall/BlindArch12"]
+position = Vector3(0.000000, -2.754985, 6.075000)
+scale = Vector3(0.930464, 0.781341, 1.000000)
+texture = ExtResource("F02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.41, 0.43, 0.53, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch" type="Sprite3D" parent="Architecture/FrontWall/BlindArch12"]
+position = Vector3(0.002415, -2.760000, 6.120000)
+scale = Vector3(0.965971, 0.831655, 1.000000)
+texture = ExtResource("F01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.53, 0.52, 0.62, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CopingFace" type="Sprite3D" parent="Architecture/FrontWall/BlindArch12"]
+position = Vector3(0.000000, 0.311915, 6.190000)
+scale = Vector3(0.502444, 0.382979, 1.000000)
+texture = ExtResource("F04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.56, 0.55, 0.63, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch13" type="Node3D" parent="Architecture/FrontWall"]
+position = Vector3(42.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/FrontWall/BlindArch13"]
+position = Vector3(0.000000, -2.850000, 5.700000)
+mesh = SubResource("FrontWallMesh")
+
+[node name="Recess" type="Sprite3D" parent="Architecture/FrontWall/BlindArch13"]
+position = Vector3(0.000000, -2.754985, 6.075000)
+scale = Vector3(0.930464, 0.781341, 1.000000)
+texture = ExtResource("F02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.41, 0.43, 0.53, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch" type="Sprite3D" parent="Architecture/FrontWall/BlindArch13"]
+position = Vector3(0.002415, -2.760000, 6.120000)
+scale = Vector3(0.965971, 0.831655, 1.000000)
+texture = ExtResource("F01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.53, 0.52, 0.62, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CopingFace" type="Sprite3D" parent="Architecture/FrontWall/BlindArch13"]
+position = Vector3(0.000000, 0.311915, 6.190000)
+scale = Vector3(0.502444, 0.382979, 1.000000)
+texture = ExtResource("F04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.56, 0.55, 0.63, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch14" type="Node3D" parent="Architecture/FrontWall"]
+position = Vector3(47.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/FrontWall/BlindArch14"]
+position = Vector3(0.000000, -2.850000, 5.700000)
+mesh = SubResource("FrontWallMesh")
+
+[node name="Recess" type="Sprite3D" parent="Architecture/FrontWall/BlindArch14"]
+position = Vector3(0.000000, -2.754985, 6.075000)
+scale = Vector3(0.930464, 0.781341, 1.000000)
+texture = ExtResource("F02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.41, 0.43, 0.53, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch" type="Sprite3D" parent="Architecture/FrontWall/BlindArch14"]
+position = Vector3(0.002415, -2.760000, 6.120000)
+scale = Vector3(0.965971, 0.831655, 1.000000)
+texture = ExtResource("F01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.53, 0.52, 0.62, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CopingFace" type="Sprite3D" parent="Architecture/FrontWall/BlindArch14"]
+position = Vector3(0.000000, 0.311915, 6.190000)
+scale = Vector3(0.502444, 0.382979, 1.000000)
+texture = ExtResource("F04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.56, 0.55, 0.63, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch15" type="Node3D" parent="Architecture/FrontWall"]
+position = Vector3(52.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/FrontWall/BlindArch15"]
+position = Vector3(0.000000, -2.850000, 5.700000)
+mesh = SubResource("FrontWallMesh")
+
+[node name="Recess" type="Sprite3D" parent="Architecture/FrontWall/BlindArch15"]
+position = Vector3(0.000000, -2.754985, 6.075000)
+scale = Vector3(0.930464, 0.781341, 1.000000)
+texture = ExtResource("F02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.41, 0.43, 0.53, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch" type="Sprite3D" parent="Architecture/FrontWall/BlindArch15"]
+position = Vector3(0.002415, -2.760000, 6.120000)
+scale = Vector3(0.965971, 0.831655, 1.000000)
+texture = ExtResource("F01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.53, 0.52, 0.62, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CopingFace" type="Sprite3D" parent="Architecture/FrontWall/BlindArch15"]
+position = Vector3(0.000000, 0.311915, 6.190000)
+scale = Vector3(0.502444, 0.382979, 1.000000)
+texture = ExtResource("F04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.56, 0.55, 0.63, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch16" type="Node3D" parent="Architecture/FrontWall"]
+position = Vector3(57.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/FrontWall/BlindArch16"]
+position = Vector3(0.000000, -2.850000, 5.700000)
+mesh = SubResource("FrontWallMesh")
+
+[node name="Recess" type="Sprite3D" parent="Architecture/FrontWall/BlindArch16"]
+position = Vector3(0.000000, -2.754985, 6.075000)
+scale = Vector3(0.930464, 0.781341, 1.000000)
+texture = ExtResource("F02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.41, 0.43, 0.53, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch" type="Sprite3D" parent="Architecture/FrontWall/BlindArch16"]
+position = Vector3(0.002415, -2.760000, 6.120000)
+scale = Vector3(0.965971, 0.831655, 1.000000)
+texture = ExtResource("F01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.53, 0.52, 0.62, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CopingFace" type="Sprite3D" parent="Architecture/FrontWall/BlindArch16"]
+position = Vector3(0.000000, 0.311915, 6.190000)
+scale = Vector3(0.502444, 0.382979, 1.000000)
+texture = ExtResource("F04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.56, 0.55, 0.63, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch17" type="Node3D" parent="Architecture/FrontWall"]
+position = Vector3(62.500000, 0.000000, 0.000000)
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/FrontWall/BlindArch17"]
+position = Vector3(0.000000, -2.850000, 5.700000)
+mesh = SubResource("FrontWallMesh")
+
+[node name="Recess" type="Sprite3D" parent="Architecture/FrontWall/BlindArch17"]
+position = Vector3(0.000000, -2.754985, 6.075000)
+scale = Vector3(0.930464, 0.781341, 1.000000)
+texture = ExtResource("F02")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.41, 0.43, 0.53, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="BlindArch" type="Sprite3D" parent="Architecture/FrontWall/BlindArch17"]
+position = Vector3(0.002415, -2.760000, 6.120000)
+scale = Vector3(0.965971, 0.831655, 1.000000)
+texture = ExtResource("F01")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.53, 0.52, 0.62, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CopingFace" type="Sprite3D" parent="Architecture/FrontWall/BlindArch17"]
+position = Vector3(0.000000, 0.311915, 6.190000)
+scale = Vector3(0.502444, 0.382979, 1.000000)
+texture = ExtResource("F04")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.56, 0.55, 0.63, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier00" type="Sprite3D" parent="Architecture/FrontWall"]
+position = Vector3(-24.998016, -2.819921, 6.220000)
+scale = Vector3(0.793672, 0.793672, 1.000000)
+texture = ExtResource("F03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.5, 0.5, 0.6, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier01" type="Sprite3D" parent="Architecture/FrontWall"]
+position = Vector3(-19.998016, -2.819921, 6.220000)
+scale = Vector3(0.793672, 0.793672, 1.000000)
+texture = ExtResource("F03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.5, 0.5, 0.6, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier02" type="Sprite3D" parent="Architecture/FrontWall"]
+position = Vector3(-14.998016, -2.819921, 6.220000)
+scale = Vector3(0.793672, 0.793672, 1.000000)
+texture = ExtResource("F03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.5, 0.5, 0.6, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier03" type="Sprite3D" parent="Architecture/FrontWall"]
+position = Vector3(-9.998016, -2.819921, 6.220000)
+scale = Vector3(0.793672, 0.793672, 1.000000)
+texture = ExtResource("F03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.5, 0.5, 0.6, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier04" type="Sprite3D" parent="Architecture/FrontWall"]
+position = Vector3(-4.998016, -2.819921, 6.220000)
+scale = Vector3(0.793672, 0.793672, 1.000000)
+texture = ExtResource("F03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.5, 0.5, 0.6, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier05" type="Sprite3D" parent="Architecture/FrontWall"]
+position = Vector3(0.001984, -2.819921, 6.220000)
+scale = Vector3(0.793672, 0.793672, 1.000000)
+texture = ExtResource("F03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.5, 0.5, 0.6, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier06" type="Sprite3D" parent="Architecture/FrontWall"]
+position = Vector3(5.001984, -2.819921, 6.220000)
+scale = Vector3(0.793672, 0.793672, 1.000000)
+texture = ExtResource("F03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.5, 0.5, 0.6, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier07" type="Sprite3D" parent="Architecture/FrontWall"]
+position = Vector3(10.001984, -2.819921, 6.220000)
+scale = Vector3(0.793672, 0.793672, 1.000000)
+texture = ExtResource("F03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.5, 0.5, 0.6, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier08" type="Sprite3D" parent="Architecture/FrontWall"]
+position = Vector3(15.001984, -2.819921, 6.220000)
+scale = Vector3(0.793672, 0.793672, 1.000000)
+texture = ExtResource("F03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.5, 0.5, 0.6, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier09" type="Sprite3D" parent="Architecture/FrontWall"]
+position = Vector3(20.001984, -2.819921, 6.220000)
+scale = Vector3(0.793672, 0.793672, 1.000000)
+texture = ExtResource("F03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.5, 0.5, 0.6, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier10" type="Sprite3D" parent="Architecture/FrontWall"]
+position = Vector3(25.001984, -2.819921, 6.220000)
+scale = Vector3(0.793672, 0.793672, 1.000000)
+texture = ExtResource("F03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.5, 0.5, 0.6, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier11" type="Sprite3D" parent="Architecture/FrontWall"]
+position = Vector3(30.001984, -2.819921, 6.220000)
+scale = Vector3(0.793672, 0.793672, 1.000000)
+texture = ExtResource("F03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.5, 0.5, 0.6, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier12" type="Sprite3D" parent="Architecture/FrontWall"]
+position = Vector3(35.001984, -2.819921, 6.220000)
+scale = Vector3(0.793672, 0.793672, 1.000000)
+texture = ExtResource("F03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.5, 0.5, 0.6, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier13" type="Sprite3D" parent="Architecture/FrontWall"]
+position = Vector3(40.001984, -2.819921, 6.220000)
+scale = Vector3(0.793672, 0.793672, 1.000000)
+texture = ExtResource("F03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.5, 0.5, 0.6, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier14" type="Sprite3D" parent="Architecture/FrontWall"]
+position = Vector3(45.001984, -2.819921, 6.220000)
+scale = Vector3(0.793672, 0.793672, 1.000000)
+texture = ExtResource("F03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.5, 0.5, 0.6, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier15" type="Sprite3D" parent="Architecture/FrontWall"]
+position = Vector3(50.001984, -2.819921, 6.220000)
+scale = Vector3(0.793672, 0.793672, 1.000000)
+texture = ExtResource("F03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.5, 0.5, 0.6, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier16" type="Sprite3D" parent="Architecture/FrontWall"]
+position = Vector3(55.001984, -2.819921, 6.220000)
+scale = Vector3(0.793672, 0.793672, 1.000000)
+texture = ExtResource("F03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.5, 0.5, 0.6, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier17" type="Sprite3D" parent="Architecture/FrontWall"]
+position = Vector3(60.001984, -2.819921, 6.220000)
+scale = Vector3(0.793672, 0.793672, 1.000000)
+texture = ExtResource("F03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.5, 0.5, 0.6, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="Pier18" type="Sprite3D" parent="Architecture/FrontWall"]
+position = Vector3(65.001984, -2.819921, 6.220000)
+scale = Vector3(0.793672, 0.793672, 1.000000)
+texture = ExtResource("F03")
+pixel_size = 0.005
+shaded = true
+double_sided = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.12
+texture_filter = 3
+modulate = Color(0.5, 0.5, 0.6, 1)
+cast_shadow = 0
+layers = 2
+
+[node name="CopingBlocks" type="Node3D" parent="Architecture/FrontWall"]
+
+
+[node name="Block00" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-22.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block01" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-21.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block02" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-20.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block03" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-19.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block04" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-18.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block05" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-17.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block06" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-16.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block07" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-15.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block08" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-14.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block09" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-13.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block10" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-12.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block11" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-11.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block12" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-10.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block13" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-9.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block14" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-8.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block15" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-7.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block16" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-6.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block17" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-5.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block18" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-4.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block19" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-3.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block20" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-2.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block21" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-1.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block22" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(-0.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block23" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(0.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block24" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(1.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block25" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(2.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block26" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(3.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block27" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(4.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block28" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(5.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block29" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(6.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block30" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(7.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block31" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(8.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block32" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(9.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block33" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(10.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block34" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(11.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block35" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(12.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block36" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(13.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block37" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(14.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block38" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(15.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block39" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(16.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block40" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(17.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block41" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(18.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block42" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(19.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block43" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(20.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block44" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(21.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block45" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(22.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block46" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(23.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block47" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(24.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block48" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(25.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block49" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(26.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block50" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(27.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block51" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(28.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block52" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(29.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block53" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(30.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block54" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(31.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block55" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(32.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block56" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(33.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block57" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(34.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block58" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(35.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block59" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(36.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block60" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(37.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block61" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(38.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block62" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(39.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block63" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(40.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block64" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(41.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block65" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(42.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block66" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(43.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block67" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(44.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block68" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(45.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block69" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(46.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block70" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(47.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block71" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(48.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block72" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(49.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block73" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(50.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block74" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(51.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block75" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(52.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block76" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(53.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block77" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(54.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block78" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(55.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block79" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(56.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block80" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(57.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block81" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(58.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block82" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(59.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block83" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(60.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block84" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(61.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="Block85" type="MeshInstance3D" parent="Architecture/FrontWall/CopingBlocks"]
+position = Vector3(62.500000, 0.460000, 5.750000)
+mesh = SubResource("CopingMesh")
+
+[node name="RearCrownBlocks" type="Node3D" parent="Architecture/RearWall"]
+
+
+[node name="Block00" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(-22.500000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block01" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(-21.250000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block02" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(-20.000000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block03" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(-18.750000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block04" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(-17.500000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block05" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(-16.250000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block06" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(-15.000000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block07" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(-13.750000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block08" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(-12.500000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block09" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(-11.250000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block10" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(-10.000000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block11" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(-8.750000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block12" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(-7.500000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block13" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(-6.250000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block14" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(-5.000000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block15" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(-3.750000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block16" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(-2.500000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block17" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(-1.250000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block18" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(0.000000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block19" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(1.250000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block20" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(2.500000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block21" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(3.750000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block22" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(5.000000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block23" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(6.250000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block24" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(7.500000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block25" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(8.750000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block26" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(10.000000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block27" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(11.250000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block28" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(12.500000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block29" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(13.750000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block30" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(15.000000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block31" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(16.250000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block32" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(17.500000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block33" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(18.750000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block34" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(20.000000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block35" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(21.250000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block36" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(22.500000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block37" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(23.750000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block38" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(25.000000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block39" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(26.250000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block40" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(27.500000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block41" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(28.750000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block42" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(30.000000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block43" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(31.250000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block44" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(32.500000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block45" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(33.750000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block46" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(35.000000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block47" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(36.250000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block48" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(37.500000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block49" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(38.750000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block50" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(40.000000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block51" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(41.250000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block52" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(42.500000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block53" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(43.750000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block54" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(45.000000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block55" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(46.250000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block56" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(47.500000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block57" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(48.750000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block58" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(50.000000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block59" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(51.250000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block60" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(52.500000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block61" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(53.750000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block62" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(55.000000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block63" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(56.250000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block64" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(57.500000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block65" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(58.750000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block66" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(60.000000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block67" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(61.250000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Block68" type="MeshInstance3D" parent="Architecture/RearWall/RearCrownBlocks"]
+position = Vector3(62.500000, 8.910000, -0.350000)
+mesh = SubResource("RearCapMesh")
+
+[node name="Atmosphere" type="Node3D" parent="."]
+script = ExtResource("atmosphere")
+window_positions = Array[Vector3]([Vector3(-17.500000, 0.980000, 0.250000), Vector3(-12.500000, 0.980000, 0.250000), Vector3(-7.500000, 0.980000, 0.250000), Vector3(-2.500000, 0.980000, 0.250000), Vector3(2.500000, 0.980000, 0.250000), Vector3(7.500000, 0.980000, 0.250000), Vector3(12.500000, 0.980000, 0.250000), Vector3(17.500000, 0.980000, 0.250000)])
+candle_positions = Array[Vector3]([Vector3(-20.000000, 3.120000, 0.600000), Vector3(-15.000000, 3.120000, 0.600000), Vector3(-10.000000, 3.120000, 0.600000), Vector3(-5.000000, 3.120000, 0.600000), Vector3(0.000000, 3.120000, 0.600000), Vector3(5.000000, 3.120000, 0.600000), Vector3(10.000000, 3.120000, 0.600000), Vector3(15.000000, 3.120000, 0.600000), Vector3(20.000000, 3.120000, 0.600000)])
+window_height = 5.45
+floor_width = 5.5
+projection_strength = 0.0
+beam_strength = 0.11
+dust_strength = 0.24
+candle_scale = 1.15
+candle_strength = 1.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(-22.000000, 22.000000, 26.000000)
+rotation_degrees = Vector3(-31.971577, -39.805571, 0.000000)
+projection = 0
+fov = 26.5
+h_offset = -2.5
+size = 20.0
+current = true
+near = 0.1
+far = 180.0
+script = ExtResource("camera")

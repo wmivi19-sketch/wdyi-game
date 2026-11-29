@@ -1,0 +1,235 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ground/T01_floor_stone.png" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/elements/D01_gothic_grand_door.png" id="door"]
+[ext_resource type="Texture2D" path="res://assets/elements/F01_foreground_blind_arch_frame.png" id="arch"]
+[ext_resource type="Texture2D" path="res://assets/elements/W01_stained_glass.png" id="glass"]
+
+[ext_resource type="Script" path="res://scripts/church_ambulatory.gd" id="ambulatory"]
+
+[ext_resource type="Shader" path="res://worlds/church/shaders/cathedral_floor.gdshader" id="paving_shader"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/ground/G01_完整无透视地面贴图-20261025.png" id="paving_art"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A02_左侧廊墙.png" id="left_bays"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A03_右侧廊墙.png" id="right_bays"]
+
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A14_左侧边缘彩窗.png" id="forehall_left_glass"]
+[ext_resource type="Texture2D" path="res://worlds/church/assets/building/A15_右侧边缘彩窗.png" id="forehall_right_glass"]
+
+[sub_resource type="ShaderMaterial" id="forehall_paving"]
+shader = ExtResource("paving_shader")
+shader_parameter/floor_texture = ExtResource("paving_art")
+shader_parameter/longitudinal_uv = Vector2(0.4296875, 1)
+
+[sub_resource type="PlaneMesh" id="forehall_floor"]
+size = Vector2(48, 27.5)
+material = SubResource("forehall_paving")
+
+[sub_resource type="BoxShape3D" id="forehall_floor_shape"]
+size = Vector3(48, 0.4, 27.5)
+
+[sub_resource type="StandardMaterial3D" id="stonework"]
+albedo_color = Color(0.43, 0.43, 0.46, 1)
+albedo_texture = ExtResource("stone")
+uv1_triplanar = true
+uv1_scale = Vector3(0.27, 0.27, 0.27)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="trim"]
+albedo_color = Color(0.46, 0.38, 0.30, 1)
+albedo_texture = ExtResource("stone")
+uv1_triplanar = true
+uv1_scale = Vector3(0.38, 0.38, 0.38)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="end_wall"]
+size = Vector3(46.8, 16.6, 0.5)
+material = SubResource("stonework")
+
+[sub_resource type="BoxMesh" id="side_wall"]
+size = Vector3(0.5, 16.6, 54.5)
+material = SubResource("stonework")
+
+[sub_resource type="BoxShape3D" id="end_collision"]
+size = Vector3(46.8, 16.6, 0.5)
+
+[sub_resource type="BoxShape3D" id="side_collision"]
+size = Vector3(0.5, 16.6, 54.5)
+
+[sub_resource type="BoxMesh" id="cornice"]
+size = Vector3(1, 0.52, 0.62)
+material = SubResource("trim")
+
+[sub_resource type="BoxMesh" id="forehall_ceiling"]
+size = Vector3(46.8, 0.40, 27.65)
+material = SubResource("stonework")
+
+[node name="ChurchShell" type="Node3D"]
+
+[node name="ForehallFloor" type="StaticBody3D" parent="."]
+position = Vector3(0, 0, 35.75)
+
+[node name="Paving" type="MeshInstance3D" parent="ForehallFloor"]
+mesh = SubResource("forehall_floor")
+
+[node name="Collision" type="CollisionShape3D" parent="ForehallFloor"]
+position = Vector3(0, -0.2, 0)
+shape = SubResource("forehall_floor_shape")
+
+[node name="ForehallCeiling" type="MeshInstance3D" parent="."]
+position = Vector3(0, 16.60, 35.45)
+mesh = SubResource("forehall_ceiling")
+
+[node name="Ambulatory" type="StaticBody3D" parent="."]
+script = ExtResource("ambulatory")
+
+[node name="Entrance" type="StaticBody3D" parent="."]
+position = Vector3(0, 8.3, 49.25)
+
+[node name="Masonry" type="MeshInstance3D" parent="Entrance"]
+mesh = SubResource("end_wall")
+
+[node name="Collision" type="CollisionShape3D" parent="Entrance"]
+shape = SubResource("end_collision")
+
+[node name="Cornice" type="MeshInstance3D" parent="Entrance"]
+position = Vector3(0, 8.05, 0)
+scale = Vector3(46.8, 1, 2.4)
+mesh = SubResource("cornice")
+
+[node name="LeftAisle" type="StaticBody3D" parent="."]
+position = Vector3(-23.15, 8.3, 21.75)
+
+[node name="Masonry" type="MeshInstance3D" parent="LeftAisle"]
+mesh = SubResource("side_wall")
+
+[node name="Collision" type="CollisionShape3D" parent="LeftAisle"]
+shape = SubResource("side_collision")
+
+[node name="Cornice" type="MeshInstance3D" parent="LeftAisle"]
+position = Vector3(0, 8.05, 0)
+rotation = Vector3(0, 1.5707963, 0)
+scale = Vector3(54.9, 1, 2.4)
+mesh = SubResource("cornice")
+
+[node name="RightAisle" type="StaticBody3D" parent="."]
+position = Vector3(23.15, 8.3, 21.75)
+
+[node name="Masonry" type="MeshInstance3D" parent="RightAisle"]
+mesh = SubResource("side_wall")
+
+[node name="Collision" type="CollisionShape3D" parent="RightAisle"]
+shape = SubResource("side_collision")
+
+[node name="Cornice" type="MeshInstance3D" parent="RightAisle"]
+position = Vector3(0, 8.05, 0)
+rotation = Vector3(0, 1.5707963, 0)
+scale = Vector3(54.9, 1, 2.4)
+mesh = SubResource("cornice")
+
+[node name="InnerPortal" type="Sprite3D" parent="Entrance"]
+position = Vector3(0, -3.97, -0.30)
+rotation = Vector3(0, 3.141593, 0)
+pixel_size = 0.0056640625
+texture = ExtResource("door")
+alpha_cut = 1
+cast_shadow = 0
+
+[node name="BlindArch1" type="Sprite3D" parent="Entrance"]
+position = Vector3(-17, -2.05, -0.30)
+rotation = Vector3(0, 3.141593, 0)
+pixel_size = 0.0094
+texture = ExtResource("arch")
+alpha_cut = 1
+modulate = Color(0.59, 0.57, 0.55, 1)
+cast_shadow = 0
+
+[node name="BlindArch2" type="Sprite3D" parent="Entrance"]
+position = Vector3(-8.5, -2.05, -0.30)
+rotation = Vector3(0, 3.141593, 0)
+pixel_size = 0.0094
+texture = ExtResource("arch")
+alpha_cut = 1
+modulate = Color(0.59, 0.57, 0.55, 1)
+cast_shadow = 0
+
+[node name="BlindArch3" type="Sprite3D" parent="Entrance"]
+position = Vector3(8.5, -2.05, -0.30)
+rotation = Vector3(0, 3.141593, 0)
+pixel_size = 0.0094
+texture = ExtResource("arch")
+alpha_cut = 1
+modulate = Color(0.59, 0.57, 0.55, 1)
+cast_shadow = 0
+
+[node name="BlindArch4" type="Sprite3D" parent="Entrance"]
+position = Vector3(17, -2.05, -0.30)
+rotation = Vector3(0, 3.141593, 0)
+pixel_size = 0.0094
+texture = ExtResource("arch")
+alpha_cut = 1
+modulate = Color(0.59, 0.57, 0.55, 1)
+cast_shadow = 0
+
+[node name="AisleGlass" type="Sprite3D" parent="LeftAisle"]
+position = Vector3(0.32, 0.35, -19.80)
+rotation = Vector3(0, 1.5707963, 0)
+pixel_size = 0.008
+texture = ExtResource("glass")
+alpha_cut = 1
+cast_shadow = 0
+
+
+[node name="ForehallArcade" type="Sprite3D" parent="LeftAisle"]
+position = Vector3(0.39, -0.10, 13.72)
+rotation = Vector3(0, 1.5707963, 0)
+texture = ExtResource("left_bays")
+region_enabled = true
+region_rect = Rect2(50, 75, 1435, 834)
+pixel_size = 0.01964
+scale = Vector3(0.978, 1, 1)
+alpha_cut = 1
+cast_shadow = 0
+modulate = Color(0.38, 0.46, 0.57, 1)
+
+[node name="ForehallArcade" type="Sprite3D" parent="RightAisle"]
+position = Vector3(-0.39, -0.10, 13.72)
+rotation = Vector3(0, -1.5707963, 0)
+texture = ExtResource("right_bays")
+region_enabled = true
+region_rect = Rect2(58, 64, 1420, 845)
+pixel_size = 0.01941
+scale = Vector3(0.999, 1, 1)
+alpha_cut = 1
+cast_shadow = 0
+modulate = Color(0.38, 0.46, 0.57, 1)
+
+
+[node name="ForehallGlass" type="Sprite3D" parent="LeftAisle"]
+position = Vector3(0.32, 1.82, 19.95)
+rotation = Vector3(0, 1.5707963, 0)
+texture = ExtResource("forehall_left_glass")
+region_enabled = true
+region_rect = Rect2(233, 50, 423, 1686)
+pixel_size = 0.00625284
+scale = Vector3(1.85, 1.02, 1)
+alpha_cut = 1
+cast_shadow = 0
+
+[node name="ForehallGlass" type="Sprite3D" parent="RightAisle"]
+position = Vector3(-0.32, 1.64, 21.8)
+rotation = Vector3(0, -1.5707963, 0)
+texture = ExtResource("forehall_right_glass")
+region_enabled = true
+region_rect = Rect2(221, 29, 445, 1715)
+pixel_size = 0.005930384
+scale = Vector3(1.85, 1.02, 1)
+alpha_cut = 1
+cast_shadow = 0
+
+[node name="ForehallSecondGlass" type="Sprite3D" parent="LeftAisle"]
+position = Vector3(0.32, 0.35, 7.7)
+rotation = Vector3(0, 1.5707963, 0)
+texture = ExtResource("glass")
+pixel_size = 0.008
+alpha_cut = 1
+cast_shadow = 0

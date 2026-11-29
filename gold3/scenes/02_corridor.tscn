@@ -1,0 +1,529 @@
+[gd_scene load_steps=28 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/corridor_wall_bay.tscn" id="bay"]
+[ext_resource type="Texture2D" path="res://assets/ground/T01_floor_stone.png" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/elements/D01_gothic_grand_door.png" id="door"]
+[ext_resource type="Script" path="res://scripts/corridor_door.gd" id="door_script"]
+[ext_resource type="Texture2D" path="res://assets/elements/A03_rear_wall_pier.png" id="pier"]
+[ext_resource type="Texture2D" path="res://assets/elements/E03_stained_glass_projection.png" id="projection"]
+[ext_resource type="Script" path="res://scripts/corridor_atmosphere.gd" id="atmosphere"]
+[ext_resource type="Script" path="res://scripts/corridor_camera.gd" id="camera"]
+[ext_resource type="Shader" path="res://shaders/cathedral_walkway.gdshader" id="floor_shader"]
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.014, 0.017, 0.025, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.66, 0.72, 0.84, 1)
+ambient_light_energy = 0.34
+reflected_light_source = 1
+tonemap_mode = 0
+fog_enabled = true
+fog_light_color = Color(0.16, 0.125, 0.085, 1)
+fog_light_energy = 0.28
+fog_density = 0.004
+
+[sub_resource type="StandardMaterial3D" id="Masonry"]
+albedo_color = Color(0.34, 0.30, 0.265, 1)
+albedo_texture = ExtResource("stone")
+uv1_scale = Vector3(3, 4, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="VaultStone"]
+albedo_color = Color(0.22, 0.205, 0.195, 1)
+albedo_texture = ExtResource("stone")
+uv1_scale = Vector3(3, 4, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="CarvedStone"]
+albedo_color = Color(0.48, 0.405, 0.31, 1)
+albedo_texture = ExtResource("stone")
+uv1_scale = Vector3(2, 0.5, 1)
+roughness = 0.77
+
+[sub_resource type="StandardMaterial3D" id="Inlay"]
+albedo_color = Color(0.28, 0.22, 0.135, 1)
+metallic = 0.35
+roughness = 0.64
+
+[sub_resource type="ShaderMaterial" id="FloorMaterial"]
+shader = ExtResource("floor_shader")
+shader_parameter/stone_texture = ExtResource("stone")
+shader_parameter/projection_texture = ExtResource("projection")
+shader_parameter/projection_energy = 0.82
+
+[sub_resource type="PlaneMesh" id="Floor"]
+size = Vector2(8.6, 25)
+material = SubResource("FloorMaterial")
+
+[sub_resource type="BoxShape3D" id="FloorCollision"]
+size = Vector3(8.6, 0.4, 25)
+
+[sub_resource type="BoxShape3D" id="SideCollision"]
+size = Vector3(0.6, 11, 25)
+
+[sub_resource type="BoxShape3D" id="EndCollision"]
+size = Vector3(8.6, 11, 0.8)
+
+[sub_resource type="BoxMesh" id="EndWall"]
+size = Vector3(8.600000, 11.400000, 0.800000)
+material = SubResource("Masonry")
+
+[sub_resource type="BoxMesh" id="Foundation"]
+size = Vector3(8.600000, 0.400000, 25.000000)
+material = SubResource("VaultStone")
+
+[sub_resource type="BoxMesh" id="Skirting"]
+size = Vector3(0.210000, 0.270000, 25.000000)
+material = SubResource("CarvedStone")
+
+[sub_resource type="BoxMesh" id="Cornice"]
+size = Vector3(0.280000, 0.260000, 25.000000)
+material = SubResource("CarvedStone")
+
+[sub_resource type="BoxMesh" id="StepLower"]
+size = Vector3(6.300000, 0.120000, 1.250000)
+material = SubResource("CarvedStone")
+
+[sub_resource type="BoxMesh" id="StepUpper"]
+size = Vector3(5.900000, 0.240000, 0.850000)
+material = SubResource("CarvedStone")
+
+[sub_resource type="BoxMesh" id="InlayStrip"]
+size = Vector3(0.045000, 0.009000, 23.600000)
+material = SubResource("Inlay")
+
+[sub_resource type="BoxMesh" id="EndPier"]
+size = Vector3(0.480000, 9.400000, 0.620000)
+material = SubResource("CarvedStone")
+
+[node name="CathedralDoorCorridor" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+environment = SubResource("Environment")
+
+[node name="CoolFill" type="DirectionalLight3D" parent="."]
+
+rotation_degrees = Vector3(-56.000000, -25.000000, 0.000000)
+
+light_color = Color(0.68, 0.74, 0.94, 1)
+
+light_energy = 0.32
+
+[node name="Sunlight" type="DirectionalLight3D" parent="."]
+
+rotation_degrees = Vector3(-34.000000, -68.000000, 0.000000)
+
+light_color = Color(1, 0.73, 0.38, 1)
+
+light_energy = 0.48
+
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="StoneWalkway" type="MeshInstance3D" parent="Ground"]
+
+position = Vector3(0.000000, 0.000000, -7.500000)
+
+mesh = SubResource("Floor")
+
+[node name="Foundation" type="MeshInstance3D" parent="Ground"]
+
+position = Vector3(0.000000, -0.210000, -7.500000)
+
+mesh = SubResource("Foundation")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+
+position = Vector3(0.000000, -0.200000, -7.500000)
+
+shape = SubResource("FloorCollision")
+
+[node name="Architecture" type="Node3D" parent="."]
+
+[node name="LeftWall" type="StaticBody3D" parent="Architecture"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/LeftWall"]
+
+position = Vector3(-4.600000, 5.400000, -7.500000)
+
+shape = SubResource("SideCollision")
+
+[node name="Bay01" parent="Architecture/LeftWall" instance=ExtResource("bay")]
+position = Vector3(-4.300000, 0.000000, 2.500000)
+rotation_degrees = Vector3(0.000000, 90.000000, 0.000000)
+
+[node name="Bay02" parent="Architecture/LeftWall" instance=ExtResource("bay")]
+position = Vector3(-4.300000, 0.000000, -2.500000)
+rotation_degrees = Vector3(0.000000, 90.000000, 0.000000)
+
+[node name="Bay03" parent="Architecture/LeftWall" instance=ExtResource("bay")]
+position = Vector3(-4.300000, 0.000000, -7.500000)
+rotation_degrees = Vector3(0.000000, 90.000000, 0.000000)
+
+[node name="Bay04" parent="Architecture/LeftWall" instance=ExtResource("bay")]
+position = Vector3(-4.300000, 0.000000, -12.500000)
+rotation_degrees = Vector3(0.000000, 90.000000, 0.000000)
+
+[node name="Bay05" parent="Architecture/LeftWall" instance=ExtResource("bay")]
+position = Vector3(-4.300000, 0.000000, -17.500000)
+rotation_degrees = Vector3(0.000000, 90.000000, 0.000000)
+
+[node name="LeftSkirting" type="MeshInstance3D" parent="Architecture"]
+
+position = Vector3(-4.180000, 0.135000, -7.500000)
+
+mesh = SubResource("Skirting")
+
+[node name="LeftCornice" type="MeshInstance3D" parent="Architecture"]
+
+position = Vector3(-4.300000, 8.500000, -7.500000)
+
+mesh = SubResource("Cornice")
+
+[node name="LeftFloorInlay" type="MeshInstance3D" parent="Architecture"]
+
+position = Vector3(-1.500000, 0.008000, -7.300000)
+
+mesh = SubResource("InlayStrip")
+
+[node name="RightWall" type="StaticBody3D" parent="Architecture"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/RightWall"]
+
+position = Vector3(4.600000, 5.400000, -7.500000)
+
+shape = SubResource("SideCollision")
+
+[node name="Bay01" parent="Architecture/RightWall" instance=ExtResource("bay")]
+position = Vector3(4.300000, 0.000000, 2.500000)
+rotation_degrees = Vector3(0.000000, -90.000000, 0.000000)
+
+[node name="Bay02" parent="Architecture/RightWall" instance=ExtResource("bay")]
+position = Vector3(4.300000, 0.000000, -2.500000)
+rotation_degrees = Vector3(0.000000, -90.000000, 0.000000)
+
+[node name="Bay03" parent="Architecture/RightWall" instance=ExtResource("bay")]
+position = Vector3(4.300000, 0.000000, -7.500000)
+rotation_degrees = Vector3(0.000000, -90.000000, 0.000000)
+
+[node name="Bay04" parent="Architecture/RightWall" instance=ExtResource("bay")]
+position = Vector3(4.300000, 0.000000, -12.500000)
+rotation_degrees = Vector3(0.000000, -90.000000, 0.000000)
+
+[node name="Bay05" parent="Architecture/RightWall" instance=ExtResource("bay")]
+position = Vector3(4.300000, 0.000000, -17.500000)
+rotation_degrees = Vector3(0.000000, -90.000000, 0.000000)
+
+[node name="RightSkirting" type="MeshInstance3D" parent="Architecture"]
+
+position = Vector3(4.180000, 0.135000, -7.500000)
+
+mesh = SubResource("Skirting")
+
+[node name="RightCornice" type="MeshInstance3D" parent="Architecture"]
+
+position = Vector3(4.300000, 8.500000, -7.500000)
+
+mesh = SubResource("Cornice")
+
+[node name="RightFloorInlay" type="MeshInstance3D" parent="Architecture"]
+
+position = Vector3(1.500000, 0.008000, -7.300000)
+
+mesh = SubResource("InlayStrip")
+
+[node name="PointedVault" type="CSGPolygon3D" parent="Architecture"]
+
+position = Vector3(0.000000, 0.000000, 5.000000)
+
+polygon = PackedVector2Array(-4.300000, 8.450000, -4.283203, 8.617969, -4.232812, 8.784375, -4.148828, 8.949219, -4.031250, 9.112500, -3.880078, 9.274219, -3.695312, 9.434375, -3.476953, 9.592969, -3.225000, 9.750000, -2.939453, 9.905469, -2.620312, 10.059375, -2.267578, 10.211719, -1.881250, 10.362500, -1.461328, 10.511719, -1.007812, 10.659375, -0.520703, 10.805469, -0.000000, 10.950000, 0.520703, 10.805469, 1.007812, 10.659375, 1.461328, 10.511719, 1.881250, 10.362500, 2.267578, 10.211719, 2.620312, 10.059375, 2.939453, 9.905469, 3.225000, 9.750000, 3.476953, 9.592969, 3.695312, 9.434375, 3.880078, 9.274219, 4.031250, 9.112500, 4.148828, 8.949219, 4.232812, 8.784375, 4.283203, 8.617969, 4.300000, 8.450000, 4.300000, 11.800000, -4.300000, 11.800000)
+
+depth = 25.0
+
+material = SubResource("VaultStone")
+
+[node name="VaultRibs" type="Node3D" parent="Architecture"]
+
+[node name="PointedRib01" type="CSGPolygon3D" parent="Architecture/VaultRibs"]
+
+position = Vector3(0.000000, 0.000000, 4.800000)
+
+polygon = PackedVector2Array(-4.300000, 8.370000, -4.283203, 8.537969, -4.232812, 8.704375, -4.148828, 8.869219, -4.031250, 9.032500, -3.880078, 9.194219, -3.695312, 9.354375, -3.476953, 9.512969, -3.225000, 9.670000, -2.939453, 9.825469, -2.620312, 9.979375, -2.267578, 10.131719, -1.881250, 10.282500, -1.461328, 10.431719, -1.007812, 10.579375, -0.520703, 10.725469, -0.000000, 10.870000, 0.520703, 10.725469, 1.007812, 10.579375, 1.461328, 10.431719, 1.881250, 10.282500, 2.267578, 10.131719, 2.620312, 9.979375, 2.939453, 9.825469, 3.225000, 9.670000, 3.476953, 9.512969, 3.695312, 9.354375, 3.880078, 9.194219, 4.031250, 9.032500, 4.148828, 8.869219, 4.232812, 8.704375, 4.283203, 8.537969, 4.300000, 8.370000, 4.300000, 8.150000, 4.283203, 8.317969, 4.232812, 8.484375, 4.148828, 8.649219, 4.031250, 8.812500, 3.880078, 8.974219, 3.695312, 9.134375, 3.476953, 9.292969, 3.225000, 9.450000, 2.939453, 9.605469, 2.620312, 9.759375, 2.267578, 9.911719, 1.881250, 10.062500, 1.461328, 10.211719, 1.007812, 10.359375, 0.520703, 10.505469, -0.000000, 10.650000, -0.520703, 10.505469, -1.007812, 10.359375, -1.461328, 10.211719, -1.881250, 10.062500, -2.267578, 9.911719, -2.620312, 9.759375, -2.939453, 9.605469, -3.225000, 9.450000, -3.476953, 9.292969, -3.695312, 9.134375, -3.880078, 8.974219, -4.031250, 8.812500, -4.148828, 8.649219, -4.232812, 8.484375, -4.283203, 8.317969, -4.300000, 8.150000)
+
+depth = 0.24
+
+material = SubResource("CarvedStone")
+
+[node name="PointedRib02" type="CSGPolygon3D" parent="Architecture/VaultRibs"]
+
+position = Vector3(0.000000, 0.000000, 0.000000)
+
+polygon = PackedVector2Array(-4.300000, 8.370000, -4.283203, 8.537969, -4.232812, 8.704375, -4.148828, 8.869219, -4.031250, 9.032500, -3.880078, 9.194219, -3.695312, 9.354375, -3.476953, 9.512969, -3.225000, 9.670000, -2.939453, 9.825469, -2.620312, 9.979375, -2.267578, 10.131719, -1.881250, 10.282500, -1.461328, 10.431719, -1.007812, 10.579375, -0.520703, 10.725469, -0.000000, 10.870000, 0.520703, 10.725469, 1.007812, 10.579375, 1.461328, 10.431719, 1.881250, 10.282500, 2.267578, 10.131719, 2.620312, 9.979375, 2.939453, 9.825469, 3.225000, 9.670000, 3.476953, 9.512969, 3.695312, 9.354375, 3.880078, 9.194219, 4.031250, 9.032500, 4.148828, 8.869219, 4.232812, 8.704375, 4.283203, 8.537969, 4.300000, 8.370000, 4.300000, 8.150000, 4.283203, 8.317969, 4.232812, 8.484375, 4.148828, 8.649219, 4.031250, 8.812500, 3.880078, 8.974219, 3.695312, 9.134375, 3.476953, 9.292969, 3.225000, 9.450000, 2.939453, 9.605469, 2.620312, 9.759375, 2.267578, 9.911719, 1.881250, 10.062500, 1.461328, 10.211719, 1.007812, 10.359375, 0.520703, 10.505469, -0.000000, 10.650000, -0.520703, 10.505469, -1.007812, 10.359375, -1.461328, 10.211719, -1.881250, 10.062500, -2.267578, 9.911719, -2.620312, 9.759375, -2.939453, 9.605469, -3.225000, 9.450000, -3.476953, 9.292969, -3.695312, 9.134375, -3.880078, 8.974219, -4.031250, 8.812500, -4.148828, 8.649219, -4.232812, 8.484375, -4.283203, 8.317969, -4.300000, 8.150000)
+
+depth = 0.24
+
+material = SubResource("CarvedStone")
+
+[node name="PointedRib03" type="CSGPolygon3D" parent="Architecture/VaultRibs"]
+
+position = Vector3(0.000000, 0.000000, -5.000000)
+
+polygon = PackedVector2Array(-4.300000, 8.370000, -4.283203, 8.537969, -4.232812, 8.704375, -4.148828, 8.869219, -4.031250, 9.032500, -3.880078, 9.194219, -3.695312, 9.354375, -3.476953, 9.512969, -3.225000, 9.670000, -2.939453, 9.825469, -2.620312, 9.979375, -2.267578, 10.131719, -1.881250, 10.282500, -1.461328, 10.431719, -1.007812, 10.579375, -0.520703, 10.725469, -0.000000, 10.870000, 0.520703, 10.725469, 1.007812, 10.579375, 1.461328, 10.431719, 1.881250, 10.282500, 2.267578, 10.131719, 2.620312, 9.979375, 2.939453, 9.825469, 3.225000, 9.670000, 3.476953, 9.512969, 3.695312, 9.354375, 3.880078, 9.194219, 4.031250, 9.032500, 4.148828, 8.869219, 4.232812, 8.704375, 4.283203, 8.537969, 4.300000, 8.370000, 4.300000, 8.150000, 4.283203, 8.317969, 4.232812, 8.484375, 4.148828, 8.649219, 4.031250, 8.812500, 3.880078, 8.974219, 3.695312, 9.134375, 3.476953, 9.292969, 3.225000, 9.450000, 2.939453, 9.605469, 2.620312, 9.759375, 2.267578, 9.911719, 1.881250, 10.062500, 1.461328, 10.211719, 1.007812, 10.359375, 0.520703, 10.505469, -0.000000, 10.650000, -0.520703, 10.505469, -1.007812, 10.359375, -1.461328, 10.211719, -1.881250, 10.062500, -2.267578, 9.911719, -2.620312, 9.759375, -2.939453, 9.605469, -3.225000, 9.450000, -3.476953, 9.292969, -3.695312, 9.134375, -3.880078, 8.974219, -4.031250, 8.812500, -4.148828, 8.649219, -4.232812, 8.484375, -4.283203, 8.317969, -4.300000, 8.150000)
+
+depth = 0.24
+
+material = SubResource("CarvedStone")
+
+[node name="PointedRib04" type="CSGPolygon3D" parent="Architecture/VaultRibs"]
+
+position = Vector3(0.000000, 0.000000, -10.000000)
+
+polygon = PackedVector2Array(-4.300000, 8.370000, -4.283203, 8.537969, -4.232812, 8.704375, -4.148828, 8.869219, -4.031250, 9.032500, -3.880078, 9.194219, -3.695312, 9.354375, -3.476953, 9.512969, -3.225000, 9.670000, -2.939453, 9.825469, -2.620312, 9.979375, -2.267578, 10.131719, -1.881250, 10.282500, -1.461328, 10.431719, -1.007812, 10.579375, -0.520703, 10.725469, -0.000000, 10.870000, 0.520703, 10.725469, 1.007812, 10.579375, 1.461328, 10.431719, 1.881250, 10.282500, 2.267578, 10.131719, 2.620312, 9.979375, 2.939453, 9.825469, 3.225000, 9.670000, 3.476953, 9.512969, 3.695312, 9.354375, 3.880078, 9.194219, 4.031250, 9.032500, 4.148828, 8.869219, 4.232812, 8.704375, 4.283203, 8.537969, 4.300000, 8.370000, 4.300000, 8.150000, 4.283203, 8.317969, 4.232812, 8.484375, 4.148828, 8.649219, 4.031250, 8.812500, 3.880078, 8.974219, 3.695312, 9.134375, 3.476953, 9.292969, 3.225000, 9.450000, 2.939453, 9.605469, 2.620312, 9.759375, 2.267578, 9.911719, 1.881250, 10.062500, 1.461328, 10.211719, 1.007812, 10.359375, 0.520703, 10.505469, -0.000000, 10.650000, -0.520703, 10.505469, -1.007812, 10.359375, -1.461328, 10.211719, -1.881250, 10.062500, -2.267578, 9.911719, -2.620312, 9.759375, -2.939453, 9.605469, -3.225000, 9.450000, -3.476953, 9.292969, -3.695312, 9.134375, -3.880078, 8.974219, -4.031250, 8.812500, -4.148828, 8.649219, -4.232812, 8.484375, -4.283203, 8.317969, -4.300000, 8.150000)
+
+depth = 0.24
+
+material = SubResource("CarvedStone")
+
+[node name="PointedRib05" type="CSGPolygon3D" parent="Architecture/VaultRibs"]
+
+position = Vector3(0.000000, 0.000000, -15.000000)
+
+polygon = PackedVector2Array(-4.300000, 8.370000, -4.283203, 8.537969, -4.232812, 8.704375, -4.148828, 8.869219, -4.031250, 9.032500, -3.880078, 9.194219, -3.695312, 9.354375, -3.476953, 9.512969, -3.225000, 9.670000, -2.939453, 9.825469, -2.620312, 9.979375, -2.267578, 10.131719, -1.881250, 10.282500, -1.461328, 10.431719, -1.007812, 10.579375, -0.520703, 10.725469, -0.000000, 10.870000, 0.520703, 10.725469, 1.007812, 10.579375, 1.461328, 10.431719, 1.881250, 10.282500, 2.267578, 10.131719, 2.620312, 9.979375, 2.939453, 9.825469, 3.225000, 9.670000, 3.476953, 9.512969, 3.695312, 9.354375, 3.880078, 9.194219, 4.031250, 9.032500, 4.148828, 8.869219, 4.232812, 8.704375, 4.283203, 8.537969, 4.300000, 8.370000, 4.300000, 8.150000, 4.283203, 8.317969, 4.232812, 8.484375, 4.148828, 8.649219, 4.031250, 8.812500, 3.880078, 8.974219, 3.695312, 9.134375, 3.476953, 9.292969, 3.225000, 9.450000, 2.939453, 9.605469, 2.620312, 9.759375, 2.267578, 9.911719, 1.881250, 10.062500, 1.461328, 10.211719, 1.007812, 10.359375, 0.520703, 10.505469, -0.000000, 10.650000, -0.520703, 10.505469, -1.007812, 10.359375, -1.461328, 10.211719, -1.881250, 10.062500, -2.267578, 9.911719, -2.620312, 9.759375, -2.939453, 9.605469, -3.225000, 9.450000, -3.476953, 9.292969, -3.695312, 9.134375, -3.880078, 8.974219, -4.031250, 8.812500, -4.148828, 8.649219, -4.232812, 8.484375, -4.283203, 8.317969, -4.300000, 8.150000)
+
+depth = 0.24
+
+material = SubResource("CarvedStone")
+
+[node name="PointedRib06" type="CSGPolygon3D" parent="Architecture/VaultRibs"]
+
+position = Vector3(0.000000, 0.000000, -19.900000)
+
+polygon = PackedVector2Array(-4.300000, 8.370000, -4.283203, 8.537969, -4.232812, 8.704375, -4.148828, 8.869219, -4.031250, 9.032500, -3.880078, 9.194219, -3.695312, 9.354375, -3.476953, 9.512969, -3.225000, 9.670000, -2.939453, 9.825469, -2.620312, 9.979375, -2.267578, 10.131719, -1.881250, 10.282500, -1.461328, 10.431719, -1.007812, 10.579375, -0.520703, 10.725469, -0.000000, 10.870000, 0.520703, 10.725469, 1.007812, 10.579375, 1.461328, 10.431719, 1.881250, 10.282500, 2.267578, 10.131719, 2.620312, 9.979375, 2.939453, 9.825469, 3.225000, 9.670000, 3.476953, 9.512969, 3.695312, 9.354375, 3.880078, 9.194219, 4.031250, 9.032500, 4.148828, 8.869219, 4.232812, 8.704375, 4.283203, 8.537969, 4.300000, 8.370000, 4.300000, 8.150000, 4.283203, 8.317969, 4.232812, 8.484375, 4.148828, 8.649219, 4.031250, 8.812500, 3.880078, 8.974219, 3.695312, 9.134375, 3.476953, 9.292969, 3.225000, 9.450000, 2.939453, 9.605469, 2.620312, 9.759375, 2.267578, 9.911719, 1.881250, 10.062500, 1.461328, 10.211719, 1.007812, 10.359375, 0.520703, 10.505469, -0.000000, 10.650000, -0.520703, 10.505469, -1.007812, 10.359375, -1.461328, 10.211719, -1.881250, 10.062500, -2.267578, 9.911719, -2.620312, 9.759375, -2.939453, 9.605469, -3.225000, 9.450000, -3.476953, 9.292969, -3.695312, 9.134375, -3.880078, 8.974219, -4.031250, 8.812500, -4.148828, 8.649219, -4.232812, 8.484375, -4.283203, 8.317969, -4.300000, 8.150000)
+
+depth = 0.24
+
+material = SubResource("CarvedStone")
+
+[node name="EndWall" type="StaticBody3D" parent="Architecture"]
+
+[node name="StoneBacking" type="MeshInstance3D" parent="Architecture/EndWall"]
+
+position = Vector3(0.000000, 5.600000, -20.250000)
+
+mesh = SubResource("EndWall")
+
+layers = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/EndWall"]
+
+position = Vector3(0.000000, 5.500000, -20.250000)
+
+shape = SubResource("EndCollision")
+
+[node name="GreatDoor" type="Node3D" parent="Architecture"]
+script = ExtResource("door_script")
+
+position = Vector3(0.000000, 0.000000, -19.720000)
+
+[node name="CarvedPortalAndDoubleDoor" type="Sprite3D" parent="Architecture/GreatDoor"]
+
+position = Vector3(0.000000, 4.560000, 0.000000)
+
+texture = ExtResource("door")
+
+pixel_size = 0.0056640625
+
+scale = Vector3(1.000000, 1.000000, 1.000000)
+
+shaded = false
+
+double_sided = true
+
+alpha_cut = 1
+
+alpha_scissor_threshold = 0.12
+
+texture_filter = 3
+
+cast_shadow = 0
+
+modulate = Color(0.91, 0.83, 0.70, 1)
+
+layers = 2
+
+[node name="LowerThreshold" type="MeshInstance3D" parent="Architecture/GreatDoor"]
+
+position = Vector3(0.000000, 0.060000, 0.570000)
+
+mesh = SubResource("StepLower")
+
+[node name="UpperThreshold" type="MeshInstance3D" parent="Architecture/GreatDoor"]
+
+position = Vector3(0.000000, 0.120000, 0.280000)
+
+mesh = SubResource("StepUpper")
+
+[node name="LeftEndButtress" type="MeshInstance3D" parent="Architecture"]
+
+position = Vector3(-3.900000, 4.700000, -19.700000)
+
+mesh = SubResource("EndPier")
+
+layers = 2
+
+[node name="LeftEndCarving" type="Sprite3D" parent="Architecture"]
+
+position = Vector3(-3.900000, 3.700000, -19.340000)
+
+texture = ExtResource("pier")
+
+pixel_size = 0.0048828125
+
+scale = Vector3(0.230000, 1.000000, 1.000000)
+
+shaded = false
+
+double_sided = true
+
+alpha_cut = 1
+
+alpha_scissor_threshold = 0.12
+
+texture_filter = 3
+
+cast_shadow = 0
+
+modulate = Color(0.8, 0.74, 0.65, 1)
+
+layers = 2
+
+[node name="RightEndButtress" type="MeshInstance3D" parent="Architecture"]
+
+position = Vector3(3.900000, 4.700000, -19.700000)
+
+mesh = SubResource("EndPier")
+
+layers = 2
+
+[node name="RightEndCarving" type="Sprite3D" parent="Architecture"]
+
+position = Vector3(3.900000, 3.700000, -19.340000)
+
+texture = ExtResource("pier")
+
+pixel_size = 0.0048828125
+
+scale = Vector3(0.230000, 1.000000, 1.000000)
+
+shaded = false
+
+double_sided = true
+
+alpha_cut = 1
+
+alpha_scissor_threshold = 0.12
+
+texture_filter = 3
+
+cast_shadow = 0
+
+modulate = Color(0.8, 0.74, 0.65, 1)
+
+layers = 2
+
+[node name="LeftWindowLight" type="Node3D" parent="."]
+
+position = Vector3(-4.300000, 0.000000, 0.000000)
+
+rotation_degrees = Vector3(0.000000, 90.000000, 0.000000)
+
+script = ExtResource("atmosphere")
+
+window_positions = Array[Vector3]([Vector3(17.500000, 0.980000, 0.250000), Vector3(12.500000, 0.980000, 0.250000), Vector3(7.500000, 0.980000, 0.250000), Vector3(2.500000, 0.980000, 0.250000), Vector3(-2.500000, 0.980000, 0.250000)])
+
+candle_positions = Array[Vector3]([Vector3(15.000000, 2.750000, 0.600000), Vector3(10.000000, 2.750000, 0.600000), Vector3(5.000000, 2.750000, 0.600000), Vector3(0.000000, 2.750000, 0.600000)])
+
+window_height = 5.45
+
+floor_width = 7.2
+
+projection_strength = 0.0
+
+beam_strength = 0.07
+
+dust_strength = 0.12
+
+candle_scale = 1.1
+
+candle_strength = 1.05
+
+[node name="RightWindowLight" type="Node3D" parent="."]
+
+position = Vector3(4.300000, 0.000000, 0.000000)
+
+rotation_degrees = Vector3(0.000000, -90.000000, 0.000000)
+
+script = ExtResource("atmosphere")
+
+window_positions = Array[Vector3]([Vector3(-17.500000, 0.980000, 0.250000), Vector3(-12.500000, 0.980000, 0.250000), Vector3(-7.500000, 0.980000, 0.250000), Vector3(-2.500000, 0.980000, 0.250000), Vector3(2.500000, 0.980000, 0.250000)])
+
+candle_positions = Array[Vector3]([Vector3(-15.000000, 2.750000, 0.600000), Vector3(-10.000000, 2.750000, 0.600000), Vector3(-5.000000, 2.750000, 0.600000), Vector3(0.000000, 2.750000, 0.600000)])
+
+window_height = 5.45
+
+floor_width = 7.2
+
+projection_strength = 0.0
+
+beam_strength = 0.025
+
+dust_strength = 0.12
+
+candle_scale = 1.1
+
+candle_strength = 1.05
+
+[node name="DoorCandlelight" type="Node3D" parent="."]
+
+script = ExtResource("atmosphere")
+
+candle_positions = Array[Vector3]([Vector3(-3.250000, 2.700000, -19.100000), Vector3(3.250000, 2.700000, -19.100000)])
+
+candle_scale = 1.55
+
+candle_strength = 1.5
+
+[node name="DoorWarmWash" type="OmniLight3D" parent="."]
+
+position = Vector3(0.000000, 5.000000, -16.600000)
+
+light_color = Color(1, 0.68, 0.33, 1)
+
+light_energy = 1.1
+
+omni_range = 7.5
+
+omni_attenuation = 1.5
+
+light_cull_mask = 2
+
+[node name="Camera3D" type="Camera3D" parent="."]
+
+position = Vector3(0.000000, 1.900000, 2.800000)
+
+fov = 72.0
+
+current = true
+
+near = 0.08
+
+far = 100.0
+
+script = ExtResource("camera")
+
+corridor_walk = true
+
+pan_speed = 3.5

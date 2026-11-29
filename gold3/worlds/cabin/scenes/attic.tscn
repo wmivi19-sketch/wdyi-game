@@ -1,0 +1,2650 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://worlds/cabin/scripts/cabin_player.gd" id="cabin_player"]
+
+[ext_resource type="Script" path="res://worlds/cabin/scripts/attic_atmosphere.gd" id="1_lfgyo"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/g01.png" id="2_h76dr"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/a02.png" id="3_fdm3v"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/a01.png" id="4_23alv"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/a09.png" id="5_2rxrs"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/a06.png" id="6_vrsdx"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/w01.png" id="7_skxxd"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/a10.png" id="8_xafnh"]
+[ext_resource type="PackedScene" path="res://worlds/cabin/scenes/scene_element.tscn" id="9_efc7u"]
+[ext_resource type="Script" path="res://worlds/cabin/scripts/scene_element.gd" id="10_nxndu"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/p03.png" id="11_725xd"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/a11.png" id="12_qk61e"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/p08.png" id="13_cvx3v"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/e02.png" id="14_ss67e"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/e03.png" id="15_n8j5g"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/t01.png" id="16_kkgjc"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/o07.png" id="17_1r7ls"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/p02.png" id="18_4j6d4"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/f09.png" id="19_ac357"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/f10.png" id="20_c2gyr"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/f13.png" id="21_hy4j3"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/f11.png" id="22_dtsf2"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/f12.png" id="23_2e88c"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/t08.png" id="24_skv1k"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/t09.png" id="25_hwgv0"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/t11.png" id="26_46cmv"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/f08.png" id="27_3ytvj"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/o08.png" id="28_ulkl7"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/f07.png" id="29_poiy1"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/p01.png" id="30_d1oxw"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/f01.png" id="31_q1h8t"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/t07.png" id="32_fd0pi"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/o03.png" id="33_3uvq6"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/k01.png" id="34_mdki0"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/o04.png" id="35_xuuv7"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/o06.png" id="36_ohwe1"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/p04.png" id="37_j7ha3"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/k02.png" id="38_xkwvi"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/f02.png" id="39_av637"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/o02.png" id="40_05u8o"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/f03.png" id="41_s8nhk"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/r01.png" id="42_3vqrm"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/r02.png" id="43_ae642"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/r03.png" id="44_5vq26"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/r04.png" id="45_reu3p"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/r05.png" id="46_g345y"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/r06.png" id="47_nboe1"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/r07.png" id="48_u6xde"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/p05.png" id="49_1kvv1"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/p06.png" id="50_l1qrb"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/o14.png" id="51_0671c"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/k03.png" id="52_tvlo2"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/k04.png" id="53_hsyhu"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/k05.png" id="54_8ydcv"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/k06.png" id="55_vhpdp"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/p07.png" id="56_amch6"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/t02.png" id="57_10w75"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/t06.png" id="58_hy1ob"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/t05.png" id="59_mvys8"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/t04.png" id="60_d365s"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/f04.png" id="61_828b2"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/f06.png" id="62_km8ld"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/p11.png" id="63_5m0e1"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/a13.png" id="64_8ebgc"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/a14.png" id="65_g1hqw"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/p09.png" id="66_cjhk5"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/p10.png" id="67_sb5ka"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/o09.png" id="68_reiu8"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/e01.png" id="69_wr52j"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/t03.png" id="70_onodh"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/o10.png" id="71_38bbv"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/o12.png" id="72_gxb35"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/o11.png" id="73_6yqkp"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/r11.png" id="74_brv7c"]
+[ext_resource type="Texture2D" path="res://worlds/cabin/assert/asset/delivery_20261028/images/p12.png" id="75_337ba"]
+[ext_resource type="Shader" path="res://worlds/cabin/shaders/contact_shadow.gdshader" id="76_meusj"]
+[ext_resource type="Shader" path="res://worlds/cabin/shaders/window_light.gdshader" id="77_ipejy"]
+[ext_resource type="Shader" path="res://worlds/cabin/shaders/warm_finish.gdshader" id="78_8tgqg"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2wpy3"]
+sky_top_color = Color(0.22745098, 0.3764706, 0.5411765, 1)
+
+[sub_resource type="Sky" id="Sky_bdbps"]
+sky_material = SubResource("ProceduralSkyMaterial_2wpy3")
+
+[sub_resource type="Environment" id="Environment_tyth8"]
+background_mode = 1
+background_color = Color(0.078431375, 0.07450981, 0.10980392, 1)
+sky = SubResource("Sky_bdbps")
+ambient_light_source = 2
+ambient_light_color = Color(0.69, 0.73, 0.83, 1)
+ambient_light_energy = 0.54
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lfgyo"]
+albedo_color = Color(0.65, 0.6, 0.55, 1)
+albedo_texture = ExtResource("2_h76dr")
+roughness = 0.85
+uv1_scale = Vector3(1.5, 1.5, 1)
+texture_filter = 5
+
+[sub_resource type="CapsuleShape3D" id="CabinCapsule"]
+radius = 0.28
+height = 1.76
+
+[sub_resource type="BoxMesh" id="BoxMesh_l6wlu"]
+size = Vector3(12, 0.36, 11)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xl4aq"]
+size = Vector3(12, 0.36, 11)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_te733"]
+albedo_color = Color(0.28, 0.15, 0.08, 1)
+albedo_texture = ExtResource("2_h76dr")
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_4h3mr"]
+size = Vector3(12, 5.2, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n85wj"]
+size = Vector3(12, 5.2, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m6sk7"]
+size = Vector3(0.18, 5.2, 11)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h6a8d"]
+size = Vector3(0.18, 5.2, 11)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dp8ye"]
+albedo_color = Color(0.52, 0.43, 0.35, 1)
+albedo_texture = ExtResource("2_h76dr")
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_2veia"]
+size = Vector3(0.23, 5.4, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6d1gc"]
+size = Vector3(0.23, 5.4, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7q8na"]
+size = Vector3(0.23, 5.4, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gqt77"]
+size = Vector3(0.23, 5.4, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hbqm7"]
+size = Vector3(0.23, 5.4, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fexbd"]
+size = Vector3(0.25, 5.4, 0.23)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t6or7"]
+size = Vector3(0.25, 5.4, 0.23)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ty8vt"]
+size = Vector3(0.25, 5.4, 0.23)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ieei5"]
+size = Vector3(0.25, 5.4, 0.23)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wdmrc"]
+size = Vector3(12, 0.22, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hoxtx"]
+size = Vector3(0.25, 0.22, 11)
+
+[sub_resource type="BoxMesh" id="BoxMesh_52qjg"]
+size = Vector3(12, 0.22, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s8f5p"]
+size = Vector3(0.25, 0.22, 11)
+
+[sub_resource type="Shader" id="Shader_h76dr"]
+code = "shader_type spatial;
+render_mode cull_disabled;
+uniform sampler2D art : source_color, filter_linear_mipmap_anisotropic;
+uniform vec4 region = vec4(0.0,0.0,1.0,1.0);
+uniform vec4 tint : source_color = vec4(1.0);
+uniform vec2 repeats = vec2(1.0);
+uniform bool unlit = false;
+void fragment(){
+ vec2 tiled_uv = UV * repeats;
+ vec2 uv = region.xy + clamp(fract(tiled_uv),vec2(0.001),vec2(0.999))*region.zw;
+ vec4 c = textureGrad(art, uv, dFdx(tiled_uv)*region.zw, dFdy(tiled_uv)*region.zw) * tint;
+ ALBEDO = unlit ? vec3(0.0) : c.rgb;
+ EMISSION = unlit ? c.rgb : vec3(0.0);
+ ALPHA = c.a;
+ ALPHA_SCISSOR_THRESHOLD = 0.1;
+ ROUGHNESS = 0.95;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fdm3v"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("3_fdm3v")
+shader_parameter/region = Vector4(0.05078125, 0.17089844, 0.89908856, 0.6640625)
+shader_parameter/tint = Color(0.68, 0.66, 0.61, 1)
+shader_parameter/repeats = Vector2(1, 2.5)
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_23alv"]
+size = Vector2(3.03, 5.2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2rxrs"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("3_fdm3v")
+shader_parameter/region = Vector4(0.05078125, 0.17089844, 0.89908856, 0.6640625)
+shader_parameter/tint = Color(0.68, 0.66, 0.61, 1)
+shader_parameter/repeats = Vector2(1, 2.5)
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_vrsdx"]
+size = Vector2(3.03, 5.2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_skxxd"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("3_fdm3v")
+shader_parameter/region = Vector4(0.05078125, 0.17089844, 0.89908856, 0.6640625)
+shader_parameter/tint = Color(0.68, 0.66, 0.61, 1)
+shader_parameter/repeats = Vector2(1, 2.5)
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_xafnh"]
+size = Vector2(3.03, 5.2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_efc7u"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("3_fdm3v")
+shader_parameter/region = Vector4(0.05078125, 0.17089844, 0.89908856, 0.6640625)
+shader_parameter/tint = Color(0.68, 0.66, 0.61, 1)
+shader_parameter/repeats = Vector2(1, 2.5)
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_nxndu"]
+size = Vector2(3.03, 5.2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_725xd"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("4_23alv")
+shader_parameter/region = Vector4(0.050030883, 0.11728395, 0.9005559, 0.7623457)
+shader_parameter/tint = Color(0.68, 0.66, 0.61, 1)
+shader_parameter/repeats = Vector2(1, 2.5)
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_qk61e"]
+size = Vector2(2.78, 5.2000003)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cvx3v"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("4_23alv")
+shader_parameter/region = Vector4(0.050030883, 0.11728395, 0.9005559, 0.7623457)
+shader_parameter/tint = Color(0.68, 0.66, 0.61, 1)
+shader_parameter/repeats = Vector2(1, 2.5)
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_ss67e"]
+size = Vector2(2.78, 5.2000003)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n8j5g"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("4_23alv")
+shader_parameter/region = Vector4(0.050030883, 0.11728395, 0.9005559, 0.7623457)
+shader_parameter/tint = Color(0.68, 0.66, 0.61, 1)
+shader_parameter/repeats = Vector2(1, 2.5)
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_kkgjc"]
+size = Vector2(2.78, 5.2000003)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1r7ls"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("4_23alv")
+shader_parameter/region = Vector4(0.050030883, 0.11728395, 0.9005559, 0.7623457)
+shader_parameter/tint = Color(0.68, 0.66, 0.61, 1)
+shader_parameter/repeats = Vector2(1, 2.5)
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_4j6d4"]
+size = Vector2(2.78, 5.2000003)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ac357"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("5_2rxrs")
+shader_parameter/region = Vector4(0.04005525, 0.3646409, 0.92081034, 0.26933703)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/repeats = null
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_c2gyr"]
+size = Vector2(12.000001, 0.45000002)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hy4j3"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("5_2rxrs")
+shader_parameter/region = Vector4(0.04005525, 0.3646409, 0.92081034, 0.26933703)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/repeats = null
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_dtsf2"]
+size = Vector2(11.000001, 0.45000002)
+
+[sub_resource type="BoxMesh" id="BoxMesh_123tc"]
+size = Vector3(12.3, 0.18, 1.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8t07a"]
+size = Vector3(1.4, 0.18, 11.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cllo5"]
+size = Vector3(0.16, 0.22, 1.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dy4ca"]
+size = Vector3(0.16, 0.22, 1.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vs4b7"]
+size = Vector3(0.16, 0.22, 1.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_axtbv"]
+size = Vector3(0.16, 0.22, 1.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n6mnm"]
+size = Vector3(0.16, 0.22, 1.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jqara"]
+size = Vector3(0.16, 0.22, 1.9)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2e88c"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("6_vrsdx")
+shader_parameter/region = Vector4(0.006523765, 0.33560708, 0.9874185, 0.28649387)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/repeats = null
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_skv1k"]
+size = Vector2(12.000001, 0.24)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hwgv0"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("6_vrsdx")
+shader_parameter/region = Vector4(0.006523765, 0.33560708, 0.9874185, 0.28649387)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/repeats = null
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_46cmv"]
+size = Vector2(11, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3ytvj"]
+size = Vector3(0.17, 0.17, 1.364881)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ulkl7"]
+size = Vector3(0.17, 0.17, 1.3648809)
+
+[sub_resource type="BoxMesh" id="BoxMesh_poiy1"]
+size = Vector3(0.17, 0.17, 1.3648808)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhq4h"]
+atlas = ExtResource("14_ss67e")
+region = Rect2(166, 62, 1207, 912)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8bsl"]
+atlas = ExtResource("15_n8j5g")
+region = Rect2(265, 62, 1131, 911)
+
+[sub_resource type="Shader" id="Shader_d1oxw"]
+code = "shader_type spatial;
+render_mode unshaded, blend_add, cull_disabled, depth_draw_never;
+void fragment(){ vec2 edge=smoothstep(vec2(0.0),vec2(0.18),UV)*smoothstep(vec2(0.0),vec2(0.18),1.0-UV); ALBEDO=vec3(0.33,0.62,0.82); ALPHA=edge.x*edge.y*0.23;}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q1h8t"]
+render_priority = 0
+shader = SubResource("Shader_d1oxw")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fd0pi"]
+size = Vector2(0.44, 0.65)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3uvq6"]
+size = Vector2(0.44, 0.65)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mdki0"]
+size = Vector2(0.44, 0.65)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_xuuv7"]
+size = Vector2(0.44, 0.65)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ohwe1"]
+size = Vector2(0.44, 0.65)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_j7ha3"]
+size = Vector2(0.44, 0.65)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_xkwvi"]
+size = Vector2(0.44, 0.65)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_av637"]
+size = Vector2(0.44, 0.65)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_05u8o"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("7_skxxd")
+shader_parameter/region = Vector4(0, 0, 1, 1)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/repeats = null
+shader_parameter/unlit = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_s8nhk"]
+size = Vector2(1.2000002, 1.8000001)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3vqrm"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("8_xafnh")
+shader_parameter/region = Vector4(0.13849765, 0.037398376, 0.7230047, 0.91382116)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/repeats = null
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_ae642"]
+size = Vector2(1.9000001, 2.55)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5vq26"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("7_skxxd")
+shader_parameter/region = Vector4(0, 0, 1, 1)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/repeats = null
+shader_parameter/unlit = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_reu3p"]
+size = Vector2(1.0000001, 1.7)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g345y"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("12_qk61e")
+shader_parameter/region = Vector4(0.1492891, 0.045088567, 0.7022117, 0.9074074)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/repeats = null
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_nboe1"]
+size = Vector2(1.65, 2.5000002)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5xom1"]
+size = Vector3(0.8, 0.13, 1.45)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u6xde"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("16_kkgjc")
+shader_parameter/region = Vector4(0.07128906, 0.0625, 0.8574219, 0.8717448)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/repeats = null
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_1kvv1"]
+size = Vector2(1.7500001, 2.8000002)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hxgl8"]
+size = Vector3(1.8, 0.16, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2b7hp"]
+size = Vector3(1.8, 0.16, 2.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0of2h"]
+size = Vector3(0.16, 1.42, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_51tqx"]
+size = Vector3(0.16, 1.42, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sjcdv"]
+size = Vector3(0.16, 1.42, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5mulh"]
+size = Vector3(0.16, 1.42, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vss55"]
+size = Vector3(0.025, 1, 0.025)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l1qrb"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("32_fd0pi")
+shader_parameter/region = Vector4(0.03382187, 0.14881623, 0.934611, 0.72604287)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/repeats = null
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_0671c"]
+size = Vector2(0.7, 1.6)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tvlo2"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("34_mdki0")
+shader_parameter/region = Vector4(0.101123594, 0.120430104, 0.7977528, 0.76666665)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/repeats = null
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_hsyhu"]
+size = Vector2(0.85, 0.6000001)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8ydcv"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("38_xkwvi")
+shader_parameter/region = Vector4(0.19466145, 0.18457031, 0.6217448, 0.6640625)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/repeats = null
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_vhpdp"]
+size = Vector2(0.55, 0.38000003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e6sba"]
+size = Vector3(2.35, 0.45, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ijfbo"]
+size = Vector3(2.35, 0.45, 3.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mjxsf"]
+albedo_color = Color(0.8980392, 0.78039217, 0.5921569, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_sbhwf"]
+size = Vector3(2.25, 0.32, 3.65)
+
+[sub_resource type="Shader" id="Shader_amch6"]
+code = "shader_type spatial;
+uniform sampler2D fabric : source_color, filter_linear_mipmap_anisotropic;
+void fragment(){vec2 uv=vec2(0.30,0.31)+fract(UV*vec2(2.0,3.0))*vec2(0.28,0.20); ALBEDO=texture(fabric,uv).rgb*vec3(0.65,0.62,0.60); ROUGHNESS=1.0;}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_10w75"]
+render_priority = 0
+shader = SubResource("Shader_amch6")
+shader_parameter/fabric = ExtResource("59_mvys8")
+
+[sub_resource type="BoxMesh" id="BoxMesh_hnt70"]
+size = Vector3(2.3, 0.06, 2.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5xqmx"]
+size = Vector3(2.5, 1.3, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7r1nx"]
+size = Vector3(0.18, 1.5, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_evdsr"]
+size = Vector3(0.18, 1.5, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qfpu7"]
+size = Vector3(0.18, 1.5, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7hslk"]
+size = Vector3(0.18, 1.5, 0.18)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hy1ob"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("57_10w75")
+shader_parameter/region = Vector4(0.026913876, 0.09776833, 0.94617224, 0.805526)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/repeats = null
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_mvys8"]
+size = Vector2(4, 4.8000007)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d365s"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("58_hy1ob")
+shader_parameter/region = Vector4(0.04286435, 0.44262296, 0.9107413, 0.38587642)
+shader_parameter/tint = Color(0.72, 0.73, 0.73, 1)
+shader_parameter/repeats = null
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_828b2"]
+size = Vector2(2.2500002, 3.6000001)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_km8ld"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("59_mvys8")
+shader_parameter/region = Vector4(0.050428644, 0.23581336, 0.90468985, 0.59520805)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/repeats = null
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_5m0e1"]
+size = Vector2(2.8000002, 0.72)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8ebgc"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("59_mvys8")
+shader_parameter/region = Vector4(0.050428644, 0.23581336, 0.90468985, 0.59520805)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/repeats = null
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_g1hqw"]
+size = Vector2(2.28, 0.6)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cjhk5"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("60_d365s")
+shader_parameter/region = Vector4(0.062531516, 0.24968474, 0.8774584, 0.59016395)
+shader_parameter/tint = Color(0.72, 0.73, 0.73, 1)
+shader_parameter/repeats = null
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_sb5ka"]
+size = Vector2(1.6500001, 0.7300001)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o14fq"]
+size = Vector3(2.9, 0.18, 0.65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ocdq"]
+atlas = ExtResource("69_wr52j")
+region = Rect2(249, 78, 911, 1003)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_reiu8"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("65_g1hqw")
+shader_parameter/region = Vector4(0.296875, 0.025390625, 0.40625, 0.94466144)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/repeats = null
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_wr52j"]
+size = Vector2(1.18, 3.3000002)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_onodh"]
+render_priority = 0
+shader = SubResource("Shader_h76dr")
+shader_parameter/art = ExtResource("70_onodh")
+shader_parameter/region = Vector4(0.032130778, 0.06764374, 0.9363021, 0.854566)
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/repeats = null
+shader_parameter/unlit = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_38bbv"]
+size = Vector2(2.8, 3.0000002)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dc4ky"]
+size = Vector3(0.23, 1.6, 0.23)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_23kui"]
+size = Vector3(0.23, 1.6, 0.23)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vwedh"]
+size = Vector3(0.23, 1.6, 0.23)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m2rg7"]
+size = Vector3(0.23, 1.6, 0.23)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p3w3x"]
+size = Vector3(0.23, 1.6, 0.23)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nouov"]
+size = Vector3(0.23, 1.6, 0.23)
+
+[sub_resource type="BoxMesh" id="BoxMesh_prrlc"]
+size = Vector3(0.23, 1.6, 0.23)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pm4i0"]
+size = Vector3(0.23, 1.6, 0.23)
+
+[sub_resource type="BoxMesh" id="BoxMesh_neuwy"]
+size = Vector3(2.1, 0.15, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mk5y4"]
+size = Vector3(2.1, 0.15, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hdyeb"]
+size = Vector3(2.1, 0.15, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y1k4v"]
+size = Vector3(2.1, 0.15, 0.15)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ha3d"]
+render_priority = 0
+shader = ExtResource("76_meusj")
+shader_parameter/strength = 0.38
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_n03d5"]
+size = Vector2(3.3, 4.7)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2bh8j"]
+render_priority = 0
+shader = ExtResource("76_meusj")
+shader_parameter/strength = 0.38
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_nvfuk"]
+size = Vector2(2.9, 3.3)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3wuwd"]
+render_priority = 0
+shader = ExtResource("76_meusj")
+shader_parameter/strength = 0.36
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_0emcf"]
+size = Vector2(3.3, 3.1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y50lt"]
+render_priority = 0
+shader = ExtResource("76_meusj")
+shader_parameter/strength = 0.33
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_85vlo"]
+size = Vector2(3.2, 1.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fwxfl"]
+render_priority = 0
+shader = ExtResource("76_meusj")
+shader_parameter/strength = 0.26
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8387b"]
+size = Vector2(1, 0.85)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ge5i3"]
+render_priority = 0
+shader = ExtResource("76_meusj")
+shader_parameter/strength = 0.29
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_y638k"]
+size = Vector2(2.9, 1.7)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bfpjt"]
+render_priority = 0
+shader = ExtResource("76_meusj")
+shader_parameter/strength = 0.24
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ib1ex"]
+size = Vector2(1.35, 1.2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_chqcg"]
+render_priority = 0
+shader = ExtResource("76_meusj")
+shader_parameter/strength = 0.32
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_bxnum"]
+size = Vector2(1.3, 1.1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ytk40"]
+render_priority = 0
+shader = ExtResource("77_ipejy")
+shader_parameter/light_color = null
+shader_parameter/strength = 0.28
+shader_parameter/beam = null
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ns1cc"]
+size = Vector2(1.8, 2.8)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6v7nj"]
+size = Vector2(2.1, 2.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lmmnc"]
+render_priority = 0
+shader = ExtResource("77_ipejy")
+shader_parameter/light_color = null
+shader_parameter/strength = 0.055
+shader_parameter/beam = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_27qjl"]
+_surfaces = [{
+"aabb": AABB(-5.65, 0.08, -1.835, 2.25, 2.92, 3.035),
+"attribute_data": PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 63),
+"format": 34359742481,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 1, 0, 3, 0, 2, 0),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(205, 204, 180, 192, 0, 0, 64, 64, 72, 225, 234, 191, 205, 204, 180, 192, 0, 0, 64, 64, 236, 81, 136, 191, 154, 153, 89, 192, 10, 215, 163, 61, 0, 0, 128, 191, 154, 153, 89, 192, 10, 215, 163, 61, 154, 153, 153, 63)
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sjb1i"]
+render_priority = 0
+shader = ExtResource("77_ipejy")
+shader_parameter/light_color = null
+shader_parameter/strength = 0.055
+shader_parameter/beam = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_kysjt"]
+_surfaces = [{
+"aabb": AABB(0.9675, 0.08, -4.58, 2.2825, 2.92, 2.28),
+"attribute_data": PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 63),
+"format": 34359742481,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 1, 0, 3, 0, 2, 0),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(20, 174, 119, 63, 0, 0, 64, 64, 92, 143, 146, 192, 194, 245, 208, 63, 0, 0, 64, 64, 92, 143, 146, 192, 204, 204, 172, 63, 10, 215, 163, 61, 51, 51, 19, 192, 0, 0, 80, 64, 10, 215, 163, 61, 51, 51, 19, 192)
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tcpda"]
+shader = ExtResource("78_8tgqg")
+
+[node name="Attic" type="Node3D" unique_id=396040842]
+script = ExtResource("1_lfgyo")
+metadata/polish_version = 1
+metadata/cabin_polish_v2 = true
+
+[node name="SkyEnvironment" type="WorldEnvironment" parent="." unique_id=1862301075]
+environment = SubResource("Environment_tyth8")
+
+[node name="Lighting" type="Node3D" parent="." unique_id=425903833]
+
+[node name="SoftDaylight" type="DirectionalLight3D" parent="Lighting" unique_id=931445970]
+transform = Transform3D(0.90630776, 0.36599818, -0.21130912, 0, 0.49999997, 0.86602545, 0.42261827, -0.7848856, 0.45315385, 0, 0, 0)
+light_color = Color(1, 0.8784314, 0.7058824, 1)
+light_energy = 0.40
+shadow_enabled = true
+directional_shadow_max_distance = 26.0
+
+[node name="CoolLeftWindow" type="OmniLight3D" parent="Lighting" unique_id=1756027926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 3, -1.3)
+light_color = Color(0.63, 0.82, 1, 1)
+light_energy = 0.88
+omni_range = 4.5
+omni_attenuation = 1.4
+
+[node name="CoolRightWindow" type="OmniLight3D" parent="Lighting" unique_id=1193913077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 3, -3.9)
+light_color = Color(0.65, 0.84, 1, 1)
+light_energy = 0.79
+omni_range = 4.3
+omni_attenuation = 1.4
+
+[node name="OilLampGlow" type="OmniLight3D" parent="Lighting" unique_id=826478336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 2.2, -3.65)
+light_color = Color(1, 0.7058824, 0.30588236, 1)
+light_energy = 0.54
+omni_range = 3.4
+omni_attenuation = 1.4
+
+[node name="PendantGlow" type="OmniLight3D" parent="Lighting" unique_id=1675550723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 3.9, -3.5)
+light_color = Color(1, 0.8156863, 0.5411765, 1)
+light_energy = 0.525
+omni_range = 3.0
+omni_attenuation = 1.4
+
+[node name="FireGlow" type="OmniLight3D" parent="Lighting" unique_id=1514710382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 1, -3.8)
+light_color = Color(1, 0.58, 0.28, 1)
+light_energy = 0.78
+omni_range = 3.4
+omni_attenuation = 1.4
+
+[node name="Architecture" type="Node3D" parent="." unique_id=1205175081]
+
+[node name="Ground" type="MeshInstance3D" parent="Architecture" unique_id=1148706116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0.5)
+material_override = SubResource("StandardMaterial3D_lfgyo")
+mesh = SubResource("BoxMesh_l6wlu")
+
+[node name="Collision" type="StaticBody3D" parent="Architecture/Ground" unique_id=1467285821]
+
+[node name="Shape" type="CollisionShape3D" parent="Architecture/Ground/Collision" unique_id=776655217]
+shape = SubResource("BoxShape3D_xl4aq")
+
+[node name="BackWall" type="MeshInstance3D" parent="Architecture" unique_id=864145396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, -5.08)
+material_override = SubResource("StandardMaterial3D_te733")
+mesh = SubResource("BoxMesh_4h3mr")
+
+[node name="Collision" type="StaticBody3D" parent="Architecture/BackWall" unique_id=1145355169]
+
+[node name="Shape" type="CollisionShape3D" parent="Architecture/BackWall/Collision" unique_id=1795436078]
+shape = SubResource("BoxShape3D_n85wj")
+
+[node name="LeftWall" type="MeshInstance3D" parent="Architecture" unique_id=725799855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.08, 2.6, 0.5)
+material_override = SubResource("StandardMaterial3D_te733")
+mesh = SubResource("BoxMesh_m6sk7")
+
+[node name="Collision" type="StaticBody3D" parent="Architecture/LeftWall" unique_id=795243052]
+
+[node name="Shape" type="CollisionShape3D" parent="Architecture/LeftWall/Collision" unique_id=1092711272]
+shape = SubResource("BoxShape3D_h6a8d")
+
+[node name="FrontWall" type="MeshInstance3D" parent="Architecture"]
+position = Vector3(0, 2.6, 6.08)
+material_override = SubResource("StandardMaterial3D_te733")
+mesh = SubResource("BoxMesh_4h3mr")
+cast_shadow = 0
+
+[node name="Collision" type="StaticBody3D" parent="Architecture/FrontWall"]
+
+[node name="Shape" type="CollisionShape3D" parent="Architecture/FrontWall/Collision"]
+shape = SubResource("BoxShape3D_n85wj")
+
+[node name="RightWall" type="MeshInstance3D" parent="Architecture"]
+position = Vector3(6.08, 2.6, 0.5)
+material_override = SubResource("StandardMaterial3D_te733")
+mesh = SubResource("BoxMesh_m6sk7")
+cast_shadow = 0
+
+[node name="Collision" type="StaticBody3D" parent="Architecture/RightWall"]
+
+[node name="Shape" type="CollisionShape3D" parent="Architecture/RightWall/Collision"]
+shape = SubResource("BoxShape3D_h6a8d")
+
+[node name="Ceiling" type="MeshInstance3D" parent="Architecture"]
+position = Vector3(0, 5.38, 0.5)
+material_override = SubResource("StandardMaterial3D_te733")
+mesh = SubResource("BoxMesh_l6wlu")
+cast_shadow = 0
+
+[node name="RearPost" type="MeshInstance3D" parent="Architecture" unique_id=1405578045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.7, -4.8)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_2veia")
+
+[node name="RearPost2" type="MeshInstance3D" parent="Architecture" unique_id=544418229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.7, -4.8)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_6d1gc")
+
+[node name="RearPost3" type="MeshInstance3D" parent="Architecture" unique_id=842791556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -4.8)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_7q8na")
+
+[node name="RearPost4" type="MeshInstance3D" parent="Architecture" unique_id=841903297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.7, -4.8)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_gqt77")
+
+[node name="RearPost5" type="MeshInstance3D" parent="Architecture" unique_id=391433168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.7, -4.8)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_hbqm7")
+
+[node name="LeftPost" type="MeshInstance3D" parent="Architecture" unique_id=1859770743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 2.7, -4.8)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_fexbd")
+
+[node name="LeftPost2" type="MeshInstance3D" parent="Architecture" unique_id=1422362338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 2.7, -1.5)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_t6or7")
+
+[node name="LeftPost3" type="MeshInstance3D" parent="Architecture" unique_id=920271069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 2.7, 2.1)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_ty8vt")
+
+[node name="LeftPost4" type="MeshInstance3D" parent="Architecture" unique_id=1650889447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 2.7, 5.8)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_ieei5")
+
+[node name="RearBeam" type="MeshInstance3D" parent="Architecture" unique_id=1036283036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -4.77)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_wdmrc")
+
+[node name="LeftBeam" type="MeshInstance3D" parent="Architecture" unique_id=457570013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.77, 0.25, 0.5)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_hoxtx")
+
+[node name="RearBeam2" type="MeshInstance3D" parent="Architecture" unique_id=1757316847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.85, -4.77)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_52qjg")
+
+[node name="LeftBeam2" type="MeshInstance3D" parent="Architecture" unique_id=693143206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.77, 4.85, 0.5)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_s8f5p")
+
+[node name="BackPlaster0" type="MeshInstance3D" parent="Architecture" unique_id=149383248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.6, -4.96)
+material_override = SubResource("ShaderMaterial_fdm3v")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_23alv")
+
+[node name="BackPlaster1" type="MeshInstance3D" parent="Architecture" unique_id=1067224700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.6, -4.96)
+material_override = SubResource("ShaderMaterial_2rxrs")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_vrsdx")
+
+[node name="BackPlaster2" type="MeshInstance3D" parent="Architecture" unique_id=1201417999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 2.6, -4.96)
+material_override = SubResource("ShaderMaterial_skxxd")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_xafnh")
+
+[node name="BackPlaster3" type="MeshInstance3D" parent="Architecture" unique_id=2030571926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2.6, -4.96)
+material_override = SubResource("ShaderMaterial_efc7u")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_nxndu")
+
+[node name="LeftPlaster0" type="MeshInstance3D" parent="Architecture" unique_id=584706823]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.96, 2.6, -3.625)
+material_override = SubResource("ShaderMaterial_725xd")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_qk61e")
+
+[node name="LeftPlaster1" type="MeshInstance3D" parent="Architecture" unique_id=1782448825]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.96, 2.6, -0.875)
+material_override = SubResource("ShaderMaterial_cvx3v")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_ss67e")
+
+[node name="LeftPlaster2" type="MeshInstance3D" parent="Architecture" unique_id=1983330197]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.96, 2.6, 1.875)
+material_override = SubResource("ShaderMaterial_n8j5g")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_kkgjc")
+
+[node name="LeftPlaster3" type="MeshInstance3D" parent="Architecture" unique_id=1321192344]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.96, 2.6, 4.625)
+material_override = SubResource("ShaderMaterial_1r7ls")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_4j6d4")
+
+[node name="RearSkirting" type="MeshInstance3D" parent="Architecture" unique_id=708897871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, -4.6)
+material_override = SubResource("ShaderMaterial_ac357")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_c2gyr")
+
+[node name="LeftSkirting" type="MeshInstance3D" parent="Architecture" unique_id=850275980]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.6, 0.27, 0.5)
+material_override = SubResource("ShaderMaterial_hy4j3")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_dtsf2")
+
+[node name="Roof" type="Node3D" parent="." unique_id=646951945]
+
+[node name="RearRoofCutaway" type="MeshInstance3D" parent="Roof" unique_id=661777003]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 5.4, -4.35)
+material_override = SubResource("StandardMaterial3D_te733")
+mesh = SubResource("BoxMesh_123tc")
+
+[node name="LeftRoofCutaway" type="MeshInstance3D" parent="Roof" unique_id=1284618938]
+transform = Transform3D(0.90630776, -0.42261827, 0, 0.42261827, 0.90630776, 0, 0, 0, 1, -5.4, 5.4, 0.4)
+material_override = SubResource("StandardMaterial3D_te733")
+mesh = SubResource("BoxMesh_8t07a")
+
+[node name="Rafter" type="MeshInstance3D" parent="Roof" unique_id=1708716937]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, -5.8, 5.52, -4.3)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_cllo5")
+
+[node name="Rafter2" type="MeshInstance3D" parent="Roof" unique_id=555112435]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, -3.5, 5.52, -4.3)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_dy4ca")
+
+[node name="Rafter3" type="MeshInstance3D" parent="Roof" unique_id=427611327]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, -1, 5.52, -4.3)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_vs4b7")
+
+[node name="Rafter4" type="MeshInstance3D" parent="Roof" unique_id=2072204308]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 1.5, 5.52, -4.3)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_axtbv")
+
+[node name="Rafter5" type="MeshInstance3D" parent="Roof" unique_id=1166948944]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 4, 5.52, -4.3)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_n6mnm")
+
+[node name="Rafter6" type="MeshInstance3D" parent="Roof" unique_id=470757104]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 5.8, 5.52, -4.3)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_jqara")
+
+[node name="RearBeamArt" type="MeshInstance3D" parent="Roof" unique_id=1597580235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.85, -4.61)
+material_override = SubResource("ShaderMaterial_2e88c")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_skv1k")
+
+[node name="LeftBeamArt" type="MeshInstance3D" parent="Roof" unique_id=1157025968]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.61, 4.85, 0.5)
+material_override = SubResource("ShaderMaterial_hwgv0")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_46cmv")
+
+[node name="RoofBrace0" type="MeshInstance3D" parent="Roof" unique_id=695784068]
+transform = Transform3D(-4.371139e-08, -0.7180111, -0.6960317, 0, 0.6960317, -0.7180111, 1, -3.1385262e-08, -3.0424513e-08, -4.025, 4.34, -4.57)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_3ytvj")
+
+[node name="RoofBrace1" type="MeshInstance3D" parent="Roof" unique_id=1730387581]
+transform = Transform3D(-4.371139e-08, -0.7180112, -0.6960316, 0, 0.6960316, -0.7180112, 1, -3.1385266e-08, -3.0424506e-08, -0.025000006, 4.34, -4.57)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_ulkl7")
+
+[node name="RoofBrace2" type="MeshInstance3D" parent="Roof" unique_id=596389602]
+transform = Transform3D(-4.371139e-08, -0.71801126, -0.6960315, 0, 0.6960315, -0.71801126, 1, -3.138527e-08, -3.0424502e-08, 3.975, 4.34, -4.57)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_poiy1")
+
+[node name="Windows" type="Node3D" parent="." unique_id=1343274025]
+
+[node name="LeftWindowFlowers" type="Node3D" parent="Windows" unique_id=494499428 instance=ExtResource("9_efc7u")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.52, 1.65, -1.45)
+script = ExtResource("10_nxndu")
+texture = ExtResource("11_725xd")
+pixels_per_unit = 780.0
+collision_mode = 2
+baked_alpha_bounds = Rect2(152, 118, 1326, 783)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/p03.png"
+baked_alpha_modified = 1793026633
+
+[node name="RightWindowFlowers" type="Node3D" parent="Windows" unique_id=1125725321 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.65, -4.48)
+script = ExtResource("10_nxndu")
+texture = ExtResource("13_cvx3v")
+pixels_per_unit = 820.0
+collision_mode = 2
+baked_alpha_bounds = Rect2(143, 118, 1312, 869)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/p08.png"
+baked_alpha_modified = 1793080040
+
+[node name="LeftShaft" type="Sprite3D" parent="Windows" unique_id=2106853516]
+transform = Transform3D(1.6974547, 0, 0.6156615, 0, 3.3991227, 0, -1.326197, 0, 0.7880108, -4, 1.65, -1.35)
+visible = false
+modulate = Color(1, 1, 1, 0.18)
+pixel_size = 0.001
+texture = SubResource("AtlasTexture_xhq4h")
+
+[node name="RightShaft" type="Sprite3D" parent="Windows" unique_id=108464282]
+transform = Transform3D(1.6721715, 0, 0.6156615, 0, 3.0735455, 0, -1.3064436, 0, 0.7880108, 1, 1.8, -3.3)
+visible = false
+modulate = Color(1, 1, 1, 0.15)
+pixel_size = 0.001
+texture = SubResource("AtlasTexture_t8bsl")
+
+[node name="WindowLightPatch" type="MeshInstance3D" parent="Windows" unique_id=875642190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 0.022, -0.5)
+visible = false
+material_override = SubResource("ShaderMaterial_q1h8t")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_fd0pi")
+
+[node name="WindowLightPatch2" type="MeshInstance3D" parent="Windows" unique_id=989759469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 0.022, 0.19999999)
+visible = false
+material_override = SubResource("ShaderMaterial_q1h8t")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_3uvq6")
+
+[node name="WindowLightPatch3" type="MeshInstance3D" parent="Windows" unique_id=930528565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.42, 0.022, -0.5)
+visible = false
+material_override = SubResource("ShaderMaterial_q1h8t")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_mdki0")
+
+[node name="WindowLightPatch4" type="MeshInstance3D" parent="Windows" unique_id=2062692681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.42, 0.022, 0.19999999)
+visible = false
+material_override = SubResource("ShaderMaterial_q1h8t")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_xuuv7")
+
+[node name="WindowLightPatch5" type="MeshInstance3D" parent="Windows" unique_id=960387238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.024, -2.5)
+visible = false
+material_override = SubResource("ShaderMaterial_q1h8t")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_ohwe1")
+
+[node name="WindowLightPatch6" type="MeshInstance3D" parent="Windows" unique_id=1265529009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.024, -1.8)
+visible = false
+material_override = SubResource("ShaderMaterial_q1h8t")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_j7ha3")
+
+[node name="WindowLightPatch7" type="MeshInstance3D" parent="Windows" unique_id=1948841491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 0.024, -2.5)
+visible = false
+material_override = SubResource("ShaderMaterial_q1h8t")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_xkwvi")
+
+[node name="WindowLightPatch8" type="MeshInstance3D" parent="Windows" unique_id=943116680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 0.024, -1.8)
+visible = false
+material_override = SubResource("ShaderMaterial_q1h8t")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_av637")
+
+[node name="LeftSky" type="MeshInstance3D" parent="Windows" unique_id=1226585559]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.74, 3.15, -1.45)
+material_override = SubResource("ShaderMaterial_05u8o")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_s8nhk")
+
+[node name="LeftWindow" type="MeshInstance3D" parent="Windows" unique_id=2039557396]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.7, 3.1, -1.45)
+material_override = SubResource("ShaderMaterial_3vqrm")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_ae642")
+
+[node name="RightSky" type="MeshInstance3D" parent="Windows" unique_id=857344702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 3.1, -4.72)
+material_override = SubResource("ShaderMaterial_5vq26")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_reu3p")
+
+[node name="RightWindow" type="MeshInstance3D" parent="Windows" unique_id=1937479683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 3.05, -4.68)
+material_override = SubResource("ShaderMaterial_g345y")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_nboe1")
+
+[node name="Storage" type="Node3D" parent="." unique_id=228296746]
+
+[node name="WallShelf" type="MeshInstance3D" parent="Storage" unique_id=1104175047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.45, 2.1, 1)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_5xom1")
+
+[node name="FramedPainting" type="Node3D" parent="Storage" unique_id=1780240512 instance=ExtResource("9_efc7u")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.35, 2.16, 1.15)
+script = ExtResource("10_nxndu")
+texture = ExtResource("17_1r7ls")
+pixels_per_unit = 1413.8461538461538
+collision_mode = 2
+baked_alpha_bounds = Rect2(197, 195, 919, 806)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/o07.png"
+baked_alpha_modified = 1793081823
+
+[node name="ShelfPlant" type="Node3D" parent="Storage" unique_id=1570461332 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -5.2, 2.16, 0.65)
+script = ExtResource("10_nxndu")
+texture = ExtResource("18_4j6d4")
+pixels_per_unit = 1120.0
+collision_mode = 2
+baked_alpha_bounds = Rect2(262, 97, 728, 1148)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/p02.png"
+baked_alpha_modified = 1793079771
+
+[node name="Crate" type="Node3D" parent="Storage" unique_id=1353991560 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -4.8, 0, 3.3)
+script = ExtResource("10_nxndu")
+texture = ExtResource("19_ac357")
+pixels_per_unit = 802.7586206896552
+baked_alpha_bounds = Rect2(185, 128, 1164, 770)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/f09.png"
+baked_alpha_modified = 1793080934
+
+[node name="Crate2" type="Node3D" parent="Storage" unique_id=424639576 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -4.8, 1.1, 3.3)
+script = ExtResource("10_nxndu")
+texture = ExtResource("20_c2gyr")
+pixels_per_unit = 850.0
+baked_alpha_bounds = Rect2(104, 101, 1105, 992)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/f10.png"
+baked_alpha_modified = 1793081023
+
+[node name="Crate3" type="Node3D" parent="Storage" unique_id=1739911976 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -4.8, 0, 1.8)
+script = ExtResource("10_nxndu")
+texture = ExtResource("21_hy4j3")
+pixels_per_unit = 909.6
+baked_alpha_bounds = Rect2(201, 235, 1137, 606)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/f13.png"
+baked_alpha_modified = 1793184841
+
+[node name="Crate4" type="Node3D" parent="Storage" unique_id=1970898630 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -4.8, 0.95, 1.8)
+script = ExtResource("10_nxndu")
+texture = ExtResource("22_dtsf2")
+pixels_per_unit = 855.0
+baked_alpha_bounds = Rect2(255, 155, 1026, 707)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/f11.png"
+baked_alpha_modified = 1793081070
+
+[node name="Crate5" type="Node3D" parent="Storage" unique_id=1860068796 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -3.6, 0, 2.65)
+script = ExtResource("10_nxndu")
+texture = ExtResource("23_2e88c")
+pixels_per_unit = 862.608695652174
+baked_alpha_bounds = Rect2(272, 114, 992, 804)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/f12.png"
+baked_alpha_modified = 1793081130
+
+[node name="CrateCloth" type="Node3D" parent="Storage" unique_id=521866351 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -4.8, 1.9, 3.3)
+script = ExtResource("10_nxndu")
+texture = ExtResource("24_skv1k")
+pixels_per_unit = 1062.3076923076924
+collision_mode = 2
+baked_alpha_bounds = Rect2(83, 93, 1381, 864)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/t08.png"
+baked_alpha_modified = 1793184936
+
+[node name="StripedCloth" type="Node3D" parent="Storage" unique_id=853913490 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -4.8, 1.65, 1.8)
+script = ExtResource("10_nxndu")
+texture = ExtResource("25_hwgv0")
+pixels_per_unit = 1185.8333333333337
+collision_mode = 2
+baked_alpha_bounds = Rect2(67, 166, 1423, 706)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/t09.png"
+baked_alpha_modified = 1793173429
+
+[node name="FoldedBlankets" type="Node3D" parent="Storage" unique_id=1320466521 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -4.7, 1, 4.2)
+script = ExtResource("10_nxndu")
+texture = ExtResource("26_46cmv")
+pixels_per_unit = 2141.111111111111
+collision_mode = 2
+baked_alpha_bounds = Rect2(121, 225, 1927, 279)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/t11.png"
+baked_alpha_modified = 1793184249
+
+[node name="BrassStand" type="Node3D" parent="Storage" unique_id=1192791131 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -3.5, 0, 1.5)
+script = ExtResource("10_nxndu")
+texture = ExtResource("27_3ytvj")
+pixels_per_unit = 1742.0
+collision_mode = 2
+baked_alpha_bounds = Rect2(274, 107, 871, 910)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/f08.png"
+baked_alpha_modified = 1793080891
+
+[node name="BrassPitcher" type="Node3D" parent="Storage" unique_id=526820719 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -3.5, 0.45, 1.5)
+script = ExtResource("10_nxndu")
+texture = ExtResource("28_ulkl7")
+pixels_per_unit = 1717.142857142857
+collision_mode = 2
+baked_alpha_bounds = Rect2(390, 129, 601, 977)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/o08.png"
+baked_alpha_modified = 1793172254
+
+[node name="PlantStand" type="Node3D" parent="Storage" unique_id=949773919 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -5, 0, 5)
+script = ExtResource("10_nxndu")
+texture = ExtResource("29_poiy1")
+pixels_per_unit = 895.0
+collision_mode = 2
+baked_alpha_bounds = Rect2(154, 79, 716, 1346)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/f07.png"
+baked_alpha_modified = 1793080727
+
+[node name="CornerFlowers" type="Node3D" parent="Storage" unique_id=394552396 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -5, 0.8, 5)
+script = ExtResource("10_nxndu")
+texture = ExtResource("30_d1oxw")
+pixels_per_unit = 1574.2857142857144
+collision_mode = 2
+baked_alpha_bounds = Rect2(118, 70, 1101, 1081)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/p01.png"
+baked_alpha_modified = 1793026069
+
+[node name="Tapestry" type="MeshInstance3D" parent="Storage" unique_id=2065979143]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.7, 2.7, 3.7)
+material_override = SubResource("ShaderMaterial_u6xde")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_1kvv1")
+
+[node name="Study" type="Node3D" parent="." unique_id=1645241451]
+
+[node name="DeskTop" type="MeshInstance3D" parent="Study" unique_id=974611415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.55, 1.5, -3.4)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_hxgl8")
+
+[node name="Collision" type="StaticBody3D" parent="Study/DeskTop" unique_id=2073979229]
+
+[node name="Shape" type="CollisionShape3D" parent="Study/DeskTop/Collision" unique_id=1848894491]
+shape = SubResource("BoxShape3D_2b7hp")
+
+[node name="DeskLeg" type="MeshInstance3D" parent="Study" unique_id=2052270561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 0.71, -4.45)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_0of2h")
+
+[node name="DeskLeg2" type="MeshInstance3D" parent="Study" unique_id=813963358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.85, 0.71, -4.45)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_51tqx")
+
+[node name="DeskLeg3" type="MeshInstance3D" parent="Study" unique_id=1488006899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 0.71, -2.35)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_sjcdv")
+
+[node name="DeskLeg4" type="MeshInstance3D" parent="Study" unique_id=82638730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.85, 0.71, -2.35)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_5mulh")
+
+[node name="DeskFront" type="Node3D" parent="Study" unique_id=429785951 instance=ExtResource("9_efc7u")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1.4648705, 0, -1, 0, -4.371139e-08, -3.61, 0, -3.4)
+script = ExtResource("10_nxndu")
+texture = ExtResource("31_q1h8t")
+pixels_per_unit = 562.3529411764706
+collision_mode = 2
+baked_alpha_bounds = Rect2(119, 247, 1434, 572)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/f01.png"
+baked_alpha_modified = 1793080185
+
+[node name="OilLamp" type="Node3D" parent="Study" unique_id=1375520412 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -4.8, 1.59, -3.8)
+script = ExtResource("10_nxndu")
+texture = ExtResource("33_3uvq6")
+pixels_per_unit = 1269.2307692307693
+collision_mode = 2
+baked_alpha_bounds = Rect2(182, 124, 660, 1290)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/o03.png"
+baked_alpha_modified = 1793080108
+
+[node name="TeaCup" type="Node3D" parent="Study" unique_id=1026087764 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -4, 1.59, -2.65)
+script = ExtResource("10_nxndu")
+texture = ExtResource("35_xuuv7")
+pixels_per_unit = 4454.545454545455
+collision_mode = 2
+baked_alpha_bounds = Rect2(318, 197, 980, 713)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/o04.png"
+baked_alpha_modified = 1793172846
+
+[node name="Pitcher" type="Node3D" parent="Study" unique_id=144310115 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -5.05, 1.59, -4.15)
+script = ExtResource("10_nxndu")
+texture = ExtResource("36_ohwe1")
+pixels_per_unit = 2033.3333333333333
+collision_mode = 2
+baked_alpha_bounds = Rect2(238, 133, 915, 964)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/o06.png"
+baked_alpha_modified = 1793081726
+
+[node name="DeskFlowers" type="Node3D" parent="Study" unique_id=1458229846 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -5.1, 1.59, -3.2)
+script = ExtResource("10_nxndu")
+texture = ExtResource("37_j7ha3")
+pixels_per_unit = 1940.0
+collision_mode = 2
+baked_alpha_bounds = Rect2(295, 81, 776, 1052)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/p04.png"
+baked_alpha_modified = 1793026698
+
+[node name="DeskStool" type="Node3D" parent="Study" unique_id=1096101966 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -2.95, 0, -2.8)
+script = ExtResource("10_nxndu")
+texture = ExtResource("39_av637")
+pixels_per_unit = 1295.8333333333337
+baked_alpha_bounds = Rect2(190, 235, 933, 837)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/f02.png"
+baked_alpha_modified = 1793080279
+
+[node name="Pendant" type="Node3D" parent="Study" unique_id=287566586 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -4.3, 3.8, -3.5)
+script = ExtResource("10_nxndu")
+texture = ExtResource("40_05u8o")
+pixels_per_unit = 1418.5185185185185
+collision_mode = 2
+baked_alpha_bounds = Rect2(320, 16, 383, 1464)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/o02.png"
+baked_alpha_modified = 1793079718
+
+[node name="LampChain" type="MeshInstance3D" parent="Study" unique_id=1937920593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 4.8, -3.5)
+material_override = SubResource("StandardMaterial3D_te733")
+mesh = SubResource("BoxMesh_vss55")
+
+[node name="DeskRunner" type="MeshInstance3D" parent="Study" unique_id=271819222]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -4.5, 1.59, -3.3)
+material_override = SubResource("ShaderMaterial_l1qrb")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_0671c")
+
+[node name="OpenBook" type="MeshInstance3D" parent="Study" unique_id=767149861]
+transform = Transform3D(0.9781476, 0.2079117, 9.088109e-09, 0, -4.371139e-08, 1, 0.2079117, -0.9781476, -4.275619e-08, -4.1, 1.6, -3.2)
+material_override = SubResource("ShaderMaterial_tvlo2")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_hsyhu")
+
+[node name="ClosedBook" type="MeshInstance3D" parent="Study" unique_id=379382208]
+transform = Transform3D(0.9659258, -0.25881904, -1.131334e-08, 0, -4.371139e-08, 1, -0.25881904, -0.9659258, -4.222196e-08, -4.9, 1.6, -2.65)
+material_override = SubResource("ShaderMaterial_8ydcv")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_vhpdp")
+
+[node name="Library" type="Node3D" parent="." unique_id=844235160]
+
+[node name="Bookcase" type="Node3D" parent="Library" unique_id=397357418 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0, -4.55)
+script = ExtResource("10_nxndu")
+texture = ExtResource("41_s8nhk")
+pixels_per_unit = 377.0967741935483
+baked_alpha_bounds = Rect2(113, 78, 1169, 971)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/f03.png"
+baked_alpha_modified = 1793079854
+
+[node name="ShelfBook" type="Node3D" parent="Library" unique_id=1463256258 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.22, 0.14, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("42_3vqrm")
+pixels_per_unit = 3738.888888888889
+collision_mode = 2
+baked_alpha_bounds = Rect2(373, 96, 279, 1346)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r01.png"
+baked_alpha_modified = 1793081580
+
+[node name="ShelfBook2" type="Node3D" parent="Library" unique_id=81769482 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.03, 0.14, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("43_ae642")
+pixels_per_unit = 3130.864197530864
+collision_mode = 2
+baked_alpha_bounds = Rect2(376, 134, 274, 1268)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r02.png"
+baked_alpha_modified = 1793081630
+
+[node name="ShelfBook3" type="Node3D" parent="Library" unique_id=177251819 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.84, 0.14, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("44_5vq26")
+pixels_per_unit = 2935.5555555555557
+collision_mode = 2
+baked_alpha_bounds = Rect2(396, 106, 231, 1321)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r03.png"
+baked_alpha_modified = 1793173092
+
+[node name="ShelfBook4" type="Node3D" parent="Library" unique_id=560477573 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 0.14, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("45_reu3p")
+pixels_per_unit = 3811.1111111111113
+collision_mode = 2
+baked_alpha_bounds = Rect2(396, 79, 233, 1372)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r04.png"
+baked_alpha_modified = 1793173203
+
+[node name="ShelfBook5" type="Node3D" parent="Library" unique_id=1279604809 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.46, 0.14, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("46_g345y")
+pixels_per_unit = 3439.5061728395062
+collision_mode = 2
+baked_alpha_bounds = Rect2(411, 63, 203, 1393)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r05.png"
+baked_alpha_modified = 1793173250
+
+[node name="ShelfBook6" type="Node3D" parent="Library" unique_id=371773129 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.27, 0.14, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("47_nboe1")
+pixels_per_unit = 2937.777777777778
+collision_mode = 2
+baked_alpha_bounds = Rect2(417, 107, 191, 1322)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r06.png"
+baked_alpha_modified = 1793173327
+
+[node name="ShelfBook7" type="Node3D" parent="Library" unique_id=1253683096 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.72, 0.14, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("43_ae642")
+pixels_per_unit = 3522.222222222222
+collision_mode = 2
+baked_alpha_bounds = Rect2(376, 134, 274, 1268)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r02.png"
+baked_alpha_modified = 1793081630
+
+[node name="ShelfBook8" type="Node3D" parent="Library" unique_id=787059587 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.53, 0.14, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("44_5vq26")
+pixels_per_unit = 3261.728395061729
+collision_mode = 2
+baked_alpha_bounds = Rect2(396, 106, 231, 1321)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r03.png"
+baked_alpha_modified = 1793173092
+
+[node name="ShelfBook9" type="Node3D" parent="Library" unique_id=1378586150 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.34, 0.14, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("45_reu3p")
+pixels_per_unit = 3048.888888888889
+collision_mode = 2
+baked_alpha_bounds = Rect2(396, 79, 233, 1372)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r04.png"
+baked_alpha_modified = 1793173203
+
+[node name="ShelfBook10" type="Node3D" parent="Library" unique_id=902077463 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0.14, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("46_g345y")
+pixels_per_unit = 3869.444444444444
+collision_mode = 2
+baked_alpha_bounds = Rect2(411, 63, 203, 1393)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r05.png"
+baked_alpha_modified = 1793173250
+
+[node name="ShelfBook11" type="Node3D" parent="Library" unique_id=2101423256 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 0.14, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("47_nboe1")
+pixels_per_unit = 3264.1975308641977
+collision_mode = 2
+baked_alpha_bounds = Rect2(417, 107, 191, 1322)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r06.png"
+baked_alpha_modified = 1793173327
+
+[node name="ShelfBook12" type="Node3D" parent="Library" unique_id=345645059 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 0.14, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("48_u6xde")
+pixels_per_unit = 2802.222222222222
+collision_mode = 2
+baked_alpha_bounds = Rect2(424, 133, 177, 1261)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r07.png"
+baked_alpha_modified = 1793173548
+
+[node name="ShelfBook13" type="Node3D" parent="Library" unique_id=1924379098 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.22, 0.52, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("45_reu3p")
+pixels_per_unit = 3387.6543209876545
+collision_mode = 2
+baked_alpha_bounds = Rect2(396, 79, 233, 1372)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r04.png"
+baked_alpha_modified = 1793173203
+
+[node name="ShelfBook14" type="Node3D" parent="Library" unique_id=1565130673 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.03, 0.52, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("46_g345y")
+pixels_per_unit = 3095.5555555555557
+collision_mode = 2
+baked_alpha_bounds = Rect2(411, 63, 203, 1393)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r05.png"
+baked_alpha_modified = 1793173250
+
+[node name="ShelfBook15" type="Node3D" parent="Library" unique_id=1896768972 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.84, 0.52, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("47_nboe1")
+pixels_per_unit = 3672.2222222222226
+collision_mode = 2
+baked_alpha_bounds = Rect2(417, 107, 191, 1322)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r06.png"
+baked_alpha_modified = 1793173327
+
+[node name="ShelfBook16" type="Node3D" parent="Library" unique_id=55897050 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 0.52, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("48_u6xde")
+pixels_per_unit = 3113.580246913581
+collision_mode = 2
+baked_alpha_bounds = Rect2(424, 133, 177, 1261)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r07.png"
+baked_alpha_modified = 1793173548
+
+[node name="ShelfBook17" type="Node3D" parent="Library" unique_id=1377905880 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.46, 0.52, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("42_3vqrm")
+pixels_per_unit = 2991.1111111111113
+collision_mode = 2
+baked_alpha_bounds = Rect2(373, 96, 279, 1346)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r01.png"
+baked_alpha_modified = 1793081580
+
+[node name="ShelfBook18" type="Node3D" parent="Library" unique_id=191426406 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.27, 0.52, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("43_ae642")
+pixels_per_unit = 3522.222222222222
+collision_mode = 2
+baked_alpha_bounds = Rect2(376, 134, 274, 1268)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r02.png"
+baked_alpha_modified = 1793081630
+
+[node name="ShelfBook19" type="Node3D" parent="Library" unique_id=1853447384 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.72, 0.52, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("46_g345y")
+pixels_per_unit = 3439.5061728395062
+collision_mode = 2
+baked_alpha_bounds = Rect2(411, 63, 203, 1393)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r05.png"
+baked_alpha_modified = 1793173250
+
+[node name="ShelfBook20" type="Node3D" parent="Library" unique_id=1953718765 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.53, 0.52, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("47_nboe1")
+pixels_per_unit = 2937.777777777778
+collision_mode = 2
+baked_alpha_bounds = Rect2(417, 107, 191, 1322)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r06.png"
+baked_alpha_modified = 1793173327
+
+[node name="ShelfBook21" type="Node3D" parent="Library" unique_id=265510380 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.34, 0.52, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("48_u6xde")
+pixels_per_unit = 3502.777777777778
+collision_mode = 2
+baked_alpha_bounds = Rect2(424, 133, 177, 1261)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r07.png"
+baked_alpha_modified = 1793173548
+
+[node name="ShelfBook22" type="Node3D" parent="Library" unique_id=469802522 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0.52, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("42_3vqrm")
+pixels_per_unit = 3323.456790123457
+collision_mode = 2
+baked_alpha_bounds = Rect2(373, 96, 279, 1346)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r01.png"
+baked_alpha_modified = 1793081580
+
+[node name="ShelfBook23" type="Node3D" parent="Library" unique_id=589611013 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 0.52, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("43_ae642")
+pixels_per_unit = 2817.7777777777783
+collision_mode = 2
+baked_alpha_bounds = Rect2(376, 134, 274, 1268)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r02.png"
+baked_alpha_modified = 1793081630
+
+[node name="ShelfBook24" type="Node3D" parent="Library" unique_id=1652858504 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 0.52, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("44_5vq26")
+pixels_per_unit = 3669.444444444444
+collision_mode = 2
+baked_alpha_bounds = Rect2(396, 106, 231, 1321)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r03.png"
+baked_alpha_modified = 1793173092
+
+[node name="ShelfBook25" type="Node3D" parent="Library" unique_id=895346246 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.22, 1.01, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("48_u6xde")
+pixels_per_unit = 2802.222222222222
+collision_mode = 2
+baked_alpha_bounds = Rect2(424, 133, 177, 1261)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r07.png"
+baked_alpha_modified = 1793173548
+
+[node name="ShelfBook26" type="Node3D" parent="Library" unique_id=357909306 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.03, 1.01, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("42_3vqrm")
+pixels_per_unit = 3738.888888888889
+collision_mode = 2
+baked_alpha_bounds = Rect2(373, 96, 279, 1346)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r01.png"
+baked_alpha_modified = 1793081580
+
+[node name="ShelfBook27" type="Node3D" parent="Library" unique_id=2139864888 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.84, 1.01, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("43_ae642")
+pixels_per_unit = 3130.864197530864
+collision_mode = 2
+baked_alpha_bounds = Rect2(376, 134, 274, 1268)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r02.png"
+baked_alpha_modified = 1793081630
+
+[node name="ShelfBook28" type="Node3D" parent="Library" unique_id=150249424 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 1.01, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("44_5vq26")
+pixels_per_unit = 2935.5555555555557
+collision_mode = 2
+baked_alpha_bounds = Rect2(396, 106, 231, 1321)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r03.png"
+baked_alpha_modified = 1793173092
+
+[node name="ShelfBook29" type="Node3D" parent="Library" unique_id=571173281 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.46, 1.01, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("45_reu3p")
+pixels_per_unit = 3811.1111111111113
+collision_mode = 2
+baked_alpha_bounds = Rect2(396, 79, 233, 1372)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r04.png"
+baked_alpha_modified = 1793173203
+
+[node name="ShelfBook30" type="Node3D" parent="Library" unique_id=1561260734 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.27, 1.01, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("46_g345y")
+pixels_per_unit = 3439.5061728395062
+collision_mode = 2
+baked_alpha_bounds = Rect2(411, 63, 203, 1393)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r05.png"
+baked_alpha_modified = 1793173250
+
+[node name="ShelfBook31" type="Node3D" parent="Library" unique_id=743813940 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.72, 1.01, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("42_3vqrm")
+pixels_per_unit = 2991.1111111111113
+collision_mode = 2
+baked_alpha_bounds = Rect2(373, 96, 279, 1346)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r01.png"
+baked_alpha_modified = 1793081580
+
+[node name="ShelfBook32" type="Node3D" parent="Library" unique_id=803615001 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.53, 1.01, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("43_ae642")
+pixels_per_unit = 3522.222222222222
+collision_mode = 2
+baked_alpha_bounds = Rect2(376, 134, 274, 1268)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r02.png"
+baked_alpha_modified = 1793081630
+
+[node name="ShelfBook33" type="Node3D" parent="Library" unique_id=831721798 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.34, 1.01, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("44_5vq26")
+pixels_per_unit = 3261.728395061729
+collision_mode = 2
+baked_alpha_bounds = Rect2(396, 106, 231, 1321)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r03.png"
+baked_alpha_modified = 1793173092
+
+[node name="ShelfBook34" type="Node3D" parent="Library" unique_id=1216036612 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 1.01, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("45_reu3p")
+pixels_per_unit = 3048.888888888889
+collision_mode = 2
+baked_alpha_bounds = Rect2(396, 79, 233, 1372)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r04.png"
+baked_alpha_modified = 1793173203
+
+[node name="ShelfBook35" type="Node3D" parent="Library" unique_id=1031683511 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 1.01, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("46_g345y")
+pixels_per_unit = 3869.444444444444
+collision_mode = 2
+baked_alpha_bounds = Rect2(411, 63, 203, 1393)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r05.png"
+baked_alpha_modified = 1793173250
+
+[node name="ShelfBook36" type="Node3D" parent="Library" unique_id=1303953177 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 1.01, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("47_nboe1")
+pixels_per_unit = 3264.1975308641977
+collision_mode = 2
+baked_alpha_bounds = Rect2(417, 107, 191, 1322)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r06.png"
+baked_alpha_modified = 1793173327
+
+[node name="ShelfBook37" type="Node3D" parent="Library" unique_id=822694434 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.22, 1.49, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("44_5vq26")
+pixels_per_unit = 3669.444444444444
+collision_mode = 2
+baked_alpha_bounds = Rect2(396, 106, 231, 1321)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r03.png"
+baked_alpha_modified = 1793173092
+
+[node name="ShelfBook38" type="Node3D" parent="Library" unique_id=1295980944 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.03, 1.49, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("45_reu3p")
+pixels_per_unit = 3387.6543209876545
+collision_mode = 2
+baked_alpha_bounds = Rect2(396, 79, 233, 1372)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r04.png"
+baked_alpha_modified = 1793173203
+
+[node name="ShelfBook39" type="Node3D" parent="Library" unique_id=1030731006 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.84, 1.49, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("46_g345y")
+pixels_per_unit = 3095.5555555555557
+collision_mode = 2
+baked_alpha_bounds = Rect2(411, 63, 203, 1393)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r05.png"
+baked_alpha_modified = 1793173250
+
+[node name="ShelfBook40" type="Node3D" parent="Library" unique_id=2130316901 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 1.49, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("47_nboe1")
+pixels_per_unit = 3672.2222222222226
+collision_mode = 2
+baked_alpha_bounds = Rect2(417, 107, 191, 1322)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r06.png"
+baked_alpha_modified = 1793173327
+
+[node name="ShelfBook41" type="Node3D" parent="Library" unique_id=463562598 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.46, 1.49, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("48_u6xde")
+pixels_per_unit = 3113.580246913581
+collision_mode = 2
+baked_alpha_bounds = Rect2(424, 133, 177, 1261)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r07.png"
+baked_alpha_modified = 1793173548
+
+[node name="ShelfBook42" type="Node3D" parent="Library" unique_id=1327882490 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.27, 1.49, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("42_3vqrm")
+pixels_per_unit = 2991.1111111111113
+collision_mode = 2
+baked_alpha_bounds = Rect2(373, 96, 279, 1346)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r01.png"
+baked_alpha_modified = 1793081580
+
+[node name="ShelfBook43" type="Node3D" parent="Library" unique_id=1180013518 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.72, 1.49, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("45_reu3p")
+pixels_per_unit = 3811.1111111111113
+collision_mode = 2
+baked_alpha_bounds = Rect2(396, 79, 233, 1372)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r04.png"
+baked_alpha_modified = 1793173203
+
+[node name="ShelfBook44" type="Node3D" parent="Library" unique_id=1962352790 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.53, 1.49, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("46_g345y")
+pixels_per_unit = 3439.5061728395062
+collision_mode = 2
+baked_alpha_bounds = Rect2(411, 63, 203, 1393)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r05.png"
+baked_alpha_modified = 1793173250
+
+[node name="ShelfBook45" type="Node3D" parent="Library" unique_id=839520390 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.34, 1.49, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("47_nboe1")
+pixels_per_unit = 2937.777777777778
+collision_mode = 2
+baked_alpha_bounds = Rect2(417, 107, 191, 1322)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r06.png"
+baked_alpha_modified = 1793173327
+
+[node name="ShelfBook46" type="Node3D" parent="Library" unique_id=1249949532 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 1.49, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("48_u6xde")
+pixels_per_unit = 3502.777777777778
+collision_mode = 2
+baked_alpha_bounds = Rect2(424, 133, 177, 1261)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r07.png"
+baked_alpha_modified = 1793173548
+
+[node name="ShelfBook47" type="Node3D" parent="Library" unique_id=1589400571 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 1.49, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("42_3vqrm")
+pixels_per_unit = 3323.456790123457
+collision_mode = 2
+baked_alpha_bounds = Rect2(373, 96, 279, 1346)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r01.png"
+baked_alpha_modified = 1793081580
+
+[node name="ShelfBook48" type="Node3D" parent="Library" unique_id=1991783489 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 1.49, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("43_ae642")
+pixels_per_unit = 2817.7777777777783
+collision_mode = 2
+baked_alpha_bounds = Rect2(376, 134, 274, 1268)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r02.png"
+baked_alpha_modified = 1793081630
+
+[node name="ShelfBook49" type="Node3D" parent="Library" unique_id=2044065161 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.22, 1.98, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("47_nboe1")
+pixels_per_unit = 3264.1975308641977
+collision_mode = 2
+baked_alpha_bounds = Rect2(417, 107, 191, 1322)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r06.png"
+baked_alpha_modified = 1793173327
+
+[node name="ShelfBook50" type="Node3D" parent="Library" unique_id=1645200215 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.03, 1.98, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("48_u6xde")
+pixels_per_unit = 2802.222222222222
+collision_mode = 2
+baked_alpha_bounds = Rect2(424, 133, 177, 1261)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r07.png"
+baked_alpha_modified = 1793173548
+
+[node name="ShelfBook51" type="Node3D" parent="Library" unique_id=1074168017 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.84, 1.98, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("42_3vqrm")
+pixels_per_unit = 3738.888888888889
+collision_mode = 2
+baked_alpha_bounds = Rect2(373, 96, 279, 1346)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r01.png"
+baked_alpha_modified = 1793081580
+
+[node name="ShelfBook52" type="Node3D" parent="Library" unique_id=1279701172 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 1.98, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("43_ae642")
+pixels_per_unit = 3130.864197530864
+collision_mode = 2
+baked_alpha_bounds = Rect2(376, 134, 274, 1268)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r02.png"
+baked_alpha_modified = 1793081630
+
+[node name="ShelfBook53" type="Node3D" parent="Library" unique_id=1196733994 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.46, 1.98, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("44_5vq26")
+pixels_per_unit = 2935.5555555555557
+collision_mode = 2
+baked_alpha_bounds = Rect2(396, 106, 231, 1321)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r03.png"
+baked_alpha_modified = 1793173092
+
+[node name="ShelfBook54" type="Node3D" parent="Library" unique_id=1138060409 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.27, 1.98, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("45_reu3p")
+pixels_per_unit = 3811.1111111111113
+collision_mode = 2
+baked_alpha_bounds = Rect2(396, 79, 233, 1372)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r04.png"
+baked_alpha_modified = 1793173203
+
+[node name="ShelfBook55" type="Node3D" parent="Library" unique_id=810304938 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.72, 1.98, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("48_u6xde")
+pixels_per_unit = 3113.580246913581
+collision_mode = 2
+baked_alpha_bounds = Rect2(424, 133, 177, 1261)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r07.png"
+baked_alpha_modified = 1793173548
+
+[node name="ShelfBook56" type="Node3D" parent="Library" unique_id=2023483205 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.53, 1.98, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("42_3vqrm")
+pixels_per_unit = 2991.1111111111113
+collision_mode = 2
+baked_alpha_bounds = Rect2(373, 96, 279, 1346)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r01.png"
+baked_alpha_modified = 1793081580
+
+[node name="ShelfBook57" type="Node3D" parent="Library" unique_id=505017238 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.34, 1.98, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("43_ae642")
+pixels_per_unit = 3522.222222222222
+collision_mode = 2
+baked_alpha_bounds = Rect2(376, 134, 274, 1268)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r02.png"
+baked_alpha_modified = 1793081630
+
+[node name="ShelfBook58" type="Node3D" parent="Library" unique_id=683680261 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 1.98, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("44_5vq26")
+pixels_per_unit = 3261.728395061729
+collision_mode = 2
+baked_alpha_bounds = Rect2(396, 106, 231, 1321)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r03.png"
+baked_alpha_modified = 1793173092
+
+[node name="ShelfBook59" type="Node3D" parent="Library" unique_id=251888900 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 1.98, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("45_reu3p")
+pixels_per_unit = 3048.888888888889
+collision_mode = 2
+baked_alpha_bounds = Rect2(396, 79, 233, 1372)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r04.png"
+baked_alpha_modified = 1793173203
+
+[node name="ShelfBook60" type="Node3D" parent="Library" unique_id=1399283889 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 1.98, -4.38)
+script = ExtResource("10_nxndu")
+texture = ExtResource("46_g345y")
+pixels_per_unit = 3869.444444444444
+collision_mode = 2
+baked_alpha_bounds = Rect2(411, 63, 203, 1393)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r05.png"
+baked_alpha_modified = 1793173250
+
+[node name="TopTrailingVine" type="Node3D" parent="Library" unique_id=2052192576 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 2, -4.25)
+script = ExtResource("10_nxndu")
+texture = ExtResource("49_1kvv1")
+pixels_per_unit = 717.6470588235294
+collision_mode = 2
+baked_alpha_bounds = Rect2(296, 26, 610, 1246)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/p05.png"
+baked_alpha_modified = 1793026756
+
+[node name="LowTrailingVine" type="Node3D" parent="Library" unique_id=1132101683 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.5, -4.25)
+script = ExtResource("10_nxndu")
+texture = ExtResource("50_l1qrb")
+pixels_per_unit = 1402.0
+collision_mode = 2
+baked_alpha_bounds = Rect2(178, 41, 701, 1470)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/p06.png"
+baked_alpha_modified = 1793079872
+
+[node name="GreenBox" type="Node3D" parent="Library" unique_id=672201506 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.574936, -4.5)
+script = ExtResource("10_nxndu")
+texture = ExtResource("51_0671c")
+pixels_per_unit = 2125.4545454545455
+collision_mode = 2
+baked_alpha_bounds = Rect2(303, 200, 1169, 492)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/o14.png"
+baked_alpha_modified = 1793184472
+
+[node name="FloorBookStack" type="Node3D" parent="Library" unique_id=49693902 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -0.2, 0.05, -3.7)
+script = ExtResource("10_nxndu")
+texture = ExtResource("52_tvlo2")
+pixels_per_unit = 2846.153846153846
+collision_mode = 2
+baked_alpha_bounds = Rect2(162, 209, 1850, 331)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/k03.png"
+baked_alpha_modified = 1793172985
+
+[node name="FloorBookStack2" type="Node3D" parent="Library" unique_id=783260906 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -0.2, 0.18, -3.7)
+script = ExtResource("10_nxndu")
+texture = ExtResource("53_hsyhu")
+pixels_per_unit = 2987.6923076923076
+collision_mode = 2
+baked_alpha_bounds = Rect2(104, 170, 1942, 385)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/k04.png"
+baked_alpha_modified = 1793173044
+
+[node name="FloorBookStack3" type="Node3D" parent="Library" unique_id=851961632 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -0.2, 0.31, -3.7)
+script = ExtResource("10_nxndu")
+texture = ExtResource("54_8ydcv")
+pixels_per_unit = 2915.3846153846152
+collision_mode = 2
+baked_alpha_bounds = Rect2(94, 202, 1895, 356)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/k05.png"
+baked_alpha_modified = 1793173093
+
+[node name="FloorBookStack4" type="Node3D" parent="Library" unique_id=1134195321 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -0.2, 0.44, -3.7)
+script = ExtResource("10_nxndu")
+texture = ExtResource("55_vhpdp")
+pixels_per_unit = 2707.6923076923076
+collision_mode = 2
+baked_alpha_bounds = Rect2(91, 231, 1760, 385)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/k06.png"
+baked_alpha_modified = 1793173367
+
+[node name="BookStackFlowers" type="Node3D" parent="Library" unique_id=1230617786 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -0.2, 0.59, -3.7)
+script = ExtResource("10_nxndu")
+texture = ExtResource("56_amch6")
+pixels_per_unit = 1850.0
+collision_mode = 2
+baked_alpha_bounds = Rect2(122, 96, 1110, 1027)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/p07.png"
+baked_alpha_modified = 1793079928
+
+[node name="Bed" type="Node3D" parent="." unique_id=748973011]
+position = Vector3(0, 0, -2.76)
+
+[node name="BedBase" type="MeshInstance3D" parent="Bed" unique_id=1288786891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.45, -0.15)
+material_override = SubResource("StandardMaterial3D_te733")
+mesh = SubResource("BoxMesh_e6sba")
+
+[node name="Collision" type="StaticBody3D" parent="Bed/BedBase" unique_id=56143964]
+
+[node name="Shape" type="CollisionShape3D" parent="Bed/BedBase/Collision" unique_id=2012010568]
+shape = SubResource("BoxShape3D_ijfbo")
+
+[node name="Mattress" type="MeshInstance3D" parent="Bed" unique_id=1382468179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.79, -0.15)
+material_override = SubResource("StandardMaterial3D_mjxsf")
+mesh = SubResource("BoxMesh_sbhwf")
+
+[node name="BlanketTop" type="MeshInstance3D" parent="Bed" unique_id=321725838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.99, 0.3)
+material_override = SubResource("ShaderMaterial_10w75")
+mesh = SubResource("BoxMesh_hnt70")
+
+[node name="Headboard" type="MeshInstance3D" parent="Bed" unique_id=1383815239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.18, -2.08)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_5xqmx")
+
+[node name="BedPost" type="MeshInstance3D" parent="Bed" unique_id=165726560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.75, -2.08)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_7r1nx")
+
+[node name="BedPost2" type="MeshInstance3D" parent="Bed" unique_id=1213730578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.75, 1.73)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_evdsr")
+
+[node name="BedPost3" type="MeshInstance3D" parent="Bed" unique_id=136405545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.43, 0.75, -2.08)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_qfpu7")
+
+[node name="BedPost4" type="MeshInstance3D" parent="Bed" unique_id=772545100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.43, 0.75, 1.73)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_7hslk")
+
+[node name="BedSide" type="Node3D" parent="Bed" unique_id=53127660 instance=ExtResource("9_efc7u")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.47, 0, -0.15)
+script = ExtResource("10_nxndu")
+texture = ExtResource("61_828b2")
+pixels_per_unit = 483.94736842105266
+collision_mode = 2
+baked_alpha_bounds = Rect2(72, 120, 1839, 601)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/f04.png"
+baked_alpha_modified = 1793080328
+
+[node name="BedsideStool" type="Node3D" parent="Bed" unique_id=1272231134 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, 3, 0, -1.4)
+script = ExtResource("10_nxndu")
+texture = ExtResource("62_km8ld")
+pixels_per_unit = 1653.3333333333337
+baked_alpha_bounds = Rect2(161, 200, 992, 888)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/f06.png"
+baked_alpha_modified = 1793080396
+
+[node name="BedsideFlowers" type="Node3D" parent="Bed" unique_id=844672828 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, 3, 0.5370968, -1.4)
+script = ExtResource("10_nxndu")
+texture = ExtResource("63_5m0e1")
+pixels_per_unit = 1860.4166666666667
+collision_mode = 2
+baked_alpha_bounds = Rect2(200, 115, 893, 1005)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/p11.png"
+baked_alpha_modified = 1793080343
+
+[node name="BedRug" type="MeshInstance3D" parent="Bed" unique_id=1842996191]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.25, 0.025, 0.35)
+material_override = SubResource("ShaderMaterial_hy1ob")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_mvys8")
+
+[node name="LinenTop" type="MeshInstance3D" parent="Bed" unique_id=740172948]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.2, 0.96, -0.15)
+material_override = SubResource("ShaderMaterial_d365s")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_828b2")
+
+[node name="BlanketSideDrape" type="MeshInstance3D" parent="Bed" unique_id=1871419255]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.38, 0.64, 0.3)
+material_override = SubResource("ShaderMaterial_km8ld")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_5m0e1")
+
+[node name="BlanketFootDrape" type="MeshInstance3D" parent="Bed" unique_id=996434373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.68, 1.69)
+material_override = SubResource("ShaderMaterial_8ebgc")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_g1hqw")
+
+[node name="Pillow" type="MeshInstance3D" parent="Bed" unique_id=1326913690]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.2, 1.01, -1.35)
+material_override = SubResource("ShaderMaterial_cjhk5")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_sb5ka")
+
+[node name="Hearth" type="Node3D" parent="." unique_id=606788117]
+
+[node name="Fireplace" type="Node3D" parent="Hearth" unique_id=1705665429 instance=ExtResource("9_efc7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, -4.35)
+script = ExtResource("10_nxndu")
+texture = ExtResource("64_8ebgc")
+pixels_per_unit = 476.9811320754717
+baked_alpha_bounds = Rect2(92, 164, 1264, 781)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/a13.png"
+baked_alpha_modified = 1793080627
+
+[node name="Mantel" type="MeshInstance3D" parent="Hearth" unique_id=1547160167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1.95, -4.15)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_o14fq")
+
+[node name="MantelFlowersLeft" type="Node3D" parent="Hearth" unique_id=689435105 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, 3.55, 2.04, -4.1)
+script = ExtResource("10_nxndu")
+texture = ExtResource("66_cjhk5")
+pixels_per_unit = 1487.6923076923076
+collision_mode = 2
+baked_alpha_bounds = Rect2(172, 97, 967, 1037)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/p09.png"
+baked_alpha_modified = 1793080164
+
+[node name="MantelFlowersRight" type="Node3D" parent="Hearth" unique_id=2027503117 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, 5.65, 2.04, -4.1)
+script = ExtResource("10_nxndu")
+texture = ExtResource("67_sb5ka")
+pixels_per_unit = 2096.0
+collision_mode = 2
+baked_alpha_bounds = Rect2(146, 164, 1048, 931)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/p10.png"
+baked_alpha_modified = 1793080271
+
+[node name="MantelCup" type="Node3D" parent="Hearth" unique_id=867200322 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, 4, 2.04, -4)
+script = ExtResource("10_nxndu")
+texture = ExtResource("68_reiu8")
+pixels_per_unit = 2040.0
+collision_mode = 2
+baked_alpha_bounds = Rect2(350, 224, 612, 768)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/o09.png"
+baked_alpha_modified = 1793173055
+
+[node name="Fire" type="Sprite3D" parent="Hearth" unique_id=93050245]
+transform = Transform3D(1.2074643, 0, 0, 0, 1.2462612, 0, 0, 0, 1, 4.6, 0.72, -4.08)
+modulate = Color(1, 0.93, 0.85, 0.88)
+pixel_size = 0.001
+texture = SubResource("AtlasTexture_8ocdq")
+
+[node name="WaterBucket" type="Node3D" parent="Hearth" unique_id=1202527865 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, 3.2, 0, -2.65)
+script = ExtResource("10_nxndu")
+texture = ExtResource("71_38bbv")
+pixels_per_unit = 1760.344827586207
+baked_alpha_bounds = Rect2(146, 151, 1021, 939)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/o10.png"
+baked_alpha_modified = 1793173118
+
+[node name="Tripod" type="Node3D" parent="Hearth" unique_id=772641577 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, 4.4, 0, -1.3)
+script = ExtResource("10_nxndu")
+texture = ExtResource("72_gxb35")
+pixels_per_unit = 702.2222222222222
+collision_mode = 2
+baked_alpha_bounds = Rect2(39, 42, 948, 1398)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/o12.png"
+baked_alpha_modified = 1793172805
+
+[node name="Cauldron" type="Node3D" parent="Hearth" unique_id=348655101 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, 4.45, 0.15, -1.18)
+script = ExtResource("10_nxndu")
+texture = ExtResource("73_6yqkp")
+pixels_per_unit = 1330.0
+baked_alpha_bounds = Rect2(236, 174, 1064, 699)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/o11.png"
+baked_alpha_modified = 1793173206
+
+[node name="Firewood" type="Node3D" parent="Hearth" unique_id=1330398023 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, 5.5, 0.06, -3)
+script = ExtResource("10_nxndu")
+texture = ExtResource("74_brv7c")
+pixels_per_unit = 2590.0
+collision_mode = 2
+baked_alpha_bounds = Rect2(134, 176, 1813, 408)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r11.png"
+baked_alpha_modified = 1793081366
+
+[node name="Firewood2" type="Node3D" parent="Hearth" unique_id=780667528 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, 5.72, 0.06, -3)
+script = ExtResource("10_nxndu")
+texture = ExtResource("74_brv7c")
+pixels_per_unit = 2590.0
+collision_mode = 2
+baked_alpha_bounds = Rect2(134, 176, 1813, 408)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r11.png"
+baked_alpha_modified = 1793081366
+
+[node name="Firewood3" type="Node3D" parent="Hearth" unique_id=177637706 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, 5.5, 0.23, -3)
+script = ExtResource("10_nxndu")
+texture = ExtResource("74_brv7c")
+pixels_per_unit = 2590.0
+collision_mode = 2
+baked_alpha_bounds = Rect2(134, 176, 1813, 408)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r11.png"
+baked_alpha_modified = 1793081366
+
+[node name="Firewood4" type="Node3D" parent="Hearth" unique_id=871088005 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, 5.72, 0.23, -3)
+script = ExtResource("10_nxndu")
+texture = ExtResource("74_brv7c")
+pixels_per_unit = 2590.0
+collision_mode = 2
+baked_alpha_bounds = Rect2(134, 176, 1813, 408)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r11.png"
+baked_alpha_modified = 1793081366
+
+[node name="Firewood5" type="Node3D" parent="Hearth" unique_id=731326979 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, 5.5, 0.4, -3)
+script = ExtResource("10_nxndu")
+texture = ExtResource("74_brv7c")
+pixels_per_unit = 2590.0
+collision_mode = 2
+baked_alpha_bounds = Rect2(134, 176, 1813, 408)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r11.png"
+baked_alpha_modified = 1793081366
+
+[node name="Firewood6" type="Node3D" parent="Hearth" unique_id=1805107966 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, 5.72, 0.4, -3)
+script = ExtResource("10_nxndu")
+texture = ExtResource("74_brv7c")
+pixels_per_unit = 2590.0
+collision_mode = 2
+baked_alpha_bounds = Rect2(134, 176, 1813, 408)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r11.png"
+baked_alpha_modified = 1793081366
+
+[node name="Firewood7" type="Node3D" parent="Hearth" unique_id=1398348363 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, 5.5, 0.57, -3)
+script = ExtResource("10_nxndu")
+texture = ExtResource("74_brv7c")
+pixels_per_unit = 2590.0
+collision_mode = 2
+baked_alpha_bounds = Rect2(134, 176, 1813, 408)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/r11.png"
+baked_alpha_modified = 1793081366
+
+[node name="Chimney" type="MeshInstance3D" parent="Hearth" unique_id=1784509232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 3.63, -4.48)
+material_override = SubResource("ShaderMaterial_reiu8")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_wr52j")
+
+[node name="HearthRug" type="MeshInstance3D" parent="Hearth" unique_id=1240796360]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 4.2, 0.03, -1.3)
+material_override = SubResource("ShaderMaterial_onodh")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_38bbv")
+
+[node name="Foreground" type="Node3D" parent="." unique_id=967669952]
+
+[node name="FrontRailPost" type="MeshInstance3D" parent="Foreground" unique_id=219327177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0.8, 5.9)
+material_override = SubResource("StandardMaterial3D_te733")
+mesh = SubResource("BoxMesh_dc4ky")
+
+[node name="Collision" type="StaticBody3D" parent="Foreground/FrontRailPost" unique_id=2078429179]
+
+[node name="Shape" type="CollisionShape3D" parent="Foreground/FrontRailPost/Collision" unique_id=1861789857]
+shape = SubResource("BoxShape3D_23kui")
+
+[node name="FrontRailPost2" type="MeshInstance3D" parent="Foreground" unique_id=429399379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0.8, 5.9)
+material_override = SubResource("StandardMaterial3D_te733")
+mesh = SubResource("BoxMesh_vwedh")
+
+[node name="Collision" type="StaticBody3D" parent="Foreground/FrontRailPost2" unique_id=422750465]
+
+[node name="Shape" type="CollisionShape3D" parent="Foreground/FrontRailPost2/Collision" unique_id=1797053007]
+shape = SubResource("BoxShape3D_m2rg7")
+
+[node name="FrontRailPost3" type="MeshInstance3D" parent="Foreground" unique_id=736161623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0.8, 5.9)
+material_override = SubResource("StandardMaterial3D_te733")
+mesh = SubResource("BoxMesh_p3w3x")
+
+[node name="Collision" type="StaticBody3D" parent="Foreground/FrontRailPost3" unique_id=2299641]
+
+[node name="Shape" type="CollisionShape3D" parent="Foreground/FrontRailPost3/Collision" unique_id=100848773]
+shape = SubResource("BoxShape3D_nouov")
+
+[node name="FrontRailPost4" type="MeshInstance3D" parent="Foreground" unique_id=1987352066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0.8, 5.9)
+material_override = SubResource("StandardMaterial3D_te733")
+mesh = SubResource("BoxMesh_prrlc")
+
+[node name="Collision" type="StaticBody3D" parent="Foreground/FrontRailPost4" unique_id=1445293480]
+
+[node name="Shape" type="CollisionShape3D" parent="Foreground/FrontRailPost4/Collision" unique_id=848784606]
+shape = SubResource("BoxShape3D_pm4i0")
+
+[node name="FrontRail" type="MeshInstance3D" parent="Foreground" unique_id=1367702579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0.5, 5.9)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_neuwy")
+
+[node name="FrontRail2" type="MeshInstance3D" parent="Foreground" unique_id=1218977048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 1.25, 5.9)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_mk5y4")
+
+[node name="FrontRail3" type="MeshInstance3D" parent="Foreground" unique_id=2043542587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.5, 5.9)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_hdyeb")
+
+[node name="FrontRail4" type="MeshInstance3D" parent="Foreground" unique_id=1253047188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 1.25, 5.9)
+material_override = SubResource("StandardMaterial3D_dp8ye")
+mesh = SubResource("BoxMesh_y1k4v")
+
+[node name="ForegroundFlowers" type="Node3D" parent="Foreground" unique_id=212283666 instance=ExtResource("9_efc7u")]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -4.8, 0, 5.65)
+script = ExtResource("10_nxndu")
+texture = ExtResource("75_337ba")
+pixels_per_unit = 666.0
+collision_mode = 2
+baked_alpha_bounds = Rect2(108, 123, 1332, 797)
+baked_alpha_source = "res://worlds/cabin/assert/asset/delivery_20261028/images/p12.png"
+baked_alpha_modified = 1793080383
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2007586930]
+current = true
+near = 0.05
+
+[node name="CabinPlayer" type="CharacterBody3D" parent="."]
+position = Vector3(3, 0.02, 4.6)
+rotation_degrees = Vector3(0, 34, 0)
+script = ExtResource("cabin_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CabinPlayer"]
+position = Vector3(0, 0.88, 0)
+shape = SubResource("CabinCapsule")
+
+[node name="Eyes" type="RemoteTransform3D" parent="CabinPlayer"]
+position = Vector3(0, 1.9, 0)
+remote_path = NodePath("../../Camera3D")
+
+[node name="ContactShadows" type="Node3D" parent="." unique_id=1659802806]
+
+[node name="Bed" type="MeshInstance3D" parent="ContactShadows" unique_id=1472509136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.043, -2.91)
+material_override = SubResource("ShaderMaterial_0ha3d")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_n03d5")
+
+[node name="Desk" type="MeshInstance3D" parent="ContactShadows" unique_id=845743522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.026, -3.25)
+material_override = SubResource("ShaderMaterial_2bh8j")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_nvfuk")
+
+[node name="Crates" type="MeshInstance3D" parent="ContactShadows" unique_id=394018132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.45, 0.026, 2.8)
+material_override = SubResource("ShaderMaterial_3wuwd")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_0emcf")
+
+[node name="Bookcase" type="MeshInstance3D" parent="ContactShadows" unique_id=679353856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.027, -4.25)
+material_override = SubResource("ShaderMaterial_y50lt")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_85vlo")
+
+[node name="BedsideStool" type="MeshInstance3D" parent="ContactShadows" unique_id=678249655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.044, -4.16)
+material_override = SubResource("ShaderMaterial_fwxfl")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_8387b")
+
+[node name="Hearth" type="MeshInstance3D" parent="ContactShadows" unique_id=1316883257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.041, -3.75)
+material_override = SubResource("ShaderMaterial_ge5i3")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_y638k")
+
+[node name="Cauldron" type="MeshInstance3D" parent="ContactShadows" unique_id=1653168199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0.043, -1.2)
+material_override = SubResource("ShaderMaterial_bfpjt")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_ib1ex")
+
+[node name="FrontPlant" type="MeshInstance3D" parent="ContactShadows" unique_id=2084333874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.027, 5)
+material_override = SubResource("ShaderMaterial_chqcg")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_bxnum")
+
+[node name="WindowDaylight" type="Node3D" parent="." unique_id=2010485599]
+
+[node name="LeftWindowPanes" type="MeshInstance3D" parent="WindowDaylight" unique_id=464852228]
+transform = Transform3D(0.9393727, 0, -0.3428978, 0, 1, 0, 0.3428978, 0, 0.9393727, -3.4, 0.038, 0.1)
+material_override = SubResource("ShaderMaterial_ytk40")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_ns1cc")
+
+[node name="RightWindowPanes" type="MeshInstance3D" parent="WindowDaylight" unique_id=1524683188]
+transform = Transform3D(0.9393727, 0, -0.3428978, 0, 1, 0, 0.3428978, 0, 0.9393727, 2.3, 0.039, -2.3)
+material_override = SubResource("ShaderMaterial_ytk40")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_6v7nj")
+
+[node name="LeftWindowShaft" type="MeshInstance3D" parent="WindowDaylight" unique_id=1542555409]
+material_override = SubResource("ShaderMaterial_lmmnc")
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_27qjl")
+
+[node name="RightWindowShaft" type="MeshInstance3D" parent="WindowDaylight" unique_id=1221039730]
+material_override = SubResource("ShaderMaterial_sjb1i")
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_kysjt")
+
+[node name="CabinFinish" type="CanvasLayer" parent="." unique_id=994200691]
+layer = 4
+
+[node name="WarmVignette" type="ColorRect" parent="CabinFinish" unique_id=520464638]
+material = SubResource("ShaderMaterial_tcpda")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

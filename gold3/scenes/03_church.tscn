@@ -1,0 +1,257 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://worlds/church/scenes/main.tscn" id="church"]
+[ext_resource type="Script" path="res://scripts/first_person_camera.gd" id="look"]
+
+[ext_resource type="PackedScene" path="res://scenes/church_shell.tscn" id="shell"]
+[ext_resource type="Shader" path="res://shaders/church_dome.gdshader" id="vault_shader"]
+[ext_resource type="Texture2D" path="res://assets/environment/vault_lancets.png" id="lancets"]
+[ext_resource type="Texture2D" path="res://assets/environment/vault_star_rose.png" id="star_rose"]
+
+[ext_resource type="Script" path="res://scripts/church_vault_frame.gd" id="frame_script"]
+
+[ext_resource type="Script" path="res://scripts/church_nave.gd" id="nave"]
+
+[ext_resource type="Script" path="res://scripts/starfall_church.gd" id="starfall"]
+
+[sub_resource type="StandardMaterial3D" id="carved_stone"]
+cull_mode = 2
+albedo_color = Color(0.36, 0.34, 0.43, 1)
+metallic = 0.18
+roughness = 0.63
+emission_enabled = true
+emission = Color(0.053, 0.047, 0.073, 1)
+
+[sub_resource type="ShaderMaterial" id="vault_glass"]
+shader = ExtResource("vault_shader")
+shader_parameter/lancets = ExtResource("lancets")
+shader_parameter/star_rose = ExtResource("star_rose")
+
+[sub_resource type="SphereMesh" id="vault_shell"]
+radius = 1.0
+height = 1.0
+is_hemisphere = true
+radial_segments = 96
+rings = 32
+material = SubResource("vault_glass")
+
+[node name="Church" instance=ExtResource("church")]
+
+[node name="Camera3D" parent="." index="6"]
+position = Vector3(0, 2.45, 45.9)
+rotation = Vector3(0.0872665, 0, 0)
+projection = 0
+fov = 74.0
+near = 0.05
+script = ExtResource("look")
+
+[node name="TestPlayer" parent="."]
+position = Vector3(0, 0.05, 45.9)
+
+[node name="Eyes" type="RemoteTransform3D" parent="TestPlayer"]
+position = Vector3(0, 2.4, 0)
+remote_path = NodePath("../../Camera3D")
+update_rotation = false
+update_scale = false
+
+[node name="ArtPivot" parent="TestPlayer" index="2"]
+visible = false
+
+[node name="ChurchShell" parent="." instance=ExtResource("shell")]
+
+[node name="NaveDome" type="MeshInstance3D" parent="."]
+position = Vector3(0, 16.4, 8)
+scale = Vector3(23.15, 11.6, 13.75)
+cast_shadow = 0
+mesh = SubResource("vault_shell")
+
+[node name="StoneRibs" type="MeshInstance3D" parent="NaveDome"]
+material_override = SubResource("carved_stone")
+cast_shadow = 0
+script = ExtResource("frame_script")
+
+[node name="VaultFill" type="OmniLight3D" parent="."]
+position = Vector3(-4, 13, 6)
+light_color = Color(0.63, 0.76, 1, 1)
+light_energy = 0.83
+omni_range = 30.0
+omni_attenuation = 0.8
+
+[node name="Sun" parent="."]
+light_color = Color(0.88, 0.89, 1.0, 1)
+light_energy = 0.60
+
+[node name="SanctuaryLight" type="OmniLight3D" parent="."]
+position = Vector3(-3, 11, 3.5)
+light_color = Color(1.0, 0.91, 0.76, 1)
+light_energy = 1.05
+omni_range = 23.0
+omni_attenuation = 0.95
+
+[node name="Apse_BackWall" parent="Elements/Architecture"]
+visible = false
+
+[node name="Starfall" type="Node3D" parent="."]
+script = ExtResource("starfall")
+
+[node name="NaveMasonry" type="Node3D" parent="."]
+script = ExtResource("nave")
+
+[node name="Left_VaultArch" parent="Elements/Architecture"]
+visible = false
+
+[node name="Right_VaultArch" parent="Elements/Architecture"]
+visible = false
+
+[node name="Pillar_Rear_Left" parent="Elements/Columns"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Pillar_Rear_Right" parent="Elements/Columns"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Pillar_Middle_Left" parent="Elements/Columns"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Pillar_Middle_Right" parent="Elements/Columns"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Pillar_Front_Left" parent="Elements/Columns"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Pillar_Front_Right" parent="Elements/Columns"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Sanctuary_Steps" parent="Elements/Altar"]
+visible = false
+
+[node name="Pew_Left_01" parent="Elements/Pews"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Pew_Right_01" parent="Elements/Pews"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Pew_Left_02" parent="Elements/Pews"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Pew_Right_02" parent="Elements/Pews"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Pew_Left_03" parent="Elements/Pews"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Pew_Right_03" parent="Elements/Pews"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Pew_Left_04" parent="Elements/Pews"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Pew_Right_04" parent="Elements/Pews"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Pew_Left_05" parent="Elements/Pews"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Pew_Right_05" parent="Elements/Pews"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Pew_Left_06" parent="Elements/Pews"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Pew_Right_06" parent="Elements/Pews"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Pew_Left_07" parent="Elements/Pews"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Pew_Right_07" parent="Elements/Pews"]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Banner_Rear_Left" parent="Elements/Banners"]
+position = Vector3(-14.38, 4.6, -2.83)
+
+[node name="Banner_Rear_Right" parent="Elements/Banners"]
+position = Vector3(14.38, 4.6, -2.83)
+
+[node name="Banner_Middle_Left" parent="Elements/Banners"]
+position = Vector3(-15.87, 4.6, 7.39)
+
+[node name="Banner_Middle_Right" parent="Elements/Banners"]
+position = Vector3(15.87, 4.6, 7.39)
+
+[node name="Banner_Front_Left" parent="Elements/Banners"]
+position = Vector3(-16.83, 4.6, 14)
+
+[node name="Banner_Front_Right" parent="Elements/Banners"]
+position = Vector3(16.83, 4.6, 14)
+
+[node name="Stone_Platform_Left" parent="Elements/Statues"]
+position = Vector3(-15.583, 0, 7.44234)
+
+[node name="White_Niche_Left" parent="Elements/Statues"]
+position = Vector3(-15.4946, 1.99755, 7.52175)
+
+[node name="Middle_Statue_Left" parent="Elements/Statues"]
+position = Vector3(-15.4199, 2.89325, 7.69163)
+
+[node name="Stone_Platform_Right" parent="Elements/Statues"]
+position = Vector3(15.5555, 0, 7.44234)
+
+[node name="White_Niche_Right" parent="Elements/Statues"]
+position = Vector3(15.4946, 1.99755, 7.52175)
+
+[node name="Middle_Statue_Right" parent="Elements/Statues"]
+position = Vector3(15.4199, 2.89325, 7.69163)
+
+[node name="Niche_Garland_Left" parent="Elements/Flowers"]
+position = Vector3(-15.3452, 1.69657, 7.86152)
+
+[node name="Niche_Garland_Right" parent="Elements/Flowers"]
+position = Vector3(15.3452, 1.69657, 7.86152)
+
+[node name="Front_Rail_Left" parent="Elements/Railings"]
+position = Vector3(-10.1305, 0, 47.47573)
+
+[node name="Front_Rail_Right" parent="Elements/Railings"]
+position = Vector3(10.1305, 0, 47.47573)
+
+[editable path="TestPlayer"]
