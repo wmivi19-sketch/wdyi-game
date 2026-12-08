@@ -1,0 +1,275 @@
+{
+  "id": "level1",
+  "name": "Faultline Station",
+  "tilemap": "res://scenes/levels/Level1.tscn",
+  "tile_size": 32,
+  "spawn": [
+    96,
+    462
+  ],
+  "camera_bounds": [
+    0,
+    0,
+    2944,
+    540
+  ],
+  "fall_y": 610,
+  "ground": [
+    [
+      0,
+      15,
+      20,
+      2
+    ],
+    [
+      27,
+      15,
+      17,
+      2
+    ],
+    [
+      55,
+      15,
+      15,
+      2
+    ],
+    [
+      71,
+      7,
+      13,
+      1
+    ],
+    [
+      84,
+      9,
+      8,
+      1
+    ],
+    [
+      5,
+      12,
+      4,
+      1
+    ],
+    [
+      10,
+      10,
+      5,
+      1
+    ],
+    [
+      30,
+      12,
+      5,
+      1
+    ],
+    [
+      59,
+      12,
+      4,
+      1
+    ],
+    [
+      65,
+      12,
+      4,
+      1
+    ],
+    [
+      74,
+      4,
+      5,
+      1
+    ]
+  ],
+  "walls": [
+    [
+      0,
+      0,
+      1,
+      15
+    ],
+    [
+      70,
+      7,
+      1,
+      10
+    ],
+    [
+      91,
+      0,
+      1,
+      9
+    ]
+  ],
+  "enemies": [
+    {
+      "type": "BasicEnemy",
+      "position": [
+        369,
+        460
+      ],
+      "patrol": [
+        260,
+        495
+      ]
+    },
+    {
+      "type": "BasicEnemy",
+      "position": [
+        1050,
+        460
+      ],
+      "patrol": [
+        912,
+        1262
+      ]
+    },
+    {
+      "type": "BasicEnemy",
+      "position": [
+        1895,
+        460
+      ],
+      "patrol": [
+        1780,
+        2020
+      ]
+    },
+    {
+      "type": "BasicEnemy",
+      "position": [
+        2540,
+        204
+      ],
+      "patrol": [
+        2385,
+        2630
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "double_jump_unlock",
+      "position": [
+        525,
+        451
+      ],
+      "ability": "double_jump"
+    },
+    {
+      "id": "dash_unlock",
+      "position": [
+        1295,
+        451
+      ],
+      "ability": "dash"
+    },
+    {
+      "id": "wall_climb_unlock",
+      "position": [
+        2130,
+        451
+      ],
+      "ability": "wall_climb"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "dock",
+      "position": [
+        165,
+        462
+      ]
+    },
+    {
+      "id": "relay",
+      "position": [
+        943,
+        462
+      ]
+    },
+    {
+      "id": "shaft",
+      "position": [
+        1806,
+        462
+      ]
+    }
+  ],
+  "hidden_regions": [
+    {
+      "id": "cache",
+      "position": [
+        2425,
+        105
+      ],
+      "size": [
+        118,
+        30
+      ],
+      "title": "Maintenance cache"
+    }
+  ],
+  "exit": {
+    "position": [
+      2835,
+      267
+    ],
+    "size": [
+      48,
+      68
+    ]
+  },
+  "signs": [
+    {
+      "position": [
+        92,
+        363
+      ],
+      "text": "01  /  ARRIVAL"
+    },
+    {
+      "position": [
+        520,
+        369
+      ],
+      "text": "SPACE × 2  ·  CROSS THE GAP"
+    },
+    {
+      "position": [
+        967,
+        367
+      ],
+      "text": "02  /  RELAY"
+    },
+    {
+      "position": [
+        1265,
+        370
+      ],
+      "text": "SPACE × 2 + K  ·  CROSS THE RIFT"
+    },
+    {
+      "position": [
+        1825,
+        367
+      ],
+      "text": "03  /  LIFT SHAFT"
+    },
+    {
+      "position": [
+        2170,
+        333
+      ],
+      "text": "D + W  ·  CLIMB"
+    },
+    {
+      "position": [
+        2695,
+        164
+      ],
+      "text": "04  /  UPLINK"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "double_jump": {
+    "component": "res://scripts/abilities/DoubleJumpComponent.gd",
+    "title": "Double jump",
+    "icon": "↑↑",
+    "hint": "Press Space again in the air.",
+    "color": "#67e4d1",
+    "params": {
+      "jump_force": -480,
+      "air_jumps": 1
+    }
+  },
+  "dash": {
+    "component": "res://scripts/abilities/DashComponent.gd",
+    "title": "Dash",
+    "icon": "»",
+    "hint": "Press K to dash. One dash per jump.",
+    "color": "#ffd078",
+    "params": {
+      "dash_speed": 820,
+      "duration": 0.27,
+      "cooldown": 0.46
+    }
+  },
+  "wall_climb": {
+    "component": "res://scripts/abilities/WallClimbComponent.gd",
+    "title": "Wall climb",
+    "icon": "⇧",
+    "hint": "Hold towards a wall and press W or S.",
+    "color": "#f595cc",
+    "params": {
+      "climb_speed": 175,
+      "descent_speed": 155,
+      "wall_probe": 4
+    }
+  }
+}

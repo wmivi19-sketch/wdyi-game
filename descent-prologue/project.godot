@@ -1,0 +1,33 @@
+config_version=5
+
+[application]
+config/name="Faultline Station"
+run/main_scene="res://scenes/levels/Descent.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[autoload]
+EventBus="*res://scripts/systems/EventBus.gd"
+AbilityManager="*res://scripts/systems/AbilityManager.gd"
+SaveSystem="*res://scripts/systems/SaveSystem.gd"
+LevelManager="*res://scripts/systems/LevelManager.gd"
+
+[display]
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="viewport"
+window/stretch/scale_mode="integer"
+
+[layer_names]
+2d_physics/layer_1="Ground"
+2d_physics/layer_2="Walls"
+2d_physics/layer_3="Triggers"
+2d_physics/layer_4="Player"
+2d_physics/layer_5="Enemies"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.045, 0.071, 0.11, 1)
+

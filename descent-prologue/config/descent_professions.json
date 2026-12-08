@@ -1,0 +1,8 @@
+{
+  "default_profession": "soul_walker",
+  "professions": {
+    "soul_walker": {
+      "name": "灵魂行者"
+    }
+  }
+}
